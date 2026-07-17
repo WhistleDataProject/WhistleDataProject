@@ -51,7 +51,10 @@ sources:
     publisher: BBC
     type: var_claims
     base_trust: 2
-    url_pattern: "https://www.bbc.com/sport/football/live/{bbc_live_id}"  # VERIFY
+    url_pattern: "https://www.bbc.com/sport/football/live/{bbc_live_id}"  # VERIFIED 2026-07-17
+    # bbc_live_id is a BBC cps asset id (e.g. c0qykky8x8wt), discovered from the
+    # BBC live index (/live/sport). Live-text page shape confirmed 200 + minute
+    # commentary; the WC-2026 per-match asset id is not in the static fixtures HTML.
     license_notes: >-
       Primary VAR occurrence attester; logs no-change checks. Raw pages stay
       in the private archive; public citations are <25-word excerpts (E4).
@@ -61,7 +64,10 @@ sources:
     publisher: Guardian Media Group
     type: var_claims
     base_trust: 2
-    url_pattern: "https://www.theguardian.com/football/live/{guardian_path}"  # VERIFY
+    url_pattern: "https://www.theguardian.com/football/live/{guardian_path}"  # VERIFIED 2026-07-17
+    # guardian_path is the dated slug tail, e.g.
+    # 2026/jul/15/england-v-argentina-world-cup-2026-semi-final-live . Confirmed
+    # live against the real WC-2026 semi-final MBM blog (2.5MB HTML, live-text blocks).
     license_notes: Independent second attester. Same excerpt policy as bbc.
 
   - id: espn
@@ -69,7 +75,10 @@ sources:
     publisher: ESPN
     type: var_claims
     base_trust: 2
-    url_pattern: "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/summary?event={espn_event_id}"  # VERIFY
+    url_pattern: "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/summary?event={espn_event_id}"  # VERIFIED 2026-07-17
+    # fifa.world slug confirmed correct for WC 2026 (ESPN league id 606, season
+    # 2026). summary?event=760515 (Eng-Arg semi) returned 116 commentary entries
+    # + 41 keyEvents. Public JSON, no key.
     license_notes: >-
       Structured third attester (Opta-fed; upstream correlation with other
       Opta consumers noted for independent-chain counting).
