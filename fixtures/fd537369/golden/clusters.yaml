@@ -1,0 +1,68 @@
+# Golden clusters for fd537369 (SPEC §5 acceptance, T3.2-T3.3).
+# AGENT-GENERATED and PROVISIONAL pending Thomas's hand-verification.
+# Regenerate: run wdp.cluster.cluster() over golden/claims.jsonl.
+- cluster_key: 091791e198d59af7d8419b84c5865504d259bb4bcb1394ac8bef1ba05c9cfa1d
+  match_id: fd537369
+  type_group: card
+  period: 1
+  minute_bucket: '1:16'
+  anchor_minute: 16
+  claim_ids:
+  - clm_832040cfc07d5598
+  - clm_aa2586514f2269fb
+- cluster_key: 72735d17a87351ef050eedbac1f2b84a7f90a824c0decdef7829bdfa80fb7e8e
+  match_id: fd537369
+  type_group: card
+  period: 2
+  minute_bucket: 2:93
+  anchor_minute: 93
+  claim_ids:
+  - clm_58586a3512491d16
+- cluster_key: 543757c00b45ba3ace443f2cf3d61313df8822346ec561aae773261ebd0147e4
+  match_id: fd537369
+  type_group: substitution
+  period: 2
+  minute_bucket: 2:61
+  anchor_minute: 61
+  claim_ids:
+  - clm_0eb757807280c186
+  - clm_4e7f6c6042659971
+  - clm_4f28fd7fe6f261d5
+  - clm_63a3fa398e61fde4
+  - clm_75e55efbda8bbf72
+  - clm_e18dbfa7885e1296
+- cluster_key: d083ea1a551f063ccfac4a3851fabe7ec304be62f6cbf483da4b97b18b5e3afd
+  match_id: fd537369
+  type_group: substitution
+  period: 2
+  minute_bucket: 2:71
+  anchor_minute: 71
+  claim_ids:
+  - clm_307ee2c386a06efd
+  - clm_52e2c746e0b726be
+  - clm_66777293561df97c
+- cluster_key: c9f2e118eb3120bc0e75440584e91e2d013cd503aaa71d0328617c7bf3e31518
+  match_id: fd537369
+  type_group: substitution
+  period: 2
+  minute_bucket: 2:76
+  anchor_minute: 76
+  claim_ids:
+  - clm_736082b76a377aa8
+- cluster_key: c576d3a35029609bf9f8de81680290b6812f6d232bf38f2bfd91398f505f7d8b
+  match_id: fd537369
+  type_group: substitution
+  period: 2
+  minute_bucket: 2:79
+  anchor_minute: 79
+  claim_ids:
+  - clm_1c8ae5e3a21b4c6b
+  - clm_a2d2f97130d8fb68
+- cluster_key: df1093576308fab48a749fd383712be59cb796c3086fad91731df1f50be8e286
+  match_id: fd537369
+  type_group: substitution
+  period: 2
+  minute_bucket: 2:87
+  anchor_minute: 87
+  claim_ids:
+  - clm_9318ba1be11d872b

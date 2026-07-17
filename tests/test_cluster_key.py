@@ -118,16 +118,24 @@ def test_basic_clusters_form_fd537409():
     for c in clusters:
         by_group.setdefault(c.type_group, []).append(c)
 
-    # 6 goal clusters: minutes 36, 42, and the 45+0/45+5 first-half-stoppage pair
-    # (effective 45 vs 50 -> >±2 apart, so they split; VAR/stoppage reconciliation
-    # is deferred to S12), then 47 and 85 in the second half.
-    assert len(by_group["goal"]) == 6
+    # 5 goal clusters: minutes 36, 42, the first-half-stoppage Musa goal, then 47
+    # and 85 in the second half. S12 UPDATE: S11 saw 6 goals because the Musa goal
+    # split into 45+0 (tsdb "45'") and 45+5 (four sources "45'+5") — S11's comment
+    # flagged "VAR/stoppage reconciliation is deferred to S12". S12's stoppage-time
+    # notation reconciliation (core._cluster_minute) collapses both notations to the
+    # period-1 boundary, so the one real Musa goal is now ONE cluster (bucket 1:45),
+    # dropping the old "1:50" bucket. Documented heuristic change (SPEC §5).
+    assert len(by_group["goal"]) == 5
     goal_buckets = sorted(c.minute_bucket for c in by_group["goal"])
-    assert goal_buckets == ["1:36", "1:42", "1:45", "1:50", "2:47", "2:85"]
+    assert goal_buckets == ["1:36", "1:42", "1:45", "2:47", "2:85"]
 
     # The 36' goal: all five sources' claims land in ONE cluster.
     goal_36 = next(c for c in by_group["goal"] if c.minute_bucket == "1:36")
     assert len(goal_36.claim_ids) == 5
+
+    # The reconciled first-half-stoppage Musa goal: tsdb "45'" + four "45'+5" -> 5.
+    goal_45 = next(c for c in by_group["goal"] if c.minute_bucket == "1:45")
+    assert len(goal_45.claim_ids) == 5
 
     # One penalty episode = one cluster: award@9 + missed@10 + scored@12 (x5),
     # each within ±2 of its neighbour, chain into a single penalty cluster.
@@ -138,7 +146,8 @@ def test_basic_clusters_form_fd537409():
     # {78,78,80},{87}.
     assert len(by_group["substitution"]) == 5
 
-    assert len(clusters) == 12
+    # S12 UPDATE: 12 -> 11 (one fewer goal cluster after stoppage reconciliation).
+    assert len(clusters) == 11
 
 
 def test_basic_clusters_form_fd537369():
