@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "WhistleDataProject",
+  "project_id": "4348dfa2-ce1c-47f1-bc3b-57caa4387e51"
+}
