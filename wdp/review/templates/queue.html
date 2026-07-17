@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}wdp review — {{ match.match_id }}{% endblock %}
+{% block header %}
+  <span class="meta">
+    {{ match.home_team }}{% if match.away_team %} vs {{ match.away_team }}{% endif %}
+    · {{ match.match_id }}
+  </span>
+  <span class="meta">
+    queue: {{ clusters|length }} cluster(s) —
+    <span class="tier-pill tier-C">C {{ tier_counts.C }}</span>
+    <span class="tier-pill tier-B">B {{ tier_counts.B }}</span>
+    <span class="tier-pill tier-A">A {{ tier_counts.A }}</span>
+  </span>
+{% endblock %}
+{% block content %}
+  {% if not clusters %}
+    <p class="empty">No candidate clusters for this match.</p>
+  {% endif %}
+  {% for c in clusters %}
+    <section class="cluster tier-row-{{ c.tier }}" id="cluster-{{ c.cluster_key[:12] }}"
+             data-cluster-key="{{ c.cluster_key }}">
+      <div class="cluster-head">
+        <span class="tier-pill tier-{{ c.tier }}">Tier {{ c.tier }}</span>
+        <span class="type">{{ c.type_group }}</span>
+        <span class="muted">
+          {{ c.anchor_minute }}' (P{{ c.period }}) ·
+          {{ c.attestations }} attestation(s) ·
+          {% if c.quorum_met %}quorum met{% else %}no quorum{% endif %}
+        </span>
+      </div>
+      {% for claim in c.claims %}
+        <div class="claim">
+          <div class="badges">
+            <span class="badge t{{ claim.base_trust }}">
+              {{ claim.source_id }} · {{ trust_label(claim.base_trust) }}
+            </span>
+            <span class="badge">{{ claim.incident_type }}</span>
+            <span class="badge">{{ claim.minute_label }}</span>
+            {% if claim.archive_link %}
+              <a class="archive" href="{{ claim.archive_link }}" target="_blank" rel="noopener">
+                {% if claim.archived_url %}archived{% else %}source{% endif %} ↗
+              </a>
+            {% endif %}
+          </div>
+          <div class="quote">{{ claim.quote }}</div>
+        </div>
+      {% endfor %}
+    </section>
+  {% endfor %}
+{% endblock %}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}wdp review{% endblock %}</title>
+  <script src="https://unpkg.com/htmx.org@2.0.3"></script>
+  <style>
+    :root {
+      --bg: #0f1115; --panel: #171a21; --line: #2a2f3a; --fg: #e6e9ef;
+      --muted: #9aa3b2; --a: #3fb950; --b: #d29922; --c: #f85149;
+      --badge: #21262d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg);
+      font: 14px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    header {
+      padding: 12px 20px; border-bottom: 1px solid var(--line);
+      display: flex; align-items: baseline; gap: 16px; position: sticky; top: 0;
+      background: var(--bg);
+    }
+    header h1 { font-size: 16px; margin: 0; }
+    header .meta { color: var(--muted); }
+    main { padding: 20px; max-width: 1000px; margin: 0 auto; }
+    .tier-pill { padding: 1px 8px; border-radius: 999px; font-weight: 600; font-size: 12px; }
+    .tier-A { background: rgba(63,185,80,.15); color: var(--a); }
+    .tier-B { background: rgba(210,153,34,.15); color: var(--b); }
+    .tier-C { background: rgba(248,81,73,.15); color: var(--c); }
+    .cluster {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+      padding: 14px 16px; margin-bottom: 14px;
+    }
+    .cluster.tier-row-C { border-left: 3px solid var(--c); }
+    .cluster.tier-row-B { border-left: 3px solid var(--b); }
+    .cluster.tier-row-A { border-left: 3px solid var(--a); }
+    .cluster-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .cluster-head .type { font-weight: 600; }
+    .cluster-head .muted { color: var(--muted); }
+    .claim { padding: 8px 0; border-top: 1px dashed var(--line); }
+    .claim:first-of-type { border-top: none; }
+    .badges { display: flex; gap: 6px; align-items: center; margin-bottom: 3px; flex-wrap: wrap; }
+    .badge {
+      background: var(--badge); border: 1px solid var(--line); border-radius: 4px;
+      padding: 0 6px; font-size: 12px; color: var(--muted);
+    }
+    .badge.t1 { color: var(--a); } .badge.t2 { color: var(--b); } .badge.t3 { color: var(--muted); }
+    .quote { color: var(--fg); }
+    a { color: #58a6ff; }
+    a.archive { font-size: 12px; }
+    .empty { color: var(--muted); }
+  </style>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header>
+    <h1>wdp review</h1>
+    {% block header %}{% endblock %}
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

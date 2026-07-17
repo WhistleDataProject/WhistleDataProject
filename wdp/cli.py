@@ -715,6 +715,26 @@ def extract_cmd(
     raise typer.Exit(code=0)
 
 
+@app.command(name="review")
+def review_cmd(
+    match: str = typer.Option(..., "--match", help="match_id, e.g. fd537409"),
+    host: str = typer.Option("127.0.0.1", "--host", help="bind host (localhost only)"),
+    port: int = typer.Option(8765, "--port", help="bind port"),
+) -> None:
+    """Start the local review UI for a match (M4, SPEC §7: FastAPI + HTMX, localhost).
+
+    Serves the queue view — candidate clusters ordered Tier C first, each claim's
+    quote + source badge + archive link — reading through the minimal DuckDB loader
+    (PLAN A6). Single process; Ctrl-C to stop.
+    """
+    import uvicorn
+
+    from wdp.review import create_app
+
+    typer.echo(f"wdp review {match} — http://{host}:{port}")
+    uvicorn.run(create_app(match), host=host, port=port, log_level="warning")
+
+
 @app.command()
 def daily(
     since: str = typer.Option(
