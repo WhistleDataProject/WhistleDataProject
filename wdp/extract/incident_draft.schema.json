@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://whistledataproject.org/schemas/incident_draft.schema.json",
+  "title": "IncidentDraft",
+  "description": "Strict extraction output (SPEC §3.7). One candidate incident drafted by a provider from a cluster's claims + spine context. Participants carry name strings only; alias resolution to player/team IDs happens later in the review UI. Schema violations = extraction failure (retried once, then Tier B).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "match_id",
+    "type",
+    "minute",
+    "on_field_decision",
+    "final_decision",
+    "overturned",
+    "participants",
+    "confidence_notes"
+  ],
+  "properties": {
+    "match_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Spine match_id this incident belongs to (SPEC §2)."
+    },
+    "type": {
+      "type": "string",
+      "description": "Incident type; must be a wdp.claim.IncidentType value (SPEC §3.1).",
+      "enum": [
+        "goal",
+        "card_yellow",
+        "card_red",
+        "card_second_yellow",
+        "substitution",
+        "penalty_awarded",
+        "penalty_scored",
+        "penalty_missed",
+        "penalty_saved",
+        "var_check_penalty",
+        "var_check_goal",
+        "var_check_red",
+        "var_check_mistaken_identity",
+        "var_overturn_penalty_awarded",
+        "var_overturn_penalty_rescinded",
+        "var_overturn_goal_allowed",
+        "var_overturn_goal_disallowed",
+        "var_overturn_red_issued",
+        "var_overturn_card_rescinded",
+        "var_no_change",
+        "offside_flag",
+        "other"
+      ]
+    },
+    "minute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["period", "minute", "added"],
+      "description": "SPEC §3.1 minute.",
+      "properties": {
+        "period": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "1=1st half, 2=2nd, 3=ET1, 4=ET2, 5=penalty shootout."
+        },
+        "minute": {"type": "integer", "minimum": 0},
+        "added": {"type": "integer", "minimum": 0}
+      }
+    },
+    "on_field_decision": {
+      "type": "string",
+      "description": "Referee's on-field call before any VAR review (free text; \"\" if not applicable)."
+    },
+    "final_decision": {
+      "type": "string",
+      "description": "Decision that stood after review (free text; \"\" if not applicable)."
+    },
+    "overturned": {
+      "type": "boolean",
+      "description": "True iff the on-field decision was changed by VAR."
+    },
+    "participants": {
+      "type": "array",
+      "description": "People/teams involved; name strings only, resolved to IDs later (SPEC §3.7).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "player_name", "team_name"],
+        "properties": {
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "description": "e.g. conceded_by, won_by, booked, scorer."
+          },
+          "player_name": {
+            "type": "string",
+            "description": "Player display name, or \"\" for a team-only participant."
+          },
+          "team_name": {
+            "type": "string",
+            "description": "Team display name."
+          }
+        }
+      }
+    },
+    "confidence_notes": {
+      "type": "string",
+      "description": "Extractor's free-text caveats (ignored by consensus, SPEC §6)."
+    }
+  }
+}

@@ -38,6 +38,13 @@ from wdp.archive.wikipedia import WikipediaFetcher
 from wdp.claim import claims_to_jsonl, read_claims_jsonl, write_claims_jsonl
 from wdp.cluster import cluster
 from wdp.cluster.store import write_clusters_json
+from wdp.extract import (
+    ExtractionError,
+    build_providers,
+    compare,
+    get_extractor_names,
+)
+from wdp.extract.store import ClusterExtraction, MatchExtraction, write_extraction
 from wdp.parsers.driver import INCIDENT_PARSERS, merge_claims, parse_source
 from wdp.score import load_scoring_config, score_match, write_match_score
 
@@ -57,6 +64,8 @@ CLAIMS_DIR = REPO_ROOT / "data" / "claims"
 CLUSTERS_DIR = REPO_ROOT / "data" / "clusters"
 #: Committed shadow-score output (SPEC §1 score/: certainty tiers, shadow mode).
 SCORE_DIR = REPO_ROOT / "data" / "score"
+#: Local extraction output (SPEC §1: build/ is gitignored; extraction is local).
+EXTRACT_DIR = REPO_ROOT / "build" / "extract"
 #: Golden fixtures (SPEC §4: fixtures define correctness).
 FIXTURES_DIR = REPO_ROOT / "fixtures"
 #: Default number of Wayback retries per URL before a claim is marked ``failed``.
@@ -604,6 +613,105 @@ def cluster_cmd(
         spath = write_match_score(match_score, root=SCORE_DIR)
         typer.echo(f"  wrote {cpath}")
         typer.echo(f"  wrote {spath}")
+    raise typer.Exit(code=0)
+
+
+def _extract_runner():
+    """Seam for offline tests (SPEC §10): return a provider Runner or None.
+
+    ``None`` selects each provider's default subprocess runner (real ``claude`` /
+    ``codex`` / ``ollama`` CLIs). Tests monkeypatch this to inject a fake runner so
+    the full prompt→parse→validate path runs offline with no CLI installed.
+    """
+    return None
+
+
+def _load_match_claims(match_id: str):
+    """Load a match's claims: committed merged claims, else the golden fixture.
+
+    ``wdp extract`` runs locally over whatever claims are available: the committed
+    ``data/claims/{match}/claims.jsonl`` in production, falling back to
+    ``fixtures/{match}/golden/claims.jsonl`` (SPEC §4: fixtures define correctness)
+    so extraction is exercisable against a fixture match offline.
+    """
+    merged = CLAIMS_DIR / match_id / "claims.jsonl"
+    if merged.is_file():
+        claims = read_claims_jsonl(merged)
+        if claims:
+            return claims
+    golden = FIXTURES_DIR / match_id / "golden" / "claims.jsonl"
+    if golden.is_file():
+        return read_claims_jsonl(golden)
+    return []
+
+
+@app.command(name="extract")
+def extract_cmd(
+    match: str = typer.Option(..., "--match", help="match_id, e.g. fd537409"),
+    write: bool = typer.Option(
+        True, "--write/--no-write", help="write build/extract/{match}.json"
+    ),
+) -> None:
+    """Extract IncidentDrafts per cluster from the configured providers (M4, SPEC §6).
+
+    LOCAL step (SPEC §8: extraction never runs in the Actions daily ritual). For
+    each candidate cluster of the match, every ``WDP_EXTRACTORS`` provider drafts an
+    :class:`~wdp.extract.IncidentDraft` (strict-schema-validated, SPEC §3.7); the
+    informational consensus comparator (SPEC §6) reports field-level diffs. Output
+    goes to ``build/extract/{match}.json`` (gitignored) unless ``--no-write``.
+    """
+    names = get_extractor_names()
+    typer.echo(f"extract {match} (extractors: {', '.join(names)})")
+    claims = _load_match_claims(match)
+    if not claims:
+        typer.echo(f"  no claims for {match} (data/claims or fixtures golden)")
+        raise typer.Exit(code=0)
+
+    clusters = cluster(claims, match_id=match)
+    spine = _load_spine(match)
+    by_id = {c.claim_id: c for c in claims}
+    providers = build_providers(names, runner=_extract_runner())
+
+    cluster_extractions: list[ClusterExtraction] = []
+    for cl in sorted(clusters, key=lambda c: c.cluster_key):
+        members = [by_id[cid] for cid in cl.claim_ids if cid in by_id]
+        drafts = {}
+        failures = {}
+        for provider in providers:
+            try:
+                drafts[provider.name] = provider.extract(match, members, spine)
+            except ExtractionError as exc:  # SPEC §3.7 ⇒ Tier B routing signal
+                failures[provider.name] = str(exc)
+        report = compare(drafts) if drafts else None
+        cluster_extractions.append(
+            ClusterExtraction(
+                cluster_key=cl.cluster_key,
+                drafts=drafts,
+                failures=failures,
+                consensus=report,
+            )
+        )
+
+    n_drafts = sum(len(ce.drafts) for ce in cluster_extractions)
+    n_disagree = sum(
+        1 for ce in cluster_extractions if ce.consensus and ce.consensus.tier_b_signal
+    )
+    n_fail = sum(len(ce.failures) for ce in cluster_extractions)
+    typer.echo(
+        f"  {len(cluster_extractions)} cluster(s); {n_drafts} draft(s); "
+        f"{n_disagree} consensus mismatch(es); {n_fail} provider failure(s)"
+    )
+    for ce in cluster_extractions:
+        if ce.consensus and ce.consensus.tier_b_signal:
+            fields = ", ".join(d.field for d in ce.consensus.disagreements())
+            typer.echo(f"  ~ {ce.cluster_key[:12]} disagree on: {fields} (Tier B signal)")
+
+    if write:
+        extraction = MatchExtraction(
+            match_id=match, extractors=names, clusters=cluster_extractions
+        )
+        path = write_extraction(extraction, root=EXTRACT_DIR)
+        typer.echo(f"  wrote {path}")
     raise typer.Exit(code=0)
 
 
