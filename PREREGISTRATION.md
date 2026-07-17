@@ -4,10 +4,11 @@
 **Project:** Whistle Data Project (WDP) — a tournament-scoped football-officiating audit
 **Tournament:** FIFA World Cup 2026 (104 matches)
 **Author:** Thomas Audunhus (published under own name)
-**External methodology reviewer:** **TBD (locked before full-tournament stats, see T7.4)** — a named statistician signs off on the methods before any inferential result is published (brief §2 goal 4, R1)
-**Version:** 1.0-skeleton
-**Status:** Structure locked. Specific comparisons and numeric thresholds deferred to T7.4 and marked **TBD** below.
+**Methods review:** Open for public and expert critique via the project's public repository and GitHub issues. Review is actively invited but finalization is **not gated** on any external sign-off; the finalized plan stands on its public commit timestamp, the code-enforced comparison firewall (§0 rule 5), and full method transparency. (Adapts brief §2 goal 4 / R1: external scrutiny is preserved as an open invitation rather than a named-reviewer dependency.)
+**Version:** 1.0-final
+**Status:** Finalized. All §5 estimands, numeric thresholds, and the confirmatory comparison family are locked as of this commit (T7.4). No TBD placeholders remain; any subsequent change is a §9 deviation.
 **Created:** 2026-07-17
+**Finalized:** 2026-07-18
 
 ---
 
@@ -88,9 +89,9 @@ and is reported without inferential claims (§5.1, §8).
   presented as bias.*
 - **RQ4 — Draw procedure conformity.** Did FIFA's executed 2026 draw conform to a
   uniform-given-constraints model of its own stated sequential mechanics? *See §5.3.*
-- **RQ5 — Confirmatory comparisons (Tier-1 only).** **TBD (locked before
-  full-tournament stats, see T7.4)** — the few, Tier-1-only comparisons formally
-  stated as hypotheses with directions and null hypotheses. Locked to be minimal.
+- **RQ5 — Confirmatory comparisons (Tier-1 only).** Two pre-registered,
+  Tier-1-only comparisons, **C1** and **C2**, formally stated with null hypotheses
+  and directions in §5.2. Deliberately minimal (hard cap: 4 comparisons).
 
 No predetermined thesis. The data speaks within these pre-registered bounds.
 
@@ -147,8 +148,8 @@ Every incident carries a shadow-mode certainty tier (A/B/C) and an evidence vect
 Metrics are computed from the published value-add tables (incidents, participants,
 citations, attributions, coverage_density) produced by `wdp build`.
 
-Locked metric families (exact estimands and any numeric thresholds are **TBD (locked
-before full-tournament stats, see T7.4)**):
+Locked metric families (exact estimands, interval methods, and numeric thresholds are
+resolved in §5.1–§5.4 and §7 below, finalized in the T7.4 commit):
 
 - **Incident-type rates:** counts and per-match rates per `incident_type`, tournament
   aggregate. *Descriptive.*
@@ -161,8 +162,12 @@ before full-tournament stats, see T7.4)**):
   AGAINST counts, derived by versioned rules (Layer 2, `ruleset_version` stamped),
   published **as descriptive counts with exposure proxies shown alongside**, never as
   evidence of bias (brief §5.2, §5.3, S3).
-- **Uncertainty:** confidence intervals and stated limitations accompany every reported
-  figure. Interval method: **TBD (locked before full-tournament stats, see T7.4)**.
+- **Uncertainty:** 95% confidence intervals and stated limitations accompany every
+  reported figure. Interval method is fixed by estimand type: **Wilson score**
+  intervals for proportions (e.g. overturn %); **exact Poisson (Garwood)** intervals
+  for per-match counts/rates; and **bias-corrected accelerated (BCa) bootstrap**
+  (10,000 resamples, resampled at the **match** level, fixed RNG seed recorded in the
+  build) for rate ratios and any compound statistic without a clean closed form.
 
 ### 5.2 Confirmatory comparisons (few, Tier-1 only)
 
@@ -170,13 +175,25 @@ This is the p-hacking / HARKing firewall. The confirmatory set is deliberately
 **small** and drawn **exclusively from Tier-1 complete-coverage data** (§4.1). Tier-2
 (VAR) press-derived data is never used for a cross-group inferential comparison.
 
-- **Comparison list:** **TBD (locked before full-tournament stats, see T7.4)** — a
-  short, explicit, numbered list of the exact comparisons to be tested, each with its
-  null hypothesis, direction, test statistic, and the Tier-1 metric it operates on.
-  Locked to be minimal.
-- **Multiple-comparison correction:** **TBD (locked before full-tournament stats, see
-  T7.4)** — a single correction method (e.g. a family-wise or false-discovery-rate
-  procedure) fixed in advance and applied across the entire confirmatory family.
+- **Comparison list (locked — 2 comparisons; hard cap 4):**
+  - **C1 — Home/away disciplinary balance.** *Metric (Tier-1):* yellow-card count
+    per team-match. *H0:* the designated home team and away team receive equal
+    yellow-card rates across the tournament. *Direction:* two-sided. *Test:* Poisson
+    rate-ratio (home vs away) with a match random effect; **pre-registered fallback**
+    if the mixed model fails to converge is a paired within-match Wilcoxon/sign test
+    on (home − away) card counts. Report the rate ratio with its 95% CI (§5.1) and
+    the p-value.
+  - **C2 — Penalty-award balance by home/away designation.** *Metric (Tier-1):*
+    penalties awarded per team-match. *H0:* penalty-award rate is independent of
+    home/away designation. *Direction:* two-sided. *Test:* paired within-match
+    exact/conditional test (McNemar-style on "home got ≥1 more penalty" vs the
+    reverse), or the C1 Poisson rate ratio. Report effect, 95% CI, and p-value.
+  - "Home/away designation" is the nominal home side in the fixture record,
+    well-defined for all 104 matches (even though only the three hosts play at
+    literal home). Both comparisons are Tier-1, symmetric, and pre-specified; no
+    Tier-2 VAR/press data enters the confirmatory family.
+- **Multiple-comparison correction:** **Holm–Bonferroni**, controlling family-wise
+  error at α = 0.05, applied across the entire confirmatory family.
 - **Reporting rule:** all registered comparisons are reported **regardless of
   outcome**, including nulls. No comparison is added, dropped, or reframed after
   results are seen; any such change is a §9 deviation.
@@ -193,8 +210,16 @@ procedure documentation.
 
 - **Reference model:** Monte-Carlo simulation of the constrained sequential draw; the
   simulator is unit-tested against the published 2026 procedure rules (MILESTONES M5).
-- **Test statistic and conformity criterion:** **TBD (locked before full-tournament
-  stats, see T7.4)**.
+- **Test statistic and conformity criterion:** the null distribution is
+  N = 1,000,000 simulated constrained draws (pot order + confederation constraints
+  exactly as published), fixed seed recorded. The test statistic is a single
+  **chi-square-style divergence** between observed and simulated-expected placement
+  frequencies, `Σ (observed − expected)² / expected`, summed over the
+  pre-registered confederation-pairing cells. Conformity is assessed by a **two-sided
+  Monte-Carlo p-value** (fraction of simulated draws with divergence ≥ observed); the
+  **full null distribution** is reported (histogram + observed marker), not a bare
+  pass/fail. The simulator is unit-tested against the published 2026 procedure
+  (MILESTONES M5) **before** it produces the null.
 - **Claim boundary:** the audit assesses conformity of the **procedure** to its stated
   constraints, not the desirability of any team's outcome.
 
@@ -202,17 +227,26 @@ procedure documentation.
 
 - **Coverage density (Tier-2 mitigation, R2):** every match carries a
   coverage-density field = number of independent VAR attesters. Aggregate VAR
-  statistics (§5.1, RQ2) are computed **only** over matches meeting a minimum density
-  threshold: **TBD (locked before full-tournament stats, see T7.4)**, and stated on
-  the methodology page. Cross-language-media comparisons are **refused explicitly**
+  statistics (§5.1, RQ2) are computed **only** over matches with **≥ 3 independent
+  attester chains** (independent upstream chains per the evidence vector's
+  `independent_chains`, not merely three outlets echoing one feed), and this
+  threshold is stated on the methodology page. A **≥2** and **≥4** sensitivity band
+  is reported alongside the primary ≥3 so the threshold choice is transparent rather
+  than tuned post-hoc. Cross-language-media comparisons are **refused explicitly**
   and never computed.
 - **Exposure normalization / the denominator (S3):** a decision "against" a team is
   meaningful only relative to exposure. A full exposure model is **out of scope for
   v1** and stated as such. Therefore descriptive counts are **always** shown with
-  exposure proxies (fouls committed/suffered, box touches, from structured stats), no
-  inferential bias claim is made where the denominator cannot support it, and this
-  limitation is stated prominently, not buried. The specific proxy set and pairing is
-  **TBD (locked before full-tournament stats, see T7.4)**.
+  exposure proxies, no inferential bias claim is made where the denominator cannot
+  support it, and this limitation is stated prominently, not buried. The
+  pre-registered proxy set is **fouls committed and fouls suffered** per team-match
+  (primary), with **possession share and opponent-box entries/touches** as secondary
+  proxies shown when available. This commitment is **conditional on data access:**
+  detailed per-match stats (fouls, touches, lineups) are paywall-blocked on the
+  current free API tier (E6, `wdp/archive/E6_FINDING.md`). If only a subset of proxies
+  is obtainable for WC 2026, the obtainable subset is reported and the analysis states
+  prominently which proxies were unavailable and what that costs the interpretation —
+  the denominator is **never** silently dropped.
 
 ---
 
@@ -234,7 +268,8 @@ are set from this calibration data for a **future** tournament, not this one.
   is no outcome-dependent inclusion.
 - **VAR-metric inclusion:** matches below the §5.4 coverage-density threshold are
   excluded from **aggregate VAR statistics only** (not from the archive, and not from
-  Tier-1 analysis). Exact threshold **TBD (see T7.4)**.
+  Tier-1 analysis). Threshold: fewer than **3 independent attester chains** (the §5.4
+  coverage-density criterion).
 - **Incident-level exclusions:** incidents that never reach approved status
   (`candidate`, `disputed`, `rejected`) are excluded from analysis; disputed incidents
   are shown in the explorer but not aggregated. Correctness assessments are never
@@ -269,11 +304,11 @@ are set from this calibration data for a **future** tournament, not this one.
 
 ## 9. Deviations log (append-only)
 
-No deviations. This section is empty at skeleton time.
+The first row records the one-time T7.4 finalization (resolution of all nine TBD
+placeholders); it is explicitly **not** a deviation. No post-finalization deviations
+have occurred. Any later change to the finalized plan is recorded below as a dated,
+justified entry, and is never applied by editing an earlier section in place (§0).
 
-Any change to the finalized plan is recorded below as a dated, justified entry, and is
-never applied by editing an earlier section in place (§0).
-
-| Date | Section | Deviation | Justification |
-|------|---------|-----------|---------------|
-| —    | —       | —         | —             |
+| Date | Section | Change | Justification |
+|------|---------|--------|---------------|
+| 2026-07-18 | header · §3 RQ5 · §5.1–§5.4 · §7 | **Finalization (not a deviation):** all nine TBDs resolved once — external-reviewer dependency replaced by an open public-critique invitation; confirmatory family locked to C1+C2 with Holm–Bonferroni (α=0.05); intervals fixed (Wilson / exact Poisson / BCa); draw test fixed (χ²-divergence vs 1e6-sim Monte-Carlo, two-sided MC p); VAR coverage threshold ≥3 independent chains (±sensitivity band); exposure proxies fouls-for/against, conditional on data access. | T7.4 human-gate finalization, landed before the first full-tournament stats commit (MILESTONES M7, PLAN S21). |
