@@ -31,7 +31,12 @@ sources:
     publisher: FIFA
     type: authority
     base_trust: 1
-    url_pattern: "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/match-center/{fifa_match_id}"  # VERIFY
+    url_pattern: "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/match-center/{fifa_match_id}"  # PARTIAL 2026-07-17
+    # The match-center BASE path (…/canadamexicousa2026/match-center) was confirmed
+    # live (HTTP 200) 2026-07-17. The per-match {fifa_match_id} suffix could NOT be
+    # verified: no FIFA match id is present in the fdorg spine and none was
+    # available offline, so the exact per-match slug/id format is unconfirmed.
+    # {fifa_match_id} must be supplied via the spine `source_ids` block.
     license_notes: >-
       Own scraping of public pages; schedule, results, referee crews.
       Redistribution-safe framing source per SPEC §11.
@@ -88,7 +93,11 @@ sources:
     publisher: Wikimedia
     type: var_claims
     base_trust: 3
-    url_pattern: "https://en.wikipedia.org/wiki/{page_title}"  # VERIFY
+    url_pattern: "https://en.wikipedia.org/wiki/{page_title}"  # VERIFIED 2026-07-17
+    # URL shape confirmed live (HTTP 200) against a real article. {page_title} is
+    # the article title with underscores (e.g. 2026_FIFA_World_Cup_final); the
+    # per-match title is not derivable from the fdorg spine, so it is supplied via
+    # the spine `source_ids` block.
     license_notes: >-
       Fast tertiary attester, crowd-sourced; cannot complete a quorum alone (E7).
       CC BY-SA content.
@@ -98,7 +107,11 @@ sources:
     publisher: TheSportsDB
     type: supplement
     base_trust: 3
-    url_pattern: "https://www.thesportsdb.com/api/v1/json/{tsdb_key}/lookuptimeline.php?id={tsdb_event_id}"  # VERIFY
+    url_pattern: "https://www.thesportsdb.com/api/v1/json/{tsdb_key}/lookuptimeline.php?id={tsdb_event_id}"  # VERIFIED 2026-07-17
+    # Endpoint confirmed live (HTTP 200, valid JSON) with the public dev key 123.
+    # {tsdb_key} is filled from WDP_TSDB_KEY (default "123"); {tsdb_event_id} is a
+    # TheSportsDB event id, not derivable from the fdorg spine, so it is supplied
+    # via the spine `source_ids` block.
     license_notes: >-
       Free key (WDP_TSDB_KEY). Crowd-sourced, tier 3 max, supplementary
       attester only. Redistribution ToS check pending (brief §12.3).
