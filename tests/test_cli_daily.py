@@ -217,19 +217,19 @@ def test_daily_workflow_yaml_is_valid_and_crons_at_03_utc():
     assert "workflow_dispatch" in triggers
 
 
-def test_daily_workflow_commit_scope_is_spine_only():
-    """SPEC §9: the bot commit step stages ONLY data/spine, never other data/."""
+def test_daily_workflow_commit_scope_is_spine_and_claims_only():
+    """SPEC §9: the bot commit stages ONLY data/spine + data/claims, never other data/."""
     wf = yaml.safe_load(WORKFLOW.read_text())
     steps = wf["jobs"]["archive"]["steps"]
     commit = next(s for s in steps if "add data/spine" in s.get("run", ""))
     script = commit["run"]
-    assert "git add data/spine" in script
-    # the commit script itself stages nothing but data/spine
+    assert "git add data/spine data/claims" in script
+    # the commit script itself stages nothing but data/spine + data/claims
     assert "data/decisions" not in script
     assert "data/aliases" not in script
     assert "git add rules" not in script
     for git_add in [ln.strip() for ln in script.splitlines() if "git add" in ln]:
-        assert git_add == "git add data/spine", git_add
+        assert git_add == "git add data/spine data/claims", git_add
 
 
 def test_daily_workflow_env_is_only_the_two_data_tokens():

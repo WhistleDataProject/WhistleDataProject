@@ -16,6 +16,7 @@ import json
 import os
 import shutil
 import tempfile
+import time
 from pathlib import Path
 
 import typer
@@ -30,10 +31,11 @@ from wdp.archive.fdorg import FdorgFetcher, match_id_for
 from wdp.archive.fifa_web import FifaWebFetcher
 from wdp.archive.guardian import GuardianFetcher
 from wdp.archive.sources import load_sources
+from wdp.archive.snapshot import SnapshotQueue, SnapshotResult
 from wdp.archive.store import ArchiveStore
 from wdp.archive.tsdb import TsdbFetcher
 from wdp.archive.wikipedia import WikipediaFetcher
-from wdp.claim import claims_to_jsonl, write_claims_jsonl
+from wdp.claim import claims_to_jsonl, read_claims_jsonl, write_claims_jsonl
 from wdp.parsers.driver import INCIDENT_PARSERS, merge_claims, parse_source
 
 load_dotenv()
@@ -49,6 +51,15 @@ SPINE_DIR = REPO_ROOT / "data" / "spine"
 CLAIMS_DIR = REPO_ROOT / "data" / "claims"
 #: Golden fixtures (SPEC §4: fixtures define correctness).
 FIXTURES_DIR = REPO_ROOT / "fixtures"
+#: Default number of Wayback retries per URL before a claim is marked ``failed``.
+SNAPSHOT_RETRIES = 3
+#: ``retrieved_at`` stamped on claims parsed by the daily full-corpus pass.
+PARSE_RETRIEVED_AT = "2026-07-17T19:20:00Z"
+
+
+def _snapshot_sleep(seconds: float) -> None:
+    """Backoff wait for the snapshot queue (module seam so tests inject a no-op)."""
+    time.sleep(seconds)
 
 
 class _Skip(Exception):
@@ -394,6 +405,107 @@ def claims(
     raise typer.Exit(code=0)
 
 
+def _build_snapshot_queue(retries: int) -> SnapshotQueue:
+    """Snapshot queue sharing the CLI fetcher seam, with an injectable backoff sleep.
+
+    ``sleep`` resolves ``_snapshot_sleep`` from module globals at call time so tests
+    that monkeypatch ``cli._snapshot_sleep`` disable real waiting.
+    """
+    return SnapshotQueue(
+        fetcher=_build_fetcher(),
+        retries=retries,
+        sleep=lambda seconds: _snapshot_sleep(seconds),
+    )
+
+
+def _iter_claims_files(root: Path, match: str | None):
+    """Yield every committed ``*.jsonl`` under ``data/claims`` (optionally one match).
+
+    Covers both the merged ``claims.jsonl`` and the per-source ``{source}.jsonl`` so
+    the ``archive_status`` machine is advanced consistently across every copy of a
+    claim. Missing dirs yield nothing (never a crash).
+    """
+    if match is not None:
+        match_dirs = [root / match]
+    elif root.is_dir():
+        match_dirs = [d for d in sorted(root.iterdir()) if d.is_dir()]
+    else:
+        match_dirs = []
+    for match_dir in match_dirs:
+        if not match_dir.is_dir():
+            continue
+        for path in sorted(match_dir.glob("*.jsonl")):
+            yield path
+
+
+def _snapshot_claims_files(
+    queue: SnapshotQueue, root: Path, match: str | None, *, retry: bool
+) -> SnapshotResult:
+    """Drive the snapshot queue over the committed claim files under ``root``.
+
+    Each file is read, its claims' ``archive_status`` machine advanced in place, and
+    the file rewritten deterministically. A per-file read/parse error is logged and
+    skipped — one bad file never aborts the pass (SPEC §8: never fatal).
+    """
+    total = SnapshotResult()
+    for path in _iter_claims_files(root, match):
+        try:
+            claims = read_claims_jsonl(path)
+        except Exception as exc:  # unreadable/corrupt file: report, skip, never crash
+            typer.echo(f"  {path} error: {type(exc).__name__}: {exc}")
+            continue
+        if not claims:
+            continue
+        res = queue.process(claims, retry=retry)
+        path.write_text(claims_to_jsonl(claims), encoding="utf-8")
+        total.snapshotted += res.snapshotted
+        total.failed += res.failed
+        total.skipped += res.skipped
+        total.attempts += res.attempts
+        total.failures.extend(res.failures)
+        rel = path.relative_to(root)
+        typer.echo(
+            f"  {str(rel):28} snapshotted={res.snapshotted} "
+            f"failed={res.failed} skipped={res.skipped}"
+        )
+    return total
+
+
+@app.command()
+def snapshot(
+    match: str = typer.Option(
+        None, "--match", help="restrict to data/claims/{match} (default: all matches)"
+    ),
+    retry: bool = typer.Option(
+        False,
+        "--retry",
+        help="re-process failed AND pending claims (recovers earlier 503s); "
+        "without it only pending claims are attempted",
+    ),
+    retries: int = typer.Option(
+        SNAPSHOT_RETRIES, "--retries", help="Wayback retries per URL before 'failed'"
+    ),
+) -> None:
+    """Submit claim source URLs to the archive.org Wayback machine (SPEC §3.2 / §8).
+
+    Drives each claim's ``archive_status`` state machine (``pending`` -> ``snapshotted``
+    on capture, -> ``failed`` after retries) mutating ONLY ``archive_status`` /
+    ``archived_url``. ``--retry`` re-attempts ``failed`` items too, so a URL that 503'd
+    on an earlier pass can recover. A failed capture is logged, never fatal.
+    """
+    queue = _build_snapshot_queue(retries)
+    typer.echo(
+        f"snapshot {'--retry ' if retry else ''}"
+        f"(scope: {match or 'all matches'} under {CLAIMS_DIR})"
+    )
+    total = _snapshot_claims_files(queue, CLAIMS_DIR, match, retry=retry)
+    typer.echo(
+        f"snapshot done: snapshotted={total.snapshotted} failed={total.failed} "
+        f"skipped={total.skipped} (http attempts={total.attempts})"
+    )
+    raise typer.Exit(code=0)
+
+
 @app.command()
 def archive(
     match: str = typer.Option(None, "--match", help="match_id, e.g. fd537388"),
@@ -436,11 +548,13 @@ def daily(
 ) -> None:
     """Daily ritual (SPEC §8): archive -> parse -> snapshot -> cluster -> commit.
 
-    Implemented now: the archive / spine-refresh stage (M0). ``parse``,
-    ``snapshot queue`` and ``cluster`` are later milestones (M2/M3) and are
-    clearly-marked no-op stage hooks. The git commit of ``data/spine`` is done by
-    the Actions workflow (SPEC §9 boundary: Actions only ever touches ``data/``),
-    NOT here, so ``wdp daily`` is safe to run in CI.
+    Implemented now: archive / spine-refresh (M0), full-corpus parse into
+    ``data/claims`` and the archive.org snapshot queue (M2). Per-match parse errors
+    and per-URL snapshot failures are logged and skipped — never fatal. ``cluster``
+    is a later milestone (M3), a clearly-marked no-op hook. The git commit of
+    ``data/spine`` + ``data/claims`` is done by the Actions workflow (SPEC §9
+    boundary: Actions only ever touches ``data/``), NOT here, so ``wdp daily`` is
+    safe to run in CI.
 
     Scope depends on the private archive (``WDP_RAW_ARCHIVE_PATH``, SPEC §9):
     - configured  -> full pass: spine refresh + all raw press/FIFA payloads.
@@ -476,8 +590,10 @@ def daily(
         typer.echo(
             f"daily archive stage [{scope}]: {len(universe)}/{len(fixtures)} WC matches"
         )
+        match_ids: list[str] = []
         for fixture in universe:
             match_id = match_id_for(fixture["id"])
+            match_ids.append(match_id)
             try:
                 _, path = fdorg.fetch_spine(fixture["id"])
                 typer.echo(f"  spine {match_id} -> data/spine/{path.name}")
@@ -486,15 +602,52 @@ def daily(
             if private:
                 _archive_one_match(match_id, store, fetcher, only=_NON_SPINE_SOURCES)
 
-        # --- Stages 2-4: later-milestone no-op hooks -------------------------
-        typer.echo("daily parse stage:    TODO (M2 parsers) — no-op")
-        typer.echo("daily snapshot stage: TODO (M2 snapshot queue) — no-op")
+        # --- Stage 2: parse every archived match into data/claims ------------
+        # Full-corpus parse (SPEC §8 / PLAN T2.9): parse each match's archived raw
+        # into a merged claims.jsonl. Per-match errors are logged and skipped —
+        # never fatal. Spine-only mode has no private raw, so nothing parses.
+        typer.echo("daily parse stage:")
+        parsed = 0
+        for match_id in match_ids:
+            try:
+                per_source, merged = _parse_match_claims(match_id, PARSE_RETRIEVED_AT, None)
+            except Exception as exc:  # defensive: a whole-match crash stays non-fatal
+                typer.echo(f"  {match_id} error: {type(exc).__name__}: {exc}")
+                continue
+            if not merged:
+                continue
+            for source_id, source_claims in per_source.items():
+                write_claims_jsonl(source_claims, match_id, source_id, root=CLAIMS_DIR)
+            merged_path = CLAIMS_DIR / match_id / "claims.jsonl"
+            merged_path.parent.mkdir(parents=True, exist_ok=True)
+            merged_path.write_text(claims_to_jsonl(merged), encoding="utf-8")
+            typer.echo(f"  {match_id}: {len(merged)} merged claim(s) -> {merged_path}")
+            parsed += 1
+        typer.echo(f"daily parse stage done: {parsed} match(es) with claims")
+
+        # --- Stage 3: snapshot claim source URLs (archive.org Wayback) -------
+        # Scoped to THIS run's matches so the daily job never re-snapshots the whole
+        # committed corpus; a failed capture flips a claim to 'failed' (non-fatal),
+        # recoverable later via `wdp snapshot --retry`.
+        typer.echo("daily snapshot stage:")
+        snap_queue = _build_snapshot_queue(SNAPSHOT_RETRIES)
+        snap_total = SnapshotResult()
+        for match_id in match_ids:
+            res = _snapshot_claims_files(snap_queue, CLAIMS_DIR, match_id, retry=False)
+            snap_total.snapshotted += res.snapshotted
+            snap_total.failed += res.failed
+        typer.echo(
+            f"daily snapshot stage done: snapshotted={snap_total.snapshotted} "
+            f"failed={snap_total.failed}"
+        )
+
+        # --- Stage 4: cluster (M3) -------------------------------------------
         typer.echo("daily cluster stage:  TODO (M3 clustering) — no-op")
 
         # --- Stage 5: commit (done by the Actions workflow, not here) --------
         typer.echo(
             "daily commit stage: handled by the Actions workflow "
-            "(git add data/spine only, SPEC §9)"
+            "(git add data/spine + data/claims, SPEC §9)"
         )
     finally:
         if ephemeral_root is not None:
