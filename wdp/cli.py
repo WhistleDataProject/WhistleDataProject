@@ -33,6 +33,8 @@ from wdp.archive.sources import load_sources
 from wdp.archive.store import ArchiveStore
 from wdp.archive.tsdb import TsdbFetcher
 from wdp.archive.wikipedia import WikipediaFetcher
+from wdp.claim import claims_to_jsonl, write_claims_jsonl
+from wdp.parsers.driver import INCIDENT_PARSERS, merge_claims, parse_source
 
 load_dotenv()
 
@@ -43,6 +45,10 @@ SOURCES_FILE = REPO_ROOT / "rules" / "sources.yaml"
 DRAW_RULES_FILE = REPO_ROOT / "rules" / "draw-2026.yaml"
 #: Committed spine location (SPEC §1). Overridable in tests.
 SPINE_DIR = REPO_ROOT / "data" / "spine"
+#: Committed canonical claims (SPEC §1: data/claims/{match_id}/{source_id}.jsonl).
+CLAIMS_DIR = REPO_ROOT / "data" / "claims"
+#: Golden fixtures (SPEC §4: fixtures define correctness).
+FIXTURES_DIR = REPO_ROOT / "fixtures"
 
 
 class _Skip(Exception):
@@ -268,6 +274,124 @@ def sources() -> None:
     registry = yaml.safe_load(SOURCES_FILE.read_text())
     for source in registry["sources"]:
         typer.echo(f"{source['id']:12} trust={source['base_trust']}  {source['name']}")
+
+
+def _latest_archived_raw(match_id: str, source_id: str, ext: str) -> str | None:
+    """Read the latest archived raw for ``(match, source)`` from the private archive.
+
+    Layout SPEC §1: ``{WDP_RAW_ARCHIVE_PATH}/{match_id}/{source_id}/{timestamp}.{ext}``.
+    Returns ``None`` if the archive is unconfigured or has no payload for the source.
+    """
+    root = os.environ.get("WDP_RAW_ARCHIVE_PATH")
+    if not root:
+        return None
+    src_dir = Path(root) / match_id / source_id
+    if not src_dir.is_dir():
+        return None
+    payloads = sorted(
+        p for p in src_dir.iterdir() if p.is_file() and not p.name.endswith(".sha256")
+    )
+    return payloads[-1].read_text(encoding="utf-8") if payloads else None
+
+
+def _load_raw_for_source(match_id: str, source_id: str, ext: str, raw_dir: Path | None) -> str | None:
+    """Locate one source's archived raw: an explicit flat ``raw_dir`` else the private archive.
+
+    ``raw_dir`` is the fixtures/offline shape (``{raw_dir}/{source_id}.{ext}``); without it the
+    private raw archive (``WDP_RAW_ARCHIVE_PATH``) is consulted for the latest payload.
+    """
+    if raw_dir is not None:
+        candidate = raw_dir / f"{source_id}.{ext}"
+        return candidate.read_text(encoding="utf-8") if candidate.is_file() else None
+    return _latest_archived_raw(match_id, source_id, ext)
+
+
+def _parse_match_claims(
+    match_id: str, retrieved_at: str, raw_dir: Path | None
+) -> tuple[dict[str, list], list]:
+    """Run every incident parser for ``match_id`` over its archived raw; merge.
+
+    Returns ``(per_source_claims, merged_claims)``. A source with no raw payload or a
+    parser error is skipped (never fatal — SPEC §8 / PLAN T2.9 "errors logged, never
+    fatal"); the reason is echoed. ``merged_claims`` is the deterministic union.
+    """
+    per_source: dict[str, list] = {}
+    for source_id, (_module, ext) in INCIDENT_PARSERS.items():
+        raw = _load_raw_for_source(match_id, source_id, ext, raw_dir)
+        if raw is None:
+            typer.echo(f"  {source_id:12} skip: no archived raw")
+            continue
+        try:
+            claims = parse_source(source_id, raw, match_id=match_id, retrieved_at=retrieved_at)
+        except Exception as exc:  # parser error: report, never crash the pass
+            typer.echo(f"  {source_id:12} error: {type(exc).__name__}: {exc}")
+            continue
+        per_source[source_id] = claims
+        typer.echo(f"  {source_id:12} {len(claims)} claim(s)")
+    return per_source, merge_claims(per_source)
+
+
+@app.command()
+def claims(
+    match: str = typer.Option(..., "--match", help="match_id, e.g. fd537409"),
+    raw_dir: str = typer.Option(
+        None,
+        "--raw-dir",
+        help="flat dir of {source}.{ext} raw (defaults to the private archive; "
+        "pass a fixtures raw dir to parse offline)",
+    ),
+    fixtures: bool = typer.Option(
+        False, "--fixtures", help="read raw from fixtures/{match}/raw (offline shortcut)"
+    ),
+    retrieved_at: str = typer.Option(
+        "2026-07-17T19:20:00Z", "--retrieved-at", help="stamp recorded on each claim"
+    ),
+    check: bool = typer.Option(
+        False, "--check", help="compare merged output against fixtures/{match}/golden/claims.jsonl"
+    ),
+    write: bool = typer.Option(
+        True, "--write/--no-write", help="write data/claims/{match}/{source}.jsonl + claims.jsonl"
+    ),
+) -> None:
+    """Parse every source's archived raw for a match into a merged ``claims.jsonl`` (M2 box 1).
+
+    Runs all per-source incident parsers (bbc/guardian/espn/wikipedia/tsdb; fifa_web carries
+    the referee crew, not incidents) over the match's archived raw and merges them into the
+    deterministic per-match claim set (SPEC §4 "fixtures define correctness"). Writes the
+    per-source ``data/claims/{match}/{source}.jsonl`` and the merged
+    ``data/claims/{match}/claims.jsonl`` unless ``--no-write``. ``--check`` asserts the merged
+    output reproduces the fixture golden byte-for-byte.
+    """
+    resolved_raw_dir: Path | None = None
+    if fixtures:
+        resolved_raw_dir = FIXTURES_DIR / match / "raw"
+    elif raw_dir:
+        resolved_raw_dir = Path(raw_dir)
+
+    typer.echo(f"claims {match} (raw: {resolved_raw_dir or 'private archive'})")
+    per_source, merged = _parse_match_claims(match, retrieved_at, resolved_raw_dir)
+    merged_text = claims_to_jsonl(merged)
+    typer.echo(f"  merged: {len(merged)} claim(s) from {len(per_source)} source(s)")
+
+    if write:
+        for source_id, source_claims in per_source.items():
+            write_claims_jsonl(source_claims, match, source_id, root=CLAIMS_DIR)
+        merged_path = CLAIMS_DIR / match / "claims.jsonl"
+        merged_path.parent.mkdir(parents=True, exist_ok=True)
+        merged_path.write_text(merged_text, encoding="utf-8")
+        typer.echo(f"  wrote {merged_path}")
+
+    if check:
+        golden = FIXTURES_DIR / match / "golden" / "claims.jsonl"
+        if not golden.is_file():
+            typer.echo(f"  check: no golden at {golden}", err=True)
+            raise typer.Exit(code=2)
+        if merged_text == golden.read_text(encoding="utf-8"):
+            typer.echo("  check: OK (merged == golden)")
+        else:
+            typer.echo("  check: MISMATCH (merged != golden)", err=True)
+            raise typer.Exit(code=1)
+    raise typer.Exit(code=0)
 
 
 @app.command()
