@@ -1,0 +1,46 @@
+# data/aliases.yaml — canonical entity id registry (SPEC §2).
+#
+# Id scheme (SPEC §2): teams t{n}, players p{n}, referees r{n}. Canonical
+# integers are minted HERE, per-namespace, seeded from the football-data.org
+# spine (data/spine/{match_id}.json).
+#
+# Minting rule (deterministic, append-only) — see wdp/entities.mint_from_spine:
+#   1. Teams first, ordered by football-data fd_id ascending (name as tiebreak).
+#   2. Then players, in team-mint order, each team's lineup then bench,
+#      ordered by fd_id ascending (name as tiebreak).
+#   3. Then referees, ordered by fd_id ascending (name as tiebreak).
+# Within a namespace, a new entity always takes max(existing)+1, so existing ids
+# are never renumbered when the registry is extended.
+#
+# Each entity carries its authoritative `name` plus a `variants` list of known
+# name forms (tla/short-name/cross-source spellings). Resolution is exact after
+# normalization (accents, case, whitespace, initials) — it NEVER guesses; see
+# wdp/entities.py.
+#
+# LINEUP / PLAYER CAVEAT (E6, wdp/archive/E6_FINDING.md): the football-data.org
+# free tier returns NO lineups, and API-Football's free plan only covers seasons
+# 2022-2024 (not WC-2026). So 2026 fixture lineups + substitution minutes are
+# PAYWALL-BLOCKED pending a paid API-Football plan; `players:` stays empty until
+# then. The mint + lineup-normalization CODE path is proven against paid-tier /
+# apifootball-2022-shaped payloads in the tests — no 2026 player ids are invented.
+
+teams:
+  t1:
+    name: Argentina
+    fd_id: 762
+    variants:
+    - Argentina
+    - ARG
+  t2:
+    name: England
+    fd_id: 770
+    variants:
+    - England
+    - ENG
+players: {}
+referees:
+  r1:
+    name: Ismail Elfath
+    fd_id: 76608
+    variants:
+    - Ismail Elfath
