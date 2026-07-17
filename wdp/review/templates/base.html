@@ -50,6 +50,35 @@
     a { color: #58a6ff; }
     a.archive { font-size: 12px; }
     .empty { color: var(--muted); }
+    .decidezone { margin-top: 10px; display: flex; align-items: center; gap: 10px; }
+    .decided { font-weight: 600; font-size: 12px; text-transform: capitalize; }
+    .decided-approve { color: var(--a); }
+    .decided-dispute { color: var(--b); }
+    .decided-reject { color: var(--c); }
+    button {
+      background: var(--badge); color: var(--fg); border: 1px solid var(--line);
+      border-radius: 5px; padding: 4px 12px; cursor: pointer; font: inherit;
+    }
+    button:hover { border-color: #3d444d; }
+    .btn-approve { color: var(--a); }
+    .btn-dispute { color: var(--b); }
+    .btn-reject { color: var(--c); }
+    .editor-form {
+      margin-top: 12px; padding: 12px; background: #12151b;
+      border: 1px solid var(--line); border-radius: 6px;
+    }
+    .editor-form .field { margin-bottom: 10px; }
+    .editor-form label {
+      display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px;
+    }
+    .editor-form input, .editor-form select {
+      background: var(--bg); color: var(--fg); border: 1px solid var(--line);
+      border-radius: 4px; padding: 3px 6px; font: inherit;
+    }
+    .editor-form .prow, .editor-form .crow {
+      display: flex; gap: 6px; margin-bottom: 4px; align-items: center;
+    }
+    .editor-form .actions { display: flex; gap: 8px; margin-top: 6px; }
   </style>
   {% block head %}{% endblock %}
 </head>

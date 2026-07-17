@@ -45,6 +45,9 @@
           <div class="quote">{{ claim.quote }}</div>
         </div>
       {% endfor %}
+      {% set decision = decisions.get(c.cluster_key) %}
+      {% include "_decidezone.html" %}
+      <div class="editor-slot" id="editor-{{ c.cluster_key[:12] }}"></div>
     </section>
   {% endfor %}
 {% endblock %}

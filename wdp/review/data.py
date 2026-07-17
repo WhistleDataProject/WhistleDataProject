@@ -81,13 +81,55 @@ class ReviewCluster(BaseModel):
         return TIER_ORDER.get(self.tier, 99)
 
 
+class RosterPlayer(BaseModel):
+    """A selectable player for the participant dropdowns (from spine lineups)."""
+
+    id: str
+    name: str
+    team_name: str
+
+
 class ReviewMatch(BaseModel):
-    """Everything the queue view needs for one match."""
+    """Everything the queue + draft editor need for one match."""
 
     match_id: str
     home_team: str
     away_team: str
     clusters: list[ReviewCluster]
+    roster: list[RosterPlayer] = []  # spine lineups+bench, both teams (SPEC §7)
+
+    def cluster(self, cluster_key: str) -> ReviewCluster | None:
+        return next((c for c in self.clusters if c.cluster_key == cluster_key), None)
+
+
+def _roster_from_spine(spine: dict | None) -> list[RosterPlayer]:
+    """Players from both teams' lineup+bench (empty until spine lineups populate)."""
+    if not spine:
+        return []
+    players: list[RosterPlayer] = []
+    for key in ("home_team", "away_team"):
+        team = spine.get(key) or {}
+        team_name = team.get("name", "")
+        for group in ("lineup", "bench"):
+            for p in team.get(group) or []:
+                pid = p.get("fd_id") or p.get("id") or p.get("player_id")
+                name = p.get("name") or p.get("player_name") or ""
+                if name:
+                    players.append(
+                        RosterPlayer(id=str(pid) if pid else name, name=name, team_name=team_name)
+                    )
+    return players
+
+
+def cluster_defaults(rc: ReviewCluster) -> dict:
+    """Editor prefill for a cluster: the majority type + minute across its claims."""
+    from collections import Counter
+
+    if not rc.claims:
+        return {"type": rc.type_group, "period": rc.period, "minute": rc.anchor_minute, "added": 0}
+    type_ = Counter(c.incident_type for c in rc.claims).most_common(1)[0][0]
+    eff = Counter((c.period, c.minute, c.added) for c in rc.claims).most_common(1)[0][0]
+    return {"type": type_, "period": eff[0], "minute": eff[1], "added": eff[2]}
 
 
 def _review_claim(c: Claim, base_trust: int) -> ReviewClaim:
@@ -157,7 +199,11 @@ def build_review_match(
     home = (spine or {}).get("home_team", {}).get("name", match_id)
     away = (spine or {}).get("away_team", {}).get("name", "")
     return ReviewMatch(
-        match_id=match_id, home_team=home, away_team=away, clusters=review_clusters
+        match_id=match_id,
+        home_team=home,
+        away_team=away,
+        clusters=review_clusters,
+        roster=_roster_from_spine(spine),
     )
 
 

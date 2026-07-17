@@ -1,0 +1,14 @@
+<div class="decidezone" id="decidezone-{{ c.cluster_key[:12] }}">
+  {% if decision %}
+    <span class="decided decided-{{ decision.action }}">
+      ✓ {{ decision.action }}{% if decision.incident_seq %} · inc #{{ decision.incident_seq }}{% endif %}
+    </span>
+  {% endif %}
+  <button class="edit-btn"
+          hx-get="/cluster/{{ c.cluster_key }}/editor"
+          hx-target="#editor-{{ c.cluster_key[:12] }}"
+          hx-swap="innerHTML">
+    {% if decision %}Re-decide{% else %}Decide{% endif %}
+  </button>
+</div>
+{% if oob %}<div id="editor-{{ c.cluster_key[:12] }}" class="editor-slot" hx-swap-oob="true"></div>{% endif %}

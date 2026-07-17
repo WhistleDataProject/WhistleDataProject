@@ -1,0 +1,80 @@
+{% set k12 = c.cluster_key[:12] %}
+{% set ov = decision.overrides if decision else None %}
+<form class="editor-form"
+      hx-post="/cluster/{{ c.cluster_key }}/decide"
+      hx-target="#decidezone-{{ k12 }}"
+      hx-swap="outerHTML">
+
+  <datalist id="players-{{ k12 }}">
+    {% for p in match.roster %}<option value="{{ p.name }}">{{ p.name }} ({{ p.team_name }})</option>{% endfor %}
+  </datalist>
+  <datalist id="teams-{{ k12 }}">
+    <option value="{{ match.home_team }}"></option>
+    <option value="{{ match.away_team }}"></option>
+  </datalist>
+
+  <div class="field">
+    <label>Type</label>
+    <select name="type">
+      {% set sel_type = ov.type if ov and ov.type else defaults.type %}
+      {% for t in incident_types %}
+        <option value="{{ t }}" {% if t == sel_type %}selected{% endif %}>{{ t }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="field">
+    <label>Minute</label>
+    {% set mn = ov.minute if ov and ov.minute else None %}
+    P<input type="number" name="period" min="1" max="5" style="width:3.5em"
+            value="{{ mn.period if mn else defaults.period }}">
+    <input type="number" name="minute" min="0" style="width:4.5em"
+           value="{{ mn.minute if mn else defaults.minute }}">
+    +<input type="number" name="added" min="0" style="width:3.5em"
+            value="{{ mn.added if mn else defaults.added }}">
+  </div>
+
+  <div class="field">
+    <label>Participants (from spine lineups)</label>
+    {% set parts = ov.participants if ov and ov.participants else [] %}
+    {% for i in range(2) %}
+      {% set p = parts[i] if i < parts|length else None %}
+      <div class="prow">
+        <input name="p_role_{{ i }}" placeholder="role (e.g. won_by)"
+               value="{{ p.role if p else '' }}">
+        <input name="p_player_{{ i }}" list="players-{{ k12 }}" placeholder="player"
+               value="{{ p.player_name if p else '' }}">
+        <input name="p_team_{{ i }}" list="teams-{{ k12 }}" placeholder="team"
+               value="{{ p.team_name if p else '' }}">
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="field">
+    <label>Citation roles</label>
+    {% for claim in c.claims %}
+      <div class="crow">
+        <span class="badge t{{ claim.base_trust }}">{{ claim.source_id }}</span>
+        <select name="cite_{{ claim.claim_id }}">
+          {% set cur = decision.citation_roles.get(claim.claim_id, '') if decision else '' %}
+          <option value="" {% if cur == '' %}selected{% endif %}>—</option>
+          <option value="primary" {% if cur == 'primary' %}selected{% endif %}>primary</option>
+          <option value="secondary" {% if cur == 'secondary' %}selected{% endif %}>secondary</option>
+        </select>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="field">
+    <label>Note</label>
+    <input name="note" style="width:100%" value="{{ decision.note if decision else '' }}">
+  </div>
+
+  <div class="actions">
+    <button type="submit" name="action" value="approve" class="btn-approve">Approve</button>
+    <button type="submit" name="action" value="dispute" class="btn-dispute">Dispute</button>
+    <button type="submit" name="action" value="reject" class="btn-reject">Reject</button>
+    <button type="button" class="btn-cancel"
+            onclick="this.closest('.editor-slot').innerHTML=''">Cancel</button>
+  </div>
+</form>
