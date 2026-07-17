@@ -1,7 +1,8 @@
 """BBC parser reproduces the fixture golden byte-identically (SPEC §4/§10).
 
-THE FIXTURES DEFINE CORRECTNESS (SPEC §4): the golden claims.jsonl is the source of
-truth the parser must reproduce exactly. The golden for fd537409 (England 4-2
+THE FIXTURES DEFINE CORRECTNESS (SPEC §4): the golden bbc.jsonl is the source of
+truth the parser must reproduce exactly. (Per-source golden filename ``bbc.jsonl``
+alongside ``guardian.jsonl`` / ``espn.jsonl`` — one golden per source, no collision.) The golden for fd537409 (England 4-2
 Croatia) is the six minute-stamped scoring incidents BBC's own ``sportDataEvent``
 feed records — each cross-checked against the raw HTML and against the independent
 ESPN keyEvents / TheSportsDB timelines in the same fixture (12' Kane penalty, 36'
@@ -34,7 +35,7 @@ def raw_html() -> str:
 
 @pytest.fixture
 def golden_text() -> str:
-    return (FIXTURES / MATCH_ID / "golden" / "claims.jsonl").read_text(encoding="utf-8")
+    return (FIXTURES / MATCH_ID / "golden" / "bbc.jsonl").read_text(encoding="utf-8")
 
 
 def test_reproduces_golden_byte_identically(raw_html, golden_text):
@@ -68,7 +69,7 @@ def test_claims_are_valid_and_expected(raw_html):
 def test_golden_round_trips_through_model(golden_text):
     # Golden lines are valid Claim JSON and re-serialize identically (immutability
     # of on-disk shape).
-    claims = read_claims_jsonl(FIXTURES / MATCH_ID / "golden" / "claims.jsonl")
+    claims = read_claims_jsonl(FIXTURES / MATCH_ID / "golden" / "bbc.jsonl")
     assert claims_to_jsonl(claims) == golden_text
 
 
