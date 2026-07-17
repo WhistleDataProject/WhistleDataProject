@@ -23,6 +23,64 @@ bd close <id>         # Complete work
 bd dolt push          # Push beads data to remote
 ```
 
+## Orchestrator Playbook (multi-agent sessions)
+
+If you are an orchestrator delegating beads to subagents, read this first — it
+captures what the last orchestration session learned.
+
+### Project shape: one long linear pipeline
+The `WhistleDataProject-52t` epic is a **strictly sequential** critical path.
+Each `S`-numbered task depends on the previous one, so subagents mostly run
+one-at-a-time, each branching from the **latest** `main` after the prior merge:
+
+```
+S2(52t.1.1) → S3(.1.2) → S4(.1.3) → S5(.1.4) → {S6(.2.2), T1.1(.2.1)}
+  → S7(.3.1) → S8(.3.2) → S9(.3.3) → S10(.3.4)
+  → S11(.4.1) → S12(.4.2) → S13(.4.3) → S14(.5.1) → ...
+```
+The only independent branch early on is **M7 docs** (`T7.1`=52t.8.1), which can
+run in parallel with the M0 chain. Use `bd show <id>` → DEPENDS ON / BLOCKS to
+confirm before dispatching. Closing an issue unblocks the next; verify with
+`bd ready`.
+
+### Human / live-data gates (do NOT fake these)
+- `T1.1` (52t.2.1) is labeled `human`: "the one task only a human with a browser
+  should do" — browser-saving real WC 2026 raw pages into `fixtures/{match}/raw/`.
+  An agent can only produce **provisional/synthetic** fixtures; if you do that,
+  say so explicitly and leave a note that Thomas must replace them before final
+  stats. The whole parser milestone (M2) is gated on real fixtures because
+  "THE FIXTURES DEFINE CORRECTNESS" (SPEC §4/§10).
+- Fetcher acceptance says "real WC 2026 match." Network + API keys ARE available
+  (`.env` has real `FOOTBALL_DATA_TOKEN` + `API_FOOTBALL_KEY`; football-data.org
+  competition code is `WC`, returns HTTP 200). Real fetches for the spine are
+  genuinely doable; keep them OUT of the pytest suite (tests must pass offline
+  with mocked httpx).
+
+### Worktree + bd mechanics (important)
+- `bd`/`.beads/` live in the **main** working tree only. `bd` commands do NOT
+  work reliably from a `git worktree`. So: the **orchestrator runs all
+  `bd update --claim` and `bd close` from the main repo dir**; subagents touch
+  code only and must NOT run `bd`, `git worktree`, or `git merge`.
+- Per issue: `git worktree add -b wt/<id> <path> main` → dispatch agent to cd
+  into `<path>`, implement + commit on `wt/<id>` → orchestrator reviews the diff
+  and runs tests → `git merge wt/<id>` from main (fast-forward, chain is linear)
+  → `git worktree remove <path> && git branch -d wt/<id>` → `bd close <id>`.
+- Tell agents to NOT `git add` `.beads/` or `.env` (avoids merge noise / secret
+  leaks).
+
+### Testing gotcha
+- A shell hook mangles pytest output ("Pytest: No tests collected" is a false
+  negative). Always run tests via **`rtk proxy .venv/bin/python -m pytest tests/ -q`**.
+
+### Conventions to hand every subagent
+- Match existing style in `wdp/archive/base.py` + `store.py`: module docstring
+  citing the relevant `SPEC.md` section, clean typing, pydantic where useful.
+- Deps are locked in `pyproject.toml` (httpx, pydantic, pyyaml, typer,
+  python-dotenv); adding one requires editing pyproject + noting it.
+- Read `SPEC.md` (identifiers §2, ingestion §4, schemas §3, clustering §5,
+  extraction §6, review UI §7, build §8, testing §10, licensing §11) — it is
+  "instruction", the brief is "context".
+
 ## Non-Interactive Shell Commands
 
 **ALWAYS use non-interactive flags** with file operations to avoid hanging on confirmation prompts.
