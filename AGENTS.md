@@ -72,6 +72,27 @@ confirm before dispatching. Closing an issue unblocks the next; verify with
 - A shell hook mangles pytest output ("Pytest: No tests collected" is a false
   negative). Always run tests via **`rtk proxy .venv/bin/python -m pytest tests/ -q`**.
 
+### Subagent stall (intermittent) — detect and re-dispatch
+Freshly spawned `general-purpose` subagents occasionally **stall on turn one**:
+they return `status=completed` after 6–10s with **0 tool calls**, and the
+"result" is not a report but fragments of their own injected context (agent-type
+list, skills list, IDE/scratchpad notices, hook strings), sometimes trailing off
+with "Let me start by exploring...". Mechanism: the agent emitted a prose-only
+first message with no tool call, and the harness treats "stopped without a tool
+call" as completion. It's a sampling-level degeneracy (nondeterministic), made
+likelier by this session's very large system-reminder blob — not a repo bug.
+- **Reliable mitigation (proven):** detect the signature (0 tool uses + result
+  that echoes context instead of reporting work) and just **re-dispatch**. The
+  worktree is untouched on a stall (`git log`/`git status` unchanged), so a
+  retry is clean. Verify the worktree is at the expected HEAD before retrying.
+- **Likely-helpful (limited evidence):** open the prompt with an explicit
+  imperative — "FIRST ACTION: cd into the worktree and ls to confirm, then
+  actually do the work with your tools." The S4/S5 retries used this and
+  succeeded, but the stall is nondeterministic so a plain retry may also work;
+  treat this as a probable reducer, not a guaranteed fix.
+- Always confirm real work landed: check the subagent's report has a real commit
+  hash and that `git -C <worktree> log --oneline -1` shows it before merging.
+
 ### Conventions to hand every subagent
 - Match existing style in `wdp/archive/base.py` + `store.py`: module docstring
   citing the relevant `SPEC.md` section, clean typing, pydantic where useful.
