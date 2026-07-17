@@ -36,7 +36,10 @@ from wdp.archive.store import ArchiveStore
 from wdp.archive.tsdb import TsdbFetcher
 from wdp.archive.wikipedia import WikipediaFetcher
 from wdp.claim import claims_to_jsonl, read_claims_jsonl, write_claims_jsonl
+from wdp.cluster import cluster
+from wdp.cluster.store import write_clusters_json
 from wdp.parsers.driver import INCIDENT_PARSERS, merge_claims, parse_source
+from wdp.score import load_scoring_config, score_match, write_match_score
 
 load_dotenv()
 
@@ -44,11 +47,16 @@ app = typer.Typer(help="Whistle Data Project pipeline", no_args_is_help=True)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SOURCES_FILE = REPO_ROOT / "rules" / "sources.yaml"
+SCORING_FILE = REPO_ROOT / "rules" / "scoring.yaml"
 DRAW_RULES_FILE = REPO_ROOT / "rules" / "draw-2026.yaml"
 #: Committed spine location (SPEC §1). Overridable in tests.
 SPINE_DIR = REPO_ROOT / "data" / "spine"
 #: Committed canonical claims (SPEC §1: data/claims/{match_id}/{source_id}.jsonl).
 CLAIMS_DIR = REPO_ROOT / "data" / "claims"
+#: Committed candidate clusters (SPEC §1: data/clusters/{match_id}.json).
+CLUSTERS_DIR = REPO_ROOT / "data" / "clusters"
+#: Committed shadow-score output (SPEC §1 score/: certainty tiers, shadow mode).
+SCORE_DIR = REPO_ROOT / "data" / "score"
 #: Golden fixtures (SPEC §4: fixtures define correctness).
 FIXTURES_DIR = REPO_ROOT / "fixtures"
 #: Default number of Wayback retries per URL before a claim is marked ``failed``.
@@ -540,6 +548,65 @@ def archive(
     raise typer.Exit(code=0)
 
 
+def _cluster_and_score_match(match_id: str):
+    """Cluster + shadow-score a match's committed merged claims (SPEC §5, §3.4).
+
+    Reads ``data/claims/{match_id}/claims.jsonl``, clusters it, then scores every
+    cluster into an evidence vector (tier + coverage inputs) using the source
+    registry (``base_trust``, E7 quorum), ``rules/scoring.yaml`` thresholds, and
+    the committed spine (consistency). Returns ``(clusters, match_score)`` or
+    ``None`` when the match has no merged claims (nothing to cluster).
+    """
+    merged_path = CLAIMS_DIR / match_id / "claims.jsonl"
+    if not merged_path.is_file():
+        return None
+    claims = read_claims_jsonl(merged_path)
+    if not claims:
+        return None
+    clusters = cluster(claims, match_id=match_id)
+    sources = load_sources(SOURCES_FILE)
+    config = load_scoring_config(SCORING_FILE)
+    spine = _load_spine(match_id)
+    match_score = score_match(
+        match_id, clusters, claims, sources=sources, config=config, spine=spine
+    )
+    return clusters, match_score
+
+
+@app.command(name="cluster")
+def cluster_cmd(
+    match: str = typer.Option(..., "--match", help="match_id, e.g. fd537409"),
+    write: bool = typer.Option(
+        True, "--write/--no-write", help="write data/clusters/{match}.json + data/score/{match}.json"
+    ),
+) -> None:
+    """Cluster + shadow-score a match's committed claims (M3, SPEC §5 / §3.4).
+
+    Groups ``data/claims/{match}/claims.jsonl`` into candidate incidents and runs
+    the SHADOW scorer over them (informational tiers, SPEC §3.4). Writes the
+    candidate clusters to ``data/clusters/{match}.json`` and the evidence vectors +
+    coverage density to ``data/score/{match}.json`` unless ``--no-write``.
+    """
+    typer.echo(f"cluster {match}")
+    result = _cluster_and_score_match(match)
+    if result is None:
+        typer.echo(f"  no merged claims at {CLAIMS_DIR / match / 'claims.jsonl'}")
+        raise typer.Exit(code=0)
+    clusters, match_score = result
+    cd = match_score.coverage_density
+    typer.echo(
+        f"  {len(clusters)} cluster(s); coverage: {cd.n_sources} source(s), "
+        f"mean_attestations={cd.mean_attestations_per_cluster}, "
+        f"quorum_share={cd.quorum_share}, tiers={cd.tier_counts}"
+    )
+    if write:
+        cpath = write_clusters_json(clusters, match, root=CLUSTERS_DIR)
+        spath = write_match_score(match_score, root=SCORE_DIR)
+        typer.echo(f"  wrote {cpath}")
+        typer.echo(f"  wrote {spath}")
+    raise typer.Exit(code=0)
+
+
 @app.command()
 def daily(
     since: str = typer.Option(
@@ -549,12 +616,14 @@ def daily(
     """Daily ritual (SPEC §8): archive -> parse -> snapshot -> cluster -> commit.
 
     Implemented now: archive / spine-refresh (M0), full-corpus parse into
-    ``data/claims`` and the archive.org snapshot queue (M2). Per-match parse errors
-    and per-URL snapshot failures are logged and skipped — never fatal. ``cluster``
-    is a later milestone (M3), a clearly-marked no-op hook. The git commit of
-    ``data/spine`` + ``data/claims`` is done by the Actions workflow (SPEC §9
-    boundary: Actions only ever touches ``data/``), NOT here, so ``wdp daily`` is
-    safe to run in CI.
+    ``data/claims`` and the archive.org snapshot queue (M2), and clustering +
+    shadow scoring (M3) into ``data/clusters`` + ``data/score``. Per-match parse
+    errors and per-URL snapshot failures are logged and skipped — never fatal. No
+    extraction / canon / build runs here (those are local, SPEC §8). The git
+    commit of ``data/spine`` + ``data/claims`` + ``data/clusters`` + ``data/score``
+    is done by the Actions workflow (SPEC §9 boundary: Actions only ever touches
+    ``data/``, never decisions/aliases/rules), NOT here, so ``wdp daily`` is safe
+    to run in CI.
 
     Scope depends on the private archive (``WDP_RAW_ARCHIVE_PATH``, SPEC §9):
     - configured  -> full pass: spine refresh + all raw press/FIFA payloads.
@@ -641,13 +710,40 @@ def daily(
             f"failed={snap_total.failed}"
         )
 
-        # --- Stage 4: cluster (M3) -------------------------------------------
-        typer.echo("daily cluster stage:  TODO (M3 clustering) — no-op")
+        # --- Stage 4: cluster + shadow score (M3) ----------------------------
+        # Cluster each match's merged claims into candidate incidents (SPEC §5)
+        # and run the SHADOW scorer over them (informational tiers + coverage
+        # density, SPEC §3.4/§8). Deterministic + offline; per-match errors are
+        # logged and skipped (never fatal). Output goes to committed data/clusters
+        # + data/score, which the Actions workflow stages (SPEC §9).
+        typer.echo("daily cluster stage:")
+        clustered = 0
+        for match_id in match_ids:
+            try:
+                result = _cluster_and_score_match(match_id)
+            except Exception as exc:  # defensive: a whole-match crash stays non-fatal
+                typer.echo(f"  {match_id} error: {type(exc).__name__}: {exc}")
+                continue
+            if result is None:
+                continue
+            clusters_, match_score = result
+            write_clusters_json(clusters_, match_id, root=CLUSTERS_DIR)
+            write_match_score(match_score, root=SCORE_DIR)
+            cd = match_score.coverage_density
+            typer.echo(
+                f"  {match_id}: {len(clusters_)} cluster(s), "
+                f"quorum_share={cd.quorum_share}, tiers={cd.tier_counts} "
+                f"-> data/clusters + data/score"
+            )
+            clustered += 1
+        typer.echo(
+            f"daily cluster stage done: {clustered} match(es) clustered + scored (shadow)"
+        )
 
         # --- Stage 5: commit (done by the Actions workflow, not here) --------
         typer.echo(
             "daily commit stage: handled by the Actions workflow "
-            "(git add data/spine + data/claims, SPEC §9)"
+            "(git add data/spine + data/claims + data/clusters + data/score, SPEC §9)"
         )
     finally:
         if ephemeral_root is not None:

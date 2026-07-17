@@ -108,7 +108,8 @@ def test_daily_spine_only_refreshes_spine_and_runs_noop_stages(tmp_path, monkeyp
     assert "archive match" not in result.output
     for later_stage in ("parse stage", "snapshot stage", "cluster stage"):
         assert later_stage in result.output
-        assert "TODO" in result.output
+    # spine-only mode has no private raw -> nothing parses -> nothing clusters
+    assert "daily cluster stage done: 0 match(es) clustered + scored (shadow)" in result.output
     assert "commit stage: handled by the Actions workflow" in result.output
 
 
@@ -217,19 +218,21 @@ def test_daily_workflow_yaml_is_valid_and_crons_at_03_utc():
     assert "workflow_dispatch" in triggers
 
 
-def test_daily_workflow_commit_scope_is_spine_and_claims_only():
-    """SPEC §9: the bot commit stages ONLY data/spine + data/claims, never other data/."""
+def test_daily_workflow_commit_scope_is_derived_data_only():
+    """SPEC §9: the bot commit stages ONLY derived data/ (spine + claims + clusters
+    + score), never decisions/aliases/rules."""
     wf = yaml.safe_load(WORKFLOW.read_text())
     steps = wf["jobs"]["archive"]["steps"]
     commit = next(s for s in steps if "add data/spine" in s.get("run", ""))
     script = commit["run"]
-    assert "git add data/spine data/claims" in script
-    # the commit script itself stages nothing but data/spine + data/claims
+    expected = "git add data/spine data/claims data/clusters data/score"
+    assert expected in script
+    # the commit script itself stages nothing but the derived data/ outputs
     assert "data/decisions" not in script
     assert "data/aliases" not in script
     assert "git add rules" not in script
     for git_add in [ln.strip() for ln in script.splitlines() if "git add" in ln]:
-        assert git_add == "git add data/spine data/claims", git_add
+        assert git_add == expected, git_add
 
 
 def test_daily_workflow_env_is_only_the_two_data_tokens():

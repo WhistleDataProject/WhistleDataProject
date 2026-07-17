@@ -1,0 +1,71 @@
+# Certainty-tier thresholds (SPEC §3.4 evidence block, §5 clustering, §8 build).
+#
+# SHADOW MODE: the tier this file drives is informational in v1 (SPEC §3.4:
+# "shadow-mode result, informational in v1"). It never gates a human decision;
+# it is persisted alongside each candidate incident as an evidence vector.
+#
+# This file is the SINGLE SOURCE OF TRUTH for the scorer (wdp/score/core.py):
+# no tier threshold is hard-coded in Python. Change a number here, not in code.
+#
+# base_trust (rules/sources.yaml): 1 = authority/spine, 2 = established press,
+# 3 = crowd-sourced max. E7 (stated at the top of rules/sources.yaml): a Tier A
+# attestation quorum requires at least one base_trust 1-2 source. A cluster
+# attested only by base_trust-3 sources (wikipedia / tsdb) therefore CANNOT reach
+# Tier A regardless of how many such sources agree — it caps at the first lower
+# tier whose thresholds it meets (Tier B/C below).
+
+# --- E7 quorum ---------------------------------------------------------------
+# The highest base_trust value that counts as a quorum-qualifying (authoritative)
+# attester. A tier with `require_quorum: true` needs >=1 attesting source whose
+# base_trust <= this value. Set to 2 so authority (1) or established press (2)
+# can complete a quorum, but crowd-sourced (3) alone cannot (E7).
+quorum_max_base_trust: 2
+
+# --- independent chains (SPEC §3.4) ------------------------------------------
+# Distinct upstream data lineages among the attesting sources. N sources echoing
+# one feed are NOT N independent chains. A source_id absent from this map is its
+# own independent chain; sources mapped to the same label collapse to one chain.
+# Seeded from the rules/sources.yaml note that ESPN is Opta-fed (upstream
+# correlation "noted for independent-chain counting"). Add other shared-feed
+# sources here as they are identified — no code change needed.
+chains:
+  espn: opta
+
+# --- field-level agreement (SPEC §5) -----------------------------------------
+# Agreement is the mean, over the scorable fields (incident_type, effective
+# minute, resolved entities), of each field's modal-value fraction across the
+# cluster's claims. Entities are scored only when at least one claim carries a
+# resolved signature (entities are null until alias resolution, SPEC §3.2), so a
+# pre-resolution cluster is scored on type + minute alone. A single-claim cluster
+# scores 1.0 (trivially unanimous) but is still capped by min_attestations.
+
+# --- tiers -------------------------------------------------------------------
+# Evaluated top-down; the FIRST tier whose thresholds are ALL satisfied wins.
+# The last entry is the catch-all floor, so every cluster receives a tier.
+tiers:
+  # Tier A — highest certainty: broad, quorate, multi-chain, unanimous agreement,
+  # and plausible against the spine.
+  - tier: A
+    min_attestations: 3           # >=3 distinct sources (SPEC §3.4 attestations)
+    require_quorum: true          # E7: >=1 base_trust<=2 source (rules/sources.yaml)
+    min_independent_chains: 2     # >=2 independent chains (SPEC §3.4)
+    min_field_agreement: 0.99     # effectively unanimous on type + minute (SPEC §5)
+    require_spine_consistent: true  # plausible vs spine (period/minute), SPEC §4 E-checks
+
+  # Tier B — corroborated but short of a Tier A quorum/agreement. Crowd-only
+  # clusters (base_trust 3) that fail the E7 quorum land here when >=2 sources
+  # corroborate — the documented "caps lower" fallback.
+  - tier: B
+    min_attestations: 2           # >=2 distinct sources corroborate
+    require_quorum: false         # crowd-only corroboration allowed at B
+    min_independent_chains: 1
+    min_field_agreement: 0.5
+    require_spine_consistent: false
+
+  # Tier C — floor: single-source, low-agreement, or spine-implausible clusters.
+  - tier: C
+    min_attestations: 1
+    require_quorum: false
+    min_independent_chains: 0
+    min_field_agreement: 0.0
+    require_spine_consistent: false

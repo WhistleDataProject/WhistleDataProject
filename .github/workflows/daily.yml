@@ -7,10 +7,11 @@
 #     data/decisions, data/aliases.yaml, or rules/ (human/local artifacts).
 #
 # `wdp daily` runs: spine refresh -> full-corpus parse into data/claims ->
-# archive.org snapshot queue (advances each claim's archive_status). Raw
-# press/FIFA payloads belong in the PRIVATE archive (WDP_RAW_ARCHIVE_PATH, the
+# archive.org snapshot queue (advances each claim's archive_status) -> cluster +
+# shadow score into data/clusters + data/score (SPEC §8 ritual, §3.4 shadow tiers).
+# Raw press/FIFA payloads belong in the PRIVATE archive (WDP_RAW_ARCHIVE_PATH, the
 # private wdp-raw-archive repo), deliberately NOT configured for this public job,
-# so parse only produces claims for matches whose raw is reachable. To also
+# so parse (and hence cluster) only cover matches whose raw is reachable. To also
 # capture raw payloads here, a private-archive checkout + WDP_RAW_ARCHIVE_PATH
 # would need to be wired in.
 name: daily-archive
@@ -43,19 +44,20 @@ jobs:
       - name: Install project
         run: uv sync
 
-      - name: Run daily archive / parse / snapshot
+      - name: Run daily archive / parse / snapshot / cluster
         run: uv run wdp daily
 
-      # SPEC §9 boundary: stage ONLY data/spine + data/claims. Never
-      # decisions/aliases/rules. No-op (clean exit) when nothing changed.
-      - name: Commit data changes (data/spine + data/claims only)
+      # SPEC §9 boundary: stage ONLY derived data/ outputs — data/spine,
+      # data/claims, data/clusters, data/score. Never decisions/aliases/rules.
+      # No-op (clean exit) when nothing changed.
+      - name: Commit data changes (data/spine + data/claims + data/clusters + data/score only)
         run: |
           git config user.name "wdp-bot"
           git config user.email "bot@whistledataproject.org"
-          git add data/spine data/claims
+          git add data/spine data/claims data/clusters data/score
           if git diff --cached --quiet; then
-            echo "no data/spine or data/claims changes to commit"
+            echo "no data/spine, data/claims, data/clusters or data/score changes to commit"
           else
-            git commit -m "daily: refresh data/spine + data/claims [skip ci]"
+            git commit -m "daily: refresh data/spine + data/claims + data/clusters + data/score [skip ci]"
             git push
           fi
