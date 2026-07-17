@@ -1,0 +1,95 @@
+# Source registry (SPEC §6.3). Versioned; official APIs and press content only,
+# no reverse-engineered private APIs.
+# base_trust: 1 = authority/spine, 2 = established press, 3 = crowd-sourced max.
+# E7: a Tier A attestation quorum requires at least one base_trust 1-2 source.
+# url_pattern placeholders resolve from spine data (match date/teams/ids).
+# Patterns marked VERIFY are confirmed against live pages in S2-S4.
+
+sources:
+  - id: fdorg
+    name: football-data.org
+    publisher: football-data.org
+    type: spine
+    base_trust: 1
+    url_pattern: "https://api.football-data.org/v4/matches/{fd_match_id}"
+    license_notes: >-
+      Free tier, X-Auth-Token auth. API-derived spine data is internal build
+      input only; never exported to dist/ (SPEC §11 publication boundary).
+
+  - id: apifootball
+    name: API-Football
+    publisher: API-Sports
+    type: spine
+    base_trust: 1
+    url_pattern: "https://v3.football.api-sports.io/fixtures?id={af_fixture_id}"
+    license_notes: >-
+      Free tier, x-apisports-key auth. Cross-check spine + substitution-minute
+      fallback (E6). Same publication boundary as fdorg: never exported.
+
+  - id: fifa_web
+    name: FIFA.com match pages
+    publisher: FIFA
+    type: authority
+    base_trust: 1
+    url_pattern: "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/match-center/{fifa_match_id}"  # VERIFY
+    license_notes: >-
+      Own scraping of public pages; schedule, results, referee crews.
+      Redistribution-safe framing source per SPEC §11.
+
+  - id: fifa_pdf
+    name: FIFA match report PDFs
+    publisher: FIFA
+    type: authority
+    base_trust: 1
+    url_pattern: null  # discovered from fifa_web match pages, downloaded with sha256
+    license_notes: >-
+      Archived automatically, parsed on demand only (brief §7 policy).
+      Stored immutably in the private archive.
+
+  - id: bbc
+    name: BBC Sport live text
+    publisher: BBC
+    type: var_claims
+    base_trust: 2
+    url_pattern: "https://www.bbc.com/sport/football/live/{bbc_live_id}"  # VERIFY
+    license_notes: >-
+      Primary VAR occurrence attester; logs no-change checks. Raw pages stay
+      in the private archive; public citations are <25-word excerpts (E4).
+
+  - id: guardian
+    name: Guardian minute-by-minute
+    publisher: Guardian Media Group
+    type: var_claims
+    base_trust: 2
+    url_pattern: "https://www.theguardian.com/football/live/{guardian_path}"  # VERIFY
+    license_notes: Independent second attester. Same excerpt policy as bbc.
+
+  - id: espn
+    name: ESPN commentary JSON
+    publisher: ESPN
+    type: var_claims
+    base_trust: 2
+    url_pattern: "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/summary?event={espn_event_id}"  # VERIFY
+    license_notes: >-
+      Structured third attester (Opta-fed; upstream correlation with other
+      Opta consumers noted for independent-chain counting).
+
+  - id: wikipedia
+    name: Wikipedia match pages
+    publisher: Wikimedia
+    type: var_claims
+    base_trust: 3
+    url_pattern: "https://en.wikipedia.org/wiki/{page_title}"  # VERIFY
+    license_notes: >-
+      Fast tertiary attester, crowd-sourced; cannot complete a quorum alone (E7).
+      CC BY-SA content.
+
+  - id: tsdb
+    name: TheSportsDB timelines
+    publisher: TheSportsDB
+    type: supplement
+    base_trust: 3
+    url_pattern: "https://www.thesportsdb.com/api/v1/json/{tsdb_key}/lookuptimeline.php?id={tsdb_event_id}"  # VERIFY
+    license_notes: >-
+      Free key (WDP_TSDB_KEY). Crowd-sourced, tier 3 max, supplementary
+      attester only. Redistribution ToS check pending (brief §12.3).
