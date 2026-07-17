@@ -87,13 +87,18 @@ def decisions_path(match_id: str, root: str | Path = Path("data/decisions")) -> 
     return Path(root) / f"{match_id}.yaml"
 
 
+def read_decisions_file(path: str | Path) -> list[Decision]:
+    """Read decisions from a YAML file by path (empty list when it does not exist)."""
+    p = Path(path)
+    if not p.is_file():
+        return []
+    data = yaml.safe_load(p.read_text(encoding="utf-8")) or []
+    return [Decision.model_validate(entry) for entry in data]
+
+
 def read_decisions(match_id: str, root: str | Path = Path("data/decisions")) -> list[Decision]:
     """Read a match's decisions (empty list when the file does not exist)."""
-    path = decisions_path(match_id, root)
-    if not path.is_file():
-        return []
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or []
-    return [Decision.model_validate(entry) for entry in data]
+    return read_decisions_file(decisions_path(match_id, root))
 
 
 def decisions_to_yaml(decisions: list[Decision]) -> str:

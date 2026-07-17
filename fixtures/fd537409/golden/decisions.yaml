@@ -1,0 +1,123 @@
+# Golden reviewer decisions for fd537409 (SPEC §3.5, T4.7).
+# AGENT-GENERATED and PROVISIONAL pending Thomas's hand-verification.
+# Feeds `wdp canon`; rebuild incidents.yaml: wdp canon --match fd537409 --check
+- action: approve
+  citation_roles:
+    clm_1a6b1da890a98b77: primary
+    clm_bd986f467bfd7d46: secondary
+  cluster_key: 2c7221ad12b389a32db2c59a852af20744e366d0bc1c75571722bd6db0f3a42f
+  incident_seq: 1
+  note: Penalty won by Madueke, converted by Kane on the retake.
+  overrides:
+    minute:
+      added: 0
+      minute: 12
+      period: 1
+    participants:
+    - player_name: Harry Kane
+      role: taker
+      team_name: England
+    - player_name: Noni Madueke
+      role: won_by
+      team_name: England
+    type: penalty_scored
+- action: reject
+  cluster_key: 2c79859b8306c23d0419d9a0c87fbbddd26e77b8de694f0684807ccff6f8af11
+  note: Routine substitution.
+- action: approve
+  citation_roles:
+    clm_05efe3e0c264705b: primary
+    clm_97eccdf603866515: secondary
+  cluster_key: 2c91b24b68949caa5c87e933c673e06a29c9e1163b3b7c0ea3d3f6742f751dd3
+  incident_seq: 6
+  note: ''
+  overrides:
+    minute:
+      added: 0
+      minute: 85
+      period: 2
+    participants:
+    - player_name: Marcus Rashford
+      role: decision_subject
+      team_name: England
+    type: goal
+- action: approve
+  citation_roles:
+    clm_06bcc0b66e58c962: primary
+    clm_568582603bcb22c0: secondary
+  cluster_key: 30f4ec05fc0d56eb26bd10f593f36c85da2ca567a96e663022c4c9c4269d740a
+  incident_seq: 2
+  note: ''
+  overrides:
+    minute:
+      added: 0
+      minute: 36
+      period: 1
+    participants:
+    - player_name: Martin Baturina
+      role: decision_subject
+      team_name: Croatia
+    type: goal
+- action: reject
+  cluster_key: 5c8bb99d5aed2a4c08c83ac35157e50c9b20f1364709dcace2aa84d02338f80e
+  note: Routine substitution.
+- action: approve
+  citation_roles:
+    clm_58140cecd56457ad: secondary
+    clm_cff6e6379bdfc531: primary
+  cluster_key: 6370656c7004af8bb7c74dae385e8971f9f24e1a78e862d4bb55ea5274559eda
+  incident_seq: 5
+  note: ''
+  overrides:
+    minute:
+      added: 0
+      minute: 47
+      period: 2
+    participants:
+    - player_name: Jude Bellingham
+      role: decision_subject
+      team_name: England
+    type: goal
+- action: dispute
+  cluster_key: 66ce13bc2a788a69ecb6253b09bf1505675601e1674d04714d99b93abb170dcd
+  note: Single-source late substitution; timing unclear.
+- action: approve
+  citation_roles:
+    clm_032370543217e2a4: primary
+    clm_7dcc5d58ead0286c: secondary
+  cluster_key: 93df98765a4b9b7c6628fb099045037db76fcfbcd5090ee2a45f08c7b666b85b
+  incident_seq: 4
+  note: ''
+  overrides:
+    minute:
+      added: 5
+      minute: 45
+      period: 1
+    participants:
+    - player_name: Petar Musa
+      role: decision_subject
+      team_name: Croatia
+    type: goal
+- action: reject
+  cluster_key: ac9d5b14e164e2b7e336d479aa3f5c2531f545a6de367d3323f040e9573afb34
+  note: Routine substitution.
+- action: approve
+  citation_roles:
+    clm_1086e5a8d7befe7c: primary
+    clm_e5e009e94594329c: secondary
+  cluster_key: b1ae91c8dbc185f650ad52f14d788224be2a2dcb5caeca1f066a1de8846dd1c3
+  incident_seq: 3
+  note: ''
+  overrides:
+    minute:
+      added: 0
+      minute: 42
+      period: 1
+    participants:
+    - player_name: Harry Kane
+      role: decision_subject
+      team_name: England
+    type: goal
+- action: reject
+  cluster_key: da70f81971aefe19c0e38461427ff2660d388a9714f1dc72ecec23db3f976a23
+  note: Routine substitution.

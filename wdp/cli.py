@@ -46,6 +46,14 @@ from wdp.extract import (
 )
 from wdp.extract.store import ClusterExtraction, MatchExtraction, write_extraction
 from wdp.parsers.driver import INCIDENT_PARSERS, merge_claims, parse_source
+from wdp.canon import (
+    build_match,
+    incidents_to_yaml,
+    read_assessments,
+    read_incidents_yaml,
+)
+from wdp.entities import EntityResolver
+from wdp.review.decisions import read_decisions_file
 from wdp.score import load_scoring_config, score_match, write_match_score
 
 load_dotenv()
@@ -66,6 +74,12 @@ CLUSTERS_DIR = REPO_ROOT / "data" / "clusters"
 SCORE_DIR = REPO_ROOT / "data" / "score"
 #: Local extraction output (SPEC §1: build/ is gitignored; extraction is local).
 EXTRACT_DIR = REPO_ROOT / "build" / "extract"
+#: Human review record (SPEC §3.5: data/decisions/{match_id}.yaml).
+DECISIONS_DIR = REPO_ROOT / "data" / "decisions"
+#: Canonical incidents built by `wdp canon` (SPEC §3.4: data/incidents/{match}.yaml).
+INCIDENTS_DIR = REPO_ROOT / "data" / "incidents"
+#: Alias registry (SPEC §2: canonical entity ids).
+ALIASES_FILE = REPO_ROOT / "data" / "aliases.yaml"
 #: Golden fixtures (SPEC §4: fixtures define correctness).
 FIXTURES_DIR = REPO_ROOT / "fixtures"
 #: Default number of Wayback retries per URL before a claim is marked ``failed``.
@@ -733,6 +747,79 @@ def review_cmd(
 
     typer.echo(f"wdp review {match} — http://{host}:{port}")
     uvicorn.run(create_app(match), host=host, port=port, log_level="warning")
+
+
+def _load_match_decisions(match_id: str):
+    """A match's decisions: committed record, else the golden fixture (offline).
+
+    Mirrors :func:`_load_match_claims`: ``data/decisions/{match}.yaml`` in
+    production, falling back to ``fixtures/{match}/golden/decisions.yaml`` so canon
+    is exercisable against a fixture match offline (SPEC §4).
+    """
+    committed = DECISIONS_DIR / f"{match_id}.yaml"
+    if committed.is_file():
+        return read_decisions_file(committed)
+    return read_decisions_file(FIXTURES_DIR / match_id / "golden" / "decisions.yaml")
+
+
+@app.command(name="canon")
+def canon_cmd(
+    match: str = typer.Option(..., "--match", help="match_id, e.g. fd537409"),
+    check: bool = typer.Option(
+        False, "--check", help="compare built incidents against fixtures/{match}/golden/incidents.yaml"
+    ),
+    write: bool = typer.Option(
+        True, "--write/--no-write", help="write data/incidents/{match}.yaml"
+    ),
+) -> None:
+    """Build canonical incidents from decisions + immutable claims (M4 T4.7-T4.8).
+
+    Reads the human review record (``data/decisions/{match}.yaml``, else the golden
+    fixture) and the immutable claims, then emits SPEC §3.4 incidents — one per
+    ``approve`` decision, ``incident_id`` from the recorded ``incident_seq``, citations
+    referencing only the immutable member claims (E1), evidence from the shadow scorer.
+    Writes ``data/incidents/{match}.yaml`` unless ``--no-write``; ``--check`` asserts the
+    build reproduces the fixture golden. Assessments (SPEC §3.6) are reported side by
+    side, never folded into an incident.
+    """
+    claims = _load_match_claims(match)
+    if not claims:
+        typer.echo(f"  no claims for {match}", err=True)
+        raise typer.Exit(code=2)
+    decisions = _load_match_decisions(match)
+    resolver = EntityResolver.load(ALIASES_FILE)
+    sources = load_sources(SOURCES_FILE)
+    config = load_scoring_config(SCORING_FILE)
+    spine = _load_spine(match)
+
+    incidents = build_match(
+        match, claims, decisions,
+        resolver=resolver, sources=sources, config=config, spine=spine,
+    )
+    assessments = read_assessments(match, REPO_ROOT / "data" / "assessments")
+    typer.echo(
+        f"canon {match}: {len(incidents)} incident(s) from "
+        f"{sum(1 for d in decisions if d.action == 'approve')} approval(s); "
+        f"{len(assessments)} assessment(s) (side-by-side)"
+    )
+
+    if write:
+        path = INCIDENTS_DIR / f"{match}.yaml"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(incidents_to_yaml(incidents), encoding="utf-8")
+        typer.echo(f"  wrote {path}")
+
+    if check:
+        golden = FIXTURES_DIR / match / "golden" / "incidents.yaml"
+        if not golden.is_file():
+            typer.echo(f"  check: no golden at {golden}", err=True)
+            raise typer.Exit(code=2)
+        if read_incidents_yaml(golden) == incidents:
+            typer.echo("  check: OK (incidents == golden)")
+        else:
+            typer.echo("  check: MISMATCH (incidents != golden)", err=True)
+            raise typer.Exit(code=1)
+    raise typer.Exit(code=0)
 
 
 @app.command()

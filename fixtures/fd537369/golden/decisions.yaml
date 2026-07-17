@@ -1,0 +1,51 @@
+# Golden reviewer decisions for fd537369 (SPEC §3.5, T4.7).
+# AGENT-GENERATED and PROVISIONAL pending Thomas's hand-verification.
+# Feeds `wdp canon`; rebuild incidents.yaml: wdp canon --match fd537369 --check
+- action: approve
+  citation_roles:
+    clm_832040cfc07d5598: secondary
+    clm_aa2586514f2269fb: primary
+  cluster_key: 091791e198d59af7d8419b84c5865504d259bb4bcb1394ac8bef1ba05c9cfa1d
+  incident_seq: 1
+  note: Yellow card, Cape Verde, for a bad foul.
+  overrides:
+    minute:
+      added: 0
+      minute: 16
+      period: 1
+    participants:
+    - player_name: Sidny Cabral
+      role: decision_subject
+      team_name: Cape Verde
+    type: card_yellow
+- action: reject
+  cluster_key: 543757c00b45ba3ace443f2cf3d61313df8822346ec561aae773261ebd0147e4
+  note: Routine substitution.
+- action: approve
+  citation_roles:
+    clm_58586a3512491d16: primary
+  cluster_key: 72735d17a87351ef050eedbac1f2b84a7f90a824c0decdef7829bdfa80fb7e8e
+  incident_seq: 2
+  note: Yellow card, Spain, stoppage-time foul.
+  overrides:
+    minute:
+      added: 3
+      minute: 90
+      period: 2
+    participants:
+    - player_name: Pedri
+      role: decision_subject
+      team_name: Spain
+    type: card_yellow
+- action: dispute
+  cluster_key: c576d3a35029609bf9f8de81680290b6812f6d232bf38f2bfd91398f505f7d8b
+  note: Substitution timing conflicts across sources.
+- action: reject
+  cluster_key: c9f2e118eb3120bc0e75440584e91e2d013cd503aaa71d0328617c7bf3e31518
+  note: Routine substitution.
+- action: reject
+  cluster_key: d083ea1a551f063ccfac4a3851fabe7ec304be62f6cbf483da4b97b18b5e3afd
+  note: Routine substitution.
+- action: reject
+  cluster_key: df1093576308fab48a749fd383712be59cb796c3086fad91731df1f50be8e286
+  note: Routine substitution.

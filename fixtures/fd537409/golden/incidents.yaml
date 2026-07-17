@@ -1,0 +1,354 @@
+# Golden canonical incidents for fd537409 (SPEC §3.4, M4 box 5, T4.8).
+# AGENT-GENERATED and PROVISIONAL pending Thomas's hand-verification.
+# Rebuilt from golden/decisions.yaml + golden/claims.jsonl by wdp.canon.
+- approved_by: human
+  citations:
+  - citation_id: ct_ec28596f973870b0
+    claim_id: clm_1a6b1da890a98b77
+    quote_or_locator: Penalty for England!
+    role: primary
+    supports: occurrence
+  - citation_id: ct_4ab030c4d7c51678
+    claim_id: clm_407b753c56ad18dc
+    quote_or_locator: Penalty — Harry Kane (England) 12'
+    role: additional
+    supports: occurrence
+  - citation_id: ct_3b5a5ee45f0ac735
+    claim_id: clm_512e43e94b4616da
+    quote_or_locator: H. Kane Penalty 12'
+    role: additional
+    supports: occurrence
+  - citation_id: ct_793d541bde60e5c1
+    claim_id: clm_827812a9e4e3f3af
+    quote_or_locator: Kane misses penalty ... but it's a retake!
+    role: additional
+    supports: occurrence
+  - citation_id: ct_0462ca9fc3efeb6d
+    claim_id: clm_bd986f467bfd7d46
+    quote_or_locator: Goal! England 1, Croatia 0. Harry Kane (England) converts the
+      penalty with a right footed shot to the bottom right corner.
+    role: secondary
+    supports: occurrence
+  - citation_id: ct_adc374943c1ae278
+    claim_id: clm_d24e8991a5dfe410
+    quote_or_locator: GOAL! England 1-0 Croatia (Kane 12 pen)
+    role: additional
+    supports: occurrence
+  - citation_id: ct_0dea6bf668895fa6
+    claim_id: clm_d938f83b9605ce6c
+    quote_or_locator: Kane 12' pen.
+    role: additional
+    supports: occurrence
+  evidence:
+    attestations: 5
+    independent_chains: 5
+    tier: B
+  final_decision: ''
+  incident_id: inc_fd537409_001
+  match_id: fd537409
+  minute:
+    added: 0
+    minute: 12
+    period: 1
+  on_field_decision: ''
+  overturned: false
+  participants:
+  - citations:
+    - ct_ec28596f973870b0
+    - ct_4ab030c4d7c51678
+    - ct_3b5a5ee45f0ac735
+    - ct_793d541bde60e5c1
+    - ct_0462ca9fc3efeb6d
+    - ct_adc374943c1ae278
+    - ct_0dea6bf668895fa6
+    player: Harry Kane
+    role: taker
+    team: t2
+  - citations:
+    - ct_ec28596f973870b0
+    - ct_4ab030c4d7c51678
+    - ct_3b5a5ee45f0ac735
+    - ct_793d541bde60e5c1
+    - ct_0462ca9fc3efeb6d
+    - ct_adc374943c1ae278
+    - ct_0dea6bf668895fa6
+    player: Noni Madueke
+    role: won_by
+    team: t2
+  ruleset_version: null
+  status: approved
+  type: penalty_scored
+  var_involved: false
+- approved_by: human
+  citations:
+  - citation_id: ct_69dec9ce319c99e9
+    claim_id: clm_06bcc0b66e58c962
+    quote_or_locator: GOAL! England 1-1 Croatia (Baturina 36)
+    role: primary
+    supports: occurrence
+  - citation_id: ct_fc91bba402600fa0
+    claim_id: clm_568582603bcb22c0
+    quote_or_locator: Goal! England 1, Croatia 1. Martin Baturina (Croatia) right
+      footed shot from outside the box to the top left corner. Assisted by Petar Sucic.
+    role: secondary
+    supports: occurrence
+  - citation_id: ct_d12e8697a4fed6a7
+    claim_id: clm_697ab1b49a6d142a
+    quote_or_locator: M. Baturina Goal 36'
+    role: additional
+    supports: occurrence
+  - citation_id: ct_1d9255ec9c4f70f5
+    claim_id: clm_bcdfd43e16ac8f33
+    quote_or_locator: Baturina 36'
+    role: additional
+    supports: occurrence
+  - citation_id: ct_a2bd0233af18da9b
+    claim_id: clm_d6868e40780a3e4d
+    quote_or_locator: Normal Goal — Martin Baturina (Croatia) 36'
+    role: additional
+    supports: occurrence
+  evidence:
+    attestations: 5
+    independent_chains: 5
+    tier: A
+  final_decision: ''
+  incident_id: inc_fd537409_002
+  match_id: fd537409
+  minute:
+    added: 0
+    minute: 36
+    period: 1
+  on_field_decision: ''
+  overturned: false
+  participants:
+  - citations:
+    - ct_69dec9ce319c99e9
+    - ct_fc91bba402600fa0
+    - ct_d12e8697a4fed6a7
+    - ct_1d9255ec9c4f70f5
+    - ct_a2bd0233af18da9b
+    player: Martin Baturina
+    role: decision_subject
+    team: Croatia
+  ruleset_version: null
+  status: approved
+  type: goal
+  var_involved: false
+- approved_by: human
+  citations:
+  - citation_id: ct_428b404546f14d08
+    claim_id: clm_1086e5a8d7befe7c
+    quote_or_locator: GOAL! England 2-1 Croatia (Kane 42)
+    role: primary
+    supports: occurrence
+  - citation_id: ct_6a8ab1bae3ddcce6
+    claim_id: clm_4b4636598566eb85
+    quote_or_locator: Kane 42'
+    role: additional
+    supports: occurrence
+  - citation_id: ct_3d7520269651331c
+    claim_id: clm_737b97c5943b63f7
+    quote_or_locator: H. Kane Goal 42'
+    role: additional
+    supports: occurrence
+  - citation_id: ct_af236cd1b5f2d7f4
+    claim_id: clm_91e2a648364c94d5
+    quote_or_locator: Normal Goal — Harry Kane (England) 42'
+    role: additional
+    supports: occurrence
+  - citation_id: ct_cfa20bd7f5f982ac
+    claim_id: clm_e5e009e94594329c
+    quote_or_locator: Goal! England 2, Croatia 1. Harry Kane (England) header from
+      the centre of the box to the bottom left corner. Assisted by Declan Rice with
+      a cross following a corner.
+    role: secondary
+    supports: occurrence
+  evidence:
+    attestations: 5
+    independent_chains: 5
+    tier: A
+  final_decision: ''
+  incident_id: inc_fd537409_003
+  match_id: fd537409
+  minute:
+    added: 0
+    minute: 42
+    period: 1
+  on_field_decision: ''
+  overturned: false
+  participants:
+  - citations:
+    - ct_428b404546f14d08
+    - ct_6a8ab1bae3ddcce6
+    - ct_3d7520269651331c
+    - ct_af236cd1b5f2d7f4
+    - ct_cfa20bd7f5f982ac
+    player: Harry Kane
+    role: decision_subject
+    team: t2
+  ruleset_version: null
+  status: approved
+  type: goal
+  var_involved: false
+- approved_by: human
+  citations:
+  - citation_id: ct_3ad0f90c5541c7f8
+    claim_id: clm_032370543217e2a4
+    quote_or_locator: GOAL! England 2-2 Croatia (Musa 45+5)
+    role: primary
+    supports: occurrence
+  - citation_id: ct_0e86a917cb52b2d7
+    claim_id: clm_109f4a2b23c398f8
+    quote_or_locator: Normal Goal — Petar Musa (Croatia) 45'
+    role: additional
+    supports: occurrence
+  - citation_id: ct_c14bfa33ac65c391
+    claim_id: clm_66cb90ec6bfa8163
+    quote_or_locator: P. Musa Goal 45'+5
+    role: additional
+    supports: occurrence
+  - citation_id: ct_5b1592b514c3a90b
+    claim_id: clm_74fd3667e9afc04d
+    quote_or_locator: Musa 45+5'
+    role: additional
+    supports: occurrence
+  - citation_id: ct_58eb2fbd01580258
+    claim_id: clm_7dcc5d58ead0286c
+    quote_or_locator: Goal! England 2, Croatia 2. Petar Musa (Croatia) right footed
+      shot from the centre of the box to the centre of the goal. Assisted by Ivan
+      Perisic with a headed pass.
+    role: secondary
+    supports: occurrence
+  evidence:
+    attestations: 5
+    independent_chains: 5
+    tier: B
+  final_decision: ''
+  incident_id: inc_fd537409_004
+  match_id: fd537409
+  minute:
+    added: 5
+    minute: 45
+    period: 1
+  on_field_decision: ''
+  overturned: false
+  participants:
+  - citations:
+    - ct_3ad0f90c5541c7f8
+    - ct_0e86a917cb52b2d7
+    - ct_c14bfa33ac65c391
+    - ct_5b1592b514c3a90b
+    - ct_58eb2fbd01580258
+    player: Petar Musa
+    role: decision_subject
+    team: Croatia
+  ruleset_version: null
+  status: approved
+  type: goal
+  var_involved: false
+- approved_by: human
+  citations:
+  - citation_id: ct_271ec5fac223ba6a
+    claim_id: clm_13d0ea87caab62f7
+    quote_or_locator: Normal Goal — Jude Bellingham (England) 47'
+    role: additional
+    supports: occurrence
+  - citation_id: ct_74b8231f319eab73
+    claim_id: clm_58140cecd56457ad
+    quote_or_locator: Goal! England 3, Croatia 2. Jude Bellingham (England) right
+      footed shot from the right side of the box to the bottom left corner. Assisted
+      by Elliot Anderson.
+    role: secondary
+    supports: occurrence
+  - citation_id: ct_05708b637519dcb7
+    claim_id: clm_b2f6deb89209ff57
+    quote_or_locator: J. Bellingham Goal 47'
+    role: additional
+    supports: occurrence
+  - citation_id: ct_74b907bd9595aee1
+    claim_id: clm_cff6e6379bdfc531
+    quote_or_locator: GOAL! England 3-2 Croatia (Bellingham 47)
+    role: primary
+    supports: occurrence
+  - citation_id: ct_872325509184c372
+    claim_id: clm_fe83b257f4f43fe9
+    quote_or_locator: Bellingham 47'
+    role: additional
+    supports: occurrence
+  evidence:
+    attestations: 5
+    independent_chains: 5
+    tier: A
+  final_decision: ''
+  incident_id: inc_fd537409_005
+  match_id: fd537409
+  minute:
+    added: 0
+    minute: 47
+    period: 2
+  on_field_decision: ''
+  overturned: false
+  participants:
+  - citations:
+    - ct_271ec5fac223ba6a
+    - ct_74b8231f319eab73
+    - ct_05708b637519dcb7
+    - ct_74b907bd9595aee1
+    - ct_872325509184c372
+    player: Jude Bellingham
+    role: decision_subject
+    team: t2
+  ruleset_version: null
+  status: approved
+  type: goal
+  var_involved: false
+- approved_by: human
+  citations:
+  - citation_id: ct_70c304f31366c7d6
+    claim_id: clm_05efe3e0c264705b
+    quote_or_locator: GOAL! England 4-2 Croatia (Rashford 85)
+    role: primary
+    supports: occurrence
+  - citation_id: ct_4927959a24ff2cbe
+    claim_id: clm_76350b53461deed5
+    quote_or_locator: M. Rashford Goal 85'
+    role: additional
+    supports: occurrence
+  - citation_id: ct_d65ed09990280b79
+    claim_id: clm_97eccdf603866515
+    quote_or_locator: Goal! England 4, Croatia 2. Marcus Rashford (England) right
+      footed shot from the centre of the box to the bottom right corner. Assisted
+      by Bukayo Saka.
+    role: secondary
+    supports: occurrence
+  - citation_id: ct_9f01c522b19e99a5
+    claim_id: clm_e608ed511bc111e2
+    quote_or_locator: Rashford 85'
+    role: additional
+    supports: occurrence
+  evidence:
+    attestations: 4
+    independent_chains: 4
+    tier: A
+  final_decision: ''
+  incident_id: inc_fd537409_006
+  match_id: fd537409
+  minute:
+    added: 0
+    minute: 85
+    period: 2
+  on_field_decision: ''
+  overturned: false
+  participants:
+  - citations:
+    - ct_70c304f31366c7d6
+    - ct_4927959a24ff2cbe
+    - ct_d65ed09990280b79
+    - ct_9f01c522b19e99a5
+    player: Marcus Rashford
+    role: decision_subject
+    team: t2
+  ruleset_version: null
+  status: approved
+  type: goal
+  var_involved: false

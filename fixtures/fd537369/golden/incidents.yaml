@@ -1,0 +1,70 @@
+# Golden canonical incidents for fd537369 (SPEC §3.4, M4 box 5, T4.8).
+# AGENT-GENERATED and PROVISIONAL pending Thomas's hand-verification.
+# Rebuilt from golden/decisions.yaml + golden/claims.jsonl by wdp.canon.
+- approved_by: human
+  citations:
+  - citation_id: ct_4d8aef6d42b51f27
+    claim_id: clm_832040cfc07d5598
+    quote_or_locator: Yellow Card — Sidny Lopes Cabral (Cape Verde) 16'
+    role: secondary
+    supports: occurrence
+  - citation_id: ct_772a7f3398f32862
+    claim_id: clm_aa2586514f2269fb
+    quote_or_locator: Sidny Cabral (Cabo Verde) is shown the yellow card for a bad
+      foul.
+    role: primary
+    supports: occurrence
+  evidence:
+    attestations: 2
+    independent_chains: 2
+    tier: B
+  final_decision: ''
+  incident_id: inc_fd537369_001
+  match_id: fd537369
+  minute:
+    added: 0
+    minute: 16
+    period: 1
+  on_field_decision: ''
+  overturned: false
+  participants:
+  - citations:
+    - ct_4d8aef6d42b51f27
+    - ct_772a7f3398f32862
+    player: Sidny Cabral
+    role: decision_subject
+    team: Cape Verde
+  ruleset_version: null
+  status: approved
+  type: card_yellow
+  var_involved: false
+- approved_by: human
+  citations:
+  - citation_id: ct_ccb7b173f562efe6
+    claim_id: clm_58586a3512491d16
+    quote_or_locator: Pedri (Spain) is shown the yellow card for a bad foul.
+    role: primary
+    supports: occurrence
+  evidence:
+    attestations: 1
+    independent_chains: 1
+    tier: C
+  final_decision: ''
+  incident_id: inc_fd537369_002
+  match_id: fd537369
+  minute:
+    added: 3
+    minute: 90
+    period: 2
+  on_field_decision: ''
+  overturned: false
+  participants:
+  - citations:
+    - ct_ccb7b173f562efe6
+    player: Pedri
+    role: decision_subject
+    team: Spain
+  ruleset_version: null
+  status: approved
+  type: card_yellow
+  var_involved: false
