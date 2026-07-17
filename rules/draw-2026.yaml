@@ -1,0 +1,59 @@
+# FIFA World Cup 2026 final-draw procedure (brief §12.8, SPEC §8 step 5).
+#
+# Feeds the DRAW AUDIT: a procedural-uniformity test of FIFA's actual sequential
+# draw mechanics (pot order, confederation constraints) against a
+# uniform-given-constraints null — NOT "team X got a hard draw" (brief §10).
+#
+# HONESTY CONTRACT: every block carries a `confirmed` flag. `confirmed: true`
+# means the value is verified against a captured, authoritative FIFA source.
+# Everything marked `confirmed: false` is a documented PLACEHOLDER (TBD) awaiting
+# capture of FIFA's published 2026 draw-procedure pages via `wdp capture-draw`.
+# Do NOT run the draw audit off any `confirmed: false` field.
+
+meta:
+  tournament: "FIFA World Cup 2026"
+  hosts: ["Canada", "Mexico", "United States"]
+  teams: 48
+  groups: 12
+  teams_per_group: 4
+  advance_per_group: 2          # plus 8 best third-placed teams -> round of 32
+  confirmed: true               # 48-team / 12-group format is confirmed by FIFA
+  source: "FIFA competition-format announcement (48-team expansion)"
+
+# Pot assignments for the final draw. TBD: concrete pot membership depends on the
+# FIFA/Coca-Cola World Ranking cut-off and the completed qualification field.
+pots:
+  method: "FIFA/Coca-Cola World Ranking; the three hosts are seeded into Pot 1"
+  method_confirmed: true        # the seeding principle is confirmed ...
+  membership_confirmed: false   # ... but concrete pot lists are TBD
+  pot1: []                      # TBD (hosts + top-ranked qualifiers)
+  pot2: []                      # TBD
+  pot3: []                      # TBD
+  pot4: []                      # TBD (lowest-ranked + play-off winners)
+
+# Sequential draw mechanics + confederation constraints — the audit target.
+procedure:
+  confirmed: false              # TBD: exact 2026 sequential mechanics
+  confederation_constraint:
+    # Historical WC rule, pending confirmation against the captured 2026 procedure:
+    max_per_group_default: 1    # at most one team per confederation per group ...
+    uefa_max_per_group: 2       # ... except UEFA, which may place up to two.
+    confirmed: false
+  draw_order: []                # TBD: pot/slot draw sequence and host pre-slots
+  notes: >-
+    Placeholder. The real sequential mechanics (pot order, ball-draw sequence,
+    host-slot pre-assignments, and constraint-resolution / re-draw rules) must be
+    transcribed from the captured FIFA draw-procedure pages before the draw
+    simulator and its uniformity test can be validated (MILESTONES M4 audit).
+
+# Capture wiring for `wdp capture-draw` (brief §12.8: FIFA procedural pages tend
+# to vanish post-tournament, so archive them NOW). Each page is archived into the
+# private raw archive under match_id `draw-2026`, one slot per page.
+capture:
+  archive_match_id: "draw-2026"
+  source_id: "fifa_draw"
+  pages: []                     # TBD: add confirmed FIFA draw-procedure URLs here.
+  # Candidate pages to VERIFY (HTTP 200 + right content) before moving into
+  # `pages` above — kept out until confirmed so `capture-draw` stays honest:
+  #   - https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/draw
+  #   - https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/final-draw-procedure
