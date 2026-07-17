@@ -1,0 +1,56 @@
+{
+  "match_id": "fd537388",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-17T18:22:21Z",
+  "fd_match_id": 537388,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-07-15T19:00:00Z",
+  "status": "FINISHED",
+  "stage": "SEMI_FINALS",
+  "matchday": null,
+  "group": null,
+  "venue": null,
+  "home_team": {
+    "fd_id": 770,
+    "name": "England",
+    "short_name": "England",
+    "tla": "ENG",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 762,
+    "name": "Argentina",
+    "short_name": "Argentina",
+    "tla": "ARG",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 1,
+      "away": 2
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 76608,
+      "name": "Ismail Elfath",
+      "role": "main",
+      "nationality": "United States"
+    }
+  ],
+  "lineups_available": false
+}
