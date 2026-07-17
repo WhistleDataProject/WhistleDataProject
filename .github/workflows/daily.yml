@@ -1,0 +1,59 @@
+# Daily archive / spine refresh (SPEC §8 `wdp daily`, M0 acceptance).
+#
+# Runtime boundary (SPEC §9):
+#   - Actions receives ONLY the two data-API tokens (FOOTBALL_DATA_TOKEN,
+#     API_FOOTBALL_KEY) as secrets. No LLM keys, no archive path.
+#   - Actions commits ONLY under data/spine. It never touches data/decisions,
+#     data/aliases.yaml, or rules/ (those are human/local artifacts).
+#
+# Raw press/FIFA payloads belong in the PRIVATE archive (WDP_RAW_ARCHIVE_PATH,
+# the private wdp-raw-archive repo). That path is deliberately NOT configured for
+# this public scheduled job, so `wdp daily` runs in spine-only mode: it refreshes
+# data/spine and skips raw press capture. To also capture raw payloads here, a
+# private-archive checkout + WDP_RAW_ARCHIVE_PATH would need to be wired in.
+name: daily-archive
+
+on:
+  schedule:
+    - cron: "0 3 * * *"   # 03:00 UTC daily
+  workflow_dispatch: {}
+
+# Needed for the bot commit/push of data/spine changes.
+permissions:
+  contents: write
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    env:
+      # SPEC §9: Actions gets ONLY these two data-API tokens.
+      FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+      API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up uv + Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install project
+        run: uv sync
+
+      - name: Run daily archive / spine refresh
+        run: uv run wdp daily
+
+      # SPEC §9 boundary: stage ONLY data/spine. Never decisions/aliases/rules.
+      # No-op (clean exit) when the spine is unchanged.
+      - name: Commit spine changes (data/spine only)
+        run: |
+          git config user.name "wdp-bot"
+          git config user.email "bot@whistledataproject.org"
+          git add data/spine
+          if git diff --cached --quiet; then
+            echo "no data/spine changes to commit"
+          else
+            git commit -m "daily: refresh data/spine [skip ci]"
+            git push
+          fi

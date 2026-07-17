@@ -13,6 +13,9 @@ identical content, so re-archiving reports every source as skipped.
 from __future__ import annotations
 
 import json
+import os
+import shutil
+import tempfile
 from pathlib import Path
 
 import typer
@@ -37,6 +40,7 @@ app = typer.Typer(help="Whistle Data Project pipeline", no_args_is_help=True)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SOURCES_FILE = REPO_ROOT / "rules" / "sources.yaml"
+DRAW_RULES_FILE = REPO_ROOT / "rules" / "draw-2026.yaml"
 #: Committed spine location (SPEC §1). Overridable in tests.
 SPINE_DIR = REPO_ROOT / "data" / "spine"
 
@@ -177,6 +181,21 @@ _HANDLERS = {
 }
 #: Sources with no standalone handler and why they are skipped.
 _COVERED = {"fifa_pdf": "discovered + archived via fifa_web"}
+#: Non-spine sources: everything archived per-match except the fdorg spine writer.
+#: ``daily`` refreshes the fdorg spine separately (it writes committed data/spine),
+#: then archives these into the private raw archive.
+_NON_SPINE_SOURCES = (set(_HANDLERS) | set(_COVERED)) - {"fdorg"}
+#: fdorg statuses that mean a match has been (or is being) played (SPEC §8 daily
+#: universe / backfill). Excludes SCHEDULED/TIMED/POSTPONED/CANCELLED.
+_PLAYED_STATUSES = {"IN_PLAY", "PAUSED", "FINISHED", "SUSPENDED", "AWARDED"}
+#: backfill source ordering (SPEC §4): FIFA pages/PDFs first (likeliest to vanish
+#: post-tournament, brief §12.8), then press, then the API supplements. fdorg
+#: rides in the FIFA pass because its spine is needed to resolve the other ids.
+_BACKFILL_PRIORITY: list[tuple[str, tuple[str, ...]]] = [
+    ("fifa", ("fdorg", "fifa_web", "fifa_pdf")),
+    ("press", ("bbc", "guardian", "espn", "wikipedia")),
+    ("supplement", ("apifootball", "tsdb")),
+]
 
 
 def _status_from_writes(new_writes: list[tuple[str, Path, bool]]) -> str:
@@ -188,8 +207,33 @@ def _status_from_writes(new_writes: list[tuple[str, Path, bool]]) -> str:
     return "skipped (idempotent)"
 
 
-def _archive_one_match(match_id, store, fetcher, sources_path=None):
+def _wc_universe(fixtures: list[dict], since: str | None = None) -> list[dict]:
+    """Resolve the WC match universe from fdorg fixtures (SPEC §8 / §4).
+
+    With ``since`` (ISO date), keep matches with ``utcDate >= since`` (the
+    ``archive --since`` / optional ``daily --since`` semantics). Without it, keep
+    every *played* match (``daily``/``backfill`` default). Fixtures with no id
+    are always dropped.
+    """
+    out: list[dict] = []
+    for match in fixtures:
+        if match.get("id") is None:
+            continue
+        if since is not None:
+            if (match.get("utcDate") or "") >= since:
+                out.append(match)
+        elif (match.get("status") or "").upper() in _PLAYED_STATUSES:
+            out.append(match)
+    return out
+
+
+def _archive_one_match(match_id, store, fetcher, sources_path=None, only=None):
     """Fetch every configured source for ``match_id``; echo a per-source summary.
+
+    ``only`` (a set of source_ids) restricts the pass to those sources — used by
+    ``backfill`` to run FIFA sources before press (SPEC §4 link-rot priority) and
+    by ``daily`` to archive the non-spine sources separately from the spine
+    refresh. ``None`` (default) runs every configured source, unchanged.
 
     Returns the list of ``(source_id, status)`` rows (also printed).
     """
@@ -198,6 +242,8 @@ def _archive_one_match(match_id, store, fetcher, sources_path=None):
     rows: list[tuple[str, str]] = []
     typer.echo(f"archive match {match_id} (spine: {'found' if spine else 'none'})")
     for source_id in load_sources(sources_path):
+        if only is not None and source_id not in only:
+            continue
         if source_id in _COVERED:
             status = f"skip: {_COVERED[source_id]}"
         elif source_id not in _HANDLERS:
@@ -251,14 +297,168 @@ def archive(
         raise typer.Exit(code=2)
 
     fixtures = fdorg.list_competition_matches("WC")
-    universe = [
-        m
-        for m in fixtures
-        if (m.get("utcDate") or "") >= since and m.get("id") is not None
-    ]
+    universe = _wc_universe(fixtures, since)
     typer.echo(f"archive --since {since}: {len(universe)}/{len(fixtures)} WC matches")
     for fixture in universe:
         _archive_one_match(match_id_for(fixture["id"]), store, fetcher)
+    raise typer.Exit(code=0)
+
+
+@app.command()
+def daily(
+    since: str = typer.Option(
+        None, "--since", help="ISO date; limit the WC universe to matches on/after it"
+    ),
+) -> None:
+    """Daily ritual (SPEC §8): archive -> parse -> snapshot -> cluster -> commit.
+
+    Implemented now: the archive / spine-refresh stage (M0). ``parse``,
+    ``snapshot queue`` and ``cluster`` are later milestones (M2/M3) and are
+    clearly-marked no-op stage hooks. The git commit of ``data/spine`` is done by
+    the Actions workflow (SPEC §9 boundary: Actions only ever touches ``data/``),
+    NOT here, so ``wdp daily`` is safe to run in CI.
+
+    Scope depends on the private archive (``WDP_RAW_ARCHIVE_PATH``, SPEC §9):
+    - configured  -> full pass: spine refresh + all raw press/FIFA payloads.
+    - unconfigured (public scheduled job) -> spine-only: the fdorg spine is
+      refreshed into committed ``data/spine`` and raw press/FIFA is skipped
+      (those payloads belong in the PRIVATE archive).
+    """
+    private = bool(os.environ.get("WDP_RAW_ARCHIVE_PATH"))
+    ephemeral_root: Path | None = None
+    if private:
+        store = _RecordingArchiveStore()
+    else:
+        # fdorg still archives its raw JSON before normalizing (re-parseability,
+        # SPEC §4); with no private archive that raw is written to an ephemeral
+        # dir and discarded — only committed data/spine survives.
+        ephemeral_root = Path(tempfile.mkdtemp(prefix="wdp-daily-ephemeral-"))
+        store = _RecordingArchiveStore(root=ephemeral_root)
+    fetcher = _build_fetcher()
+
+    try:
+        try:
+            fdorg = FdorgFetcher(store=store, fetcher=fetcher, spine_dir=SPINE_DIR)
+        except ValueError as exc:
+            typer.echo(f"daily needs the fdorg spine token: {exc}", err=True)
+            raise typer.Exit(code=2)
+
+        # --- Stage 1: archive / spine refresh --------------------------------
+        fixtures = fdorg.list_competition_matches("WC")
+        universe = _wc_universe(fixtures, since)
+        scope = "full (private archive)" if private else (
+            "spine-only (private archive not configured; press/FIFA raw skipped)"
+        )
+        typer.echo(
+            f"daily archive stage [{scope}]: {len(universe)}/{len(fixtures)} WC matches"
+        )
+        for fixture in universe:
+            match_id = match_id_for(fixture["id"])
+            try:
+                _, path = fdorg.fetch_spine(fixture["id"])
+                typer.echo(f"  spine {match_id} -> data/spine/{path.name}")
+            except Exception as exc:  # never crash the daily run on one match
+                typer.echo(f"  spine {match_id} error: {type(exc).__name__}: {exc}")
+            if private:
+                _archive_one_match(match_id, store, fetcher, only=_NON_SPINE_SOURCES)
+
+        # --- Stages 2-4: later-milestone no-op hooks -------------------------
+        typer.echo("daily parse stage:    TODO (M2 parsers) — no-op")
+        typer.echo("daily snapshot stage: TODO (M2 snapshot queue) — no-op")
+        typer.echo("daily cluster stage:  TODO (M3 clustering) — no-op")
+
+        # --- Stage 5: commit (done by the Actions workflow, not here) --------
+        typer.echo(
+            "daily commit stage: handled by the Actions workflow "
+            "(git add data/spine only, SPEC §9)"
+        )
+    finally:
+        if ephemeral_root is not None:
+            shutil.rmtree(ephemeral_root, ignore_errors=True)
+    raise typer.Exit(code=0)
+
+
+@app.command()
+def backfill(
+    recent: int = typer.Option(
+        3, "--recent", help="live-capture pass over the N most-recent played matches"
+    ),
+) -> None:
+    """Backfill every played WC 2026 match into the private archive (M0).
+
+    FIFA-first ordering (SPEC §4 / brief §12.8): FIFA pages+PDFs are archived
+    across all matches before press and before the API supplements, because FIFA's
+    pages are the likeliest to vanish post-tournament. A final live-capture pass
+    re-hits every source for the most-recent matches. Reuses the ``archive``
+    per-source fetcher dispatch (``_archive_one_match``); no fetcher logic is
+    duplicated. Requires the private archive (``WDP_RAW_ARCHIVE_PATH``, SPEC §9).
+    """
+    store = _RecordingArchiveStore()  # raises if WDP_RAW_ARCHIVE_PATH unset
+    fetcher = _build_fetcher()
+    try:
+        fdorg = FdorgFetcher(store=store, fetcher=fetcher, spine_dir=SPINE_DIR)
+    except ValueError as exc:
+        typer.echo(f"backfill needs the fdorg spine token: {exc}", err=True)
+        raise typer.Exit(code=2)
+
+    fixtures = fdorg.list_competition_matches("WC")
+    universe = _wc_universe(fixtures)
+    universe.sort(key=lambda m: m.get("utcDate") or "")  # oldest first; recent last
+    typer.echo(f"backfill: {len(universe)} played WC 2026 matches (FIFA-first)")
+
+    for label, group in _BACKFILL_PRIORITY:
+        typer.echo(f"backfill pass: {label} [{', '.join(group)}]")
+        only = set(group)
+        for fixture in universe:
+            _archive_one_match(match_id_for(fixture["id"]), store, fetcher, only=only)
+
+    recent_matches = universe[-recent:] if recent > 0 else []
+    if recent_matches:
+        typer.echo(
+            f"backfill live-capture pass: {len(recent_matches)} most-recent "
+            "matches [all sources]"
+        )
+        for fixture in recent_matches:
+            _archive_one_match(match_id_for(fixture["id"]), store, fetcher)
+    raise typer.Exit(code=0)
+
+
+@app.command(name="capture-draw")
+def capture_draw() -> None:
+    """Archive FIFA's published 2026 draw-procedure pages (brief §12.8).
+
+    Reads the ``capture`` block of ``rules/draw-2026.yaml`` (archive match_id,
+    source_id, page URLs) and archives each page into the private raw archive,
+    one slot per page. FIFA's procedural pages tend to vanish post-tournament, so
+    they are captured now; the archived pages feed the ``rules/draw-2026.yaml``
+    pot/procedure fields (still TBD). Honest no-op until real URLs are confirmed:
+    ``pages: []`` (the current state) reports nothing to capture and exits 0.
+    """
+    rules = yaml.safe_load(DRAW_RULES_FILE.read_text()) or {}
+    capture = rules.get("capture") or {}
+    pages = capture.get("pages") or []
+    match_id = capture.get("archive_match_id", "draw-2026")
+    source_id = capture.get("source_id", "fifa_draw")
+    if not pages:
+        typer.echo(
+            "capture-draw: no confirmed draw-procedure URLs in "
+            "rules/draw-2026.yaml (capture.pages is empty — TBD)"
+        )
+        raise typer.Exit(code=0)
+
+    store = _RecordingArchiveStore()  # raises if WDP_RAW_ARCHIVE_PATH unset
+    fetcher = _build_fetcher()
+    typer.echo(f"capture-draw: archiving {len(pages)} draw-procedure page(s)")
+    for i, url in enumerate(pages):
+        slot = f"{source_id}/{i:02d}"  # one slot per page (per-doc idempotency)
+        ext = "pdf" if url.lower().split("?")[0].endswith(".pdf") else "html"
+        try:
+            response = fetcher.get(url)
+            _, written = store.save(match_id, slot, response.content, ext)
+            status = "written" if written else "skipped (idempotent)"
+        except Exception as exc:
+            status = f"error: {type(exc).__name__}: {exc}"
+        typer.echo(f"  {url} {status}")
     raise typer.Exit(code=0)
 
 
