@@ -11,43 +11,107 @@
     <span class="tier-pill tier-B">B {{ tier_counts.B }}</span>
     <span class="tier-pill tier-A">A {{ tier_counts.A }}</span>
   </span>
+  <span class="meta kbd-hint">⏎ approve · Tab next</span>
 {% endblock %}
 {% block content %}
-  {% if not clusters %}
-    <p class="empty">No candidate clusters for this match.</p>
-  {% endif %}
-  {% for c in clusters %}
-    <section class="cluster tier-row-{{ c.tier }}" id="cluster-{{ c.cluster_key[:12] }}"
-             data-cluster-key="{{ c.cluster_key }}">
-      <div class="cluster-head">
-        <span class="tier-pill tier-{{ c.tier }}">Tier {{ c.tier }}</span>
-        <span class="type">{{ c.type_group }}</span>
-        <span class="muted">
-          {{ c.anchor_minute }}' (P{{ c.period }}) ·
-          {{ c.attestations }} attestation(s) ·
-          {% if c.quorum_met %}quorum met{% else %}no quorum{% endif %}
-        </span>
-      </div>
-      {% for claim in c.claims %}
-        <div class="claim">
-          <div class="badges">
-            <span class="badge t{{ claim.base_trust }}">
-              {{ claim.source_id }} · {{ trust_label(claim.base_trust) }}
+  <div class="layout {% if has_pdf %}with-pdf{% endif %}">
+    <div class="queue-pane">
+      <!-- Inline alias fix (SPEC §7): bind an unresolved name to a canonical id. -->
+      <details class="alias-panel">
+        <summary>Fix an alias (bind a name → canonical id)</summary>
+        <form class="alias-form" hx-post="/alias" hx-target="#alias-result" hx-swap="innerHTML">
+          <input name="name" placeholder="name as written (e.g. 'Los Che')" required>
+          <select name="canonical_id" required>
+            <option value="">— canonical entity —</option>
+            {% for e in entities %}
+              <option value="{{ e.id }}">{{ e.name }} ({{ e.kind[:-1] }} {{ e.id }})</option>
+            {% endfor %}
+          </select>
+          <button type="submit">Bind</button>
+        </form>
+        <div id="alias-result"></div>
+      </details>
+
+      {% if not clusters %}
+        <p class="empty">No candidate clusters for this match.</p>
+      {% endif %}
+      {% for c in clusters %}
+        <section class="cluster tier-row-{{ c.tier }}" id="cluster-{{ c.cluster_key[:12] }}"
+                 data-cluster-key="{{ c.cluster_key }}" tabindex="0">
+          <div class="cluster-head">
+            <span class="tier-pill tier-{{ c.tier }}">Tier {{ c.tier }}</span>
+            <span class="type">{{ c.type_group }}</span>
+            <span class="muted">
+              {{ c.anchor_minute }}' (P{{ c.period }}) ·
+              {{ c.attestations }} attestation(s) ·
+              {% if c.quorum_met %}quorum met{% else %}no quorum{% endif %}
             </span>
-            <span class="badge">{{ claim.incident_type }}</span>
-            <span class="badge">{{ claim.minute_label }}</span>
-            {% if claim.archive_link %}
-              <a class="archive" href="{{ claim.archive_link }}" target="_blank" rel="noopener">
-                {% if claim.archived_url %}archived{% else %}source{% endif %} ↗
-              </a>
-            {% endif %}
           </div>
-          <div class="quote">{{ claim.quote }}</div>
-        </div>
+          {% for claim in c.claims %}
+            <div class="claim">
+              <div class="badges">
+                <span class="badge t{{ claim.base_trust }}">
+                  {{ claim.source_id }} · {{ trust_label(claim.base_trust) }}
+                </span>
+                <span class="badge">{{ claim.incident_type }}</span>
+                <span class="badge">{{ claim.minute_label }}</span>
+                {% if claim.archive_link %}
+                  <a class="archive" href="{{ claim.archive_link }}" target="_blank" rel="noopener">
+                    {% if claim.archived_url %}archived{% else %}source{% endif %} ↗
+                  </a>
+                {% endif %}
+              </div>
+              <div class="quote">{{ claim.quote }}</div>
+            </div>
+          {% endfor %}
+          {% set decision = decisions.get(c.cluster_key) %}
+          {% include "_decidezone.html" %}
+          <div class="editor-slot" id="editor-{{ c.cluster_key[:12] }}"></div>
+        </section>
       {% endfor %}
-      {% set decision = decisions.get(c.cluster_key) %}
-      {% include "_decidezone.html" %}
-      <div class="editor-slot" id="editor-{{ c.cluster_key[:12] }}"></div>
-    </section>
-  {% endfor %}
+    </div>
+
+    {% if has_pdf %}
+      <!-- Side-by-side FIFA PDF from the private archive (SPEC §7). -->
+      <aside class="pdf-pane">
+        <div class="pdf-head">FIFA match report</div>
+        <iframe class="pdf-frame" src="/pdf" title="FIFA match report"></iframe>
+      </aside>
+    {% endif %}
+  </div>
+
+  <script>
+    // Keyboard-first flow (SPEC §7): Enter opens/approves, Tab moves to the next
+    // incident, decisions auto-advance to the next cluster.
+    (function () {
+      function clusters() {
+        return Array.prototype.slice.call(document.querySelectorAll('.cluster'));
+      }
+      var first = document.querySelector('.cluster');
+      if (first) first.focus();
+
+      document.addEventListener('keydown', function (e) {
+        if (e.target.closest('.editor-form')) return;  // editor owns Enter/Tab
+        var cur = document.activeElement && document.activeElement.closest('.cluster');
+        if (e.key === 'Enter' && cur) {
+          var btn = cur.querySelector('.edit-btn');
+          if (btn) { btn.click(); e.preventDefault(); }
+        }
+      });
+
+      document.body.addEventListener('htmx:afterSwap', function (evt) {
+        var cfg = evt.detail && evt.detail.requestConfig;
+        // Focus the Approve button when an editor opens (Enter then approves).
+        var form = evt.target.querySelector && evt.target.querySelector('.editor-form');
+        if (form) { var ap = form.querySelector('.btn-approve'); if (ap) ap.focus(); }
+        // After a decision, advance to the next cluster (Tab-next / auto-advance).
+        if (cfg && /\/decide$/.test(cfg.path)) {
+          var cur = evt.target.closest('.cluster');
+          var list = clusters(); var i = list.indexOf(cur);
+          var next = list[i + 1];
+          if (next) { next.focus(); next.scrollIntoView({ block: 'center' }); }
+        }
+      });
+    })();
+  </script>
 {% endblock %}

@@ -1,0 +1,8 @@
+{% if error %}
+  <div class="alias-error">✗ {{ error }}</div>
+{% else %}
+  <div class="alias-ok">
+    ✓ bound “{{ name }}” → {{ canonical_id }}{% if canonical_name %} ({{ canonical_name }}){% endif %}
+    {% if resolved_id == canonical_id %}· re-resolves now{% else %}· warning: re-resolution returned {{ resolved_id or 'unresolved' }}{% endif %}
+  </div>
+{% endif %}

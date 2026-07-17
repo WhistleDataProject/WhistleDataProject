@@ -79,6 +79,28 @@
       display: flex; gap: 6px; margin-bottom: 4px; align-items: center;
     }
     .editor-form .actions { display: flex; gap: 8px; margin-top: 6px; }
+    .kbd-hint { margin-left: auto; font-size: 12px; opacity: .7; }
+    .layout { display: block; }
+    .layout.with-pdf {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px;
+    }
+    .queue-pane { min-width: 0; }
+    .pdf-pane {
+      position: sticky; top: 60px; height: calc(100vh - 80px);
+      border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+      display: flex; flex-direction: column; background: var(--panel);
+    }
+    .pdf-head { padding: 6px 10px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .pdf-frame { flex: 1; width: 100%; border: 0; background: #fff; }
+    .alias-panel {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+      padding: 10px 14px; margin-bottom: 14px;
+    }
+    .alias-panel summary { cursor: pointer; color: var(--muted); }
+    .alias-form { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .alias-ok { color: var(--a); margin-top: 6px; font-size: 13px; }
+    .alias-error { color: var(--c); margin-top: 6px; font-size: 13px; }
+    .cluster:focus { outline: 2px solid #58a6ff; outline-offset: 2px; }
   </style>
   {% block head %}{% endblock %}
 </head>

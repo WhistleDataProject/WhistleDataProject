@@ -1,4 +1,4 @@
-"""Review UI FastAPI app — queue + draft editor + decisions (SPEC §7, M4 parts 1-2/3).
+"""Review UI FastAPI app — queue + editor + decisions + alias-fix + PDF (SPEC §7, M4).
 
 Single process, localhost (SPEC §7; PLAN decision 4: FastAPI + HTMX). ``wdp
 review`` starts it.
@@ -7,23 +7,29 @@ review`` starts it.
   its claims' quotes, source badges, archive links.
 - Part 2 (T4.5): DRAFT EDITOR — per cluster, type / minute / participants (fed by
   spine lineups) with approve / reject / dispute actions writing
-  ``data/decisions/{match_id}.yaml`` (SPEC §3.5). The alias-fix + PDF viewer +
-  keyboard flow (T4.6) land in part 3.
+  ``data/decisions/{match_id}.yaml`` (SPEC §3.5).
+- Part 3 (T4.6): INLINE ALIAS FIX (binds a name string to a canonical id, writes
+  ``data/aliases.yaml``, re-resolution reflects immediately), side-by-side FIFA
+  PDF served from the private archive (``WDP_RAW_ARCHIVE_PATH``), and a
+  keyboard-first flow (approve on Enter, next on Tab — SPEC §7).
 
 Data comes through the minimal DuckDB loader (:mod:`wdp.review.db`, PLAN A6); the
-match is (re)loaded per request so writes reflect immediately.
+match and the alias registry are (re)loaded per request so writes reflect
+immediately.
 """
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Callable
 
-from fastapi import FastAPI, Form, Request
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.templating import Jinja2Templates
 
 from wdp.claim import IncidentType
+from wdp.entities import EntityResolver, Unresolved
 from wdp.review.data import ReviewMatch, cluster_defaults, load_review_match
 from wdp.review.db import build_db, queue_rows
 from wdp.review.decisions import (
@@ -37,11 +43,37 @@ from wdp.review.decisions import (
 )
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
-DEFAULT_DECISIONS_DIR = Path(__file__).resolve().parents[2] / "data" / "decisions"
+REPO_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_DECISIONS_DIR = REPO_ROOT / "data" / "decisions"
+DEFAULT_ALIASES_PATH = REPO_ROOT / "data" / "aliases.yaml"
 
 #: Human-readable source-trust label for the badge (rules/sources.yaml base_trust).
 TRUST_LABEL = {1: "authority", 2: "press", 3: "crowd"}
 INCIDENT_TYPES = [t.value for t in IncidentType]
+
+
+def _find_fifa_pdf(raw_archive: Path | None, match_id: str) -> Path | None:
+    """First FIFA PDF for a match under the private archive (SPEC §1, §4).
+
+    The fifa_web parser downloads match PDFs into the private raw archive
+    (``WDP_RAW_ARCHIVE_PATH``). Search the match's archive subtree for a ``.pdf``.
+    """
+    if not raw_archive:
+        return None
+    match_dir = Path(raw_archive) / match_id
+    if not match_dir.is_dir():
+        return None
+    pdfs = sorted(match_dir.rglob("*.pdf"))
+    return pdfs[0] if pdfs else None
+
+
+def _entity_options(resolver: EntityResolver) -> list[dict]:
+    """Canonical entities (id/name/kind) for the alias-fix bind dropdown."""
+    options: list[dict] = []
+    for kind in ("teams", "players", "referees"):
+        for cid, entry in (resolver.data.get(kind) or {}).items():
+            options.append({"id": cid, "name": entry.get("name", cid), "kind": kind})
+    return options
 
 
 def create_app(
@@ -49,12 +81,19 @@ def create_app(
     *,
     loader: Callable[[str], ReviewMatch] = load_review_match,
     decisions_dir: Path = DEFAULT_DECISIONS_DIR,
+    aliases_path: Path = DEFAULT_ALIASES_PATH,
+    raw_archive_path: Path | None = None,
 ) -> FastAPI:
     """Build the review app for ``match_id``.
 
-    ``loader`` and ``decisions_dir`` are seams so tests drive the app offline and
-    write decisions under a tmp path.
+    Seams for offline tests: ``loader`` (data), ``decisions_dir`` (decisions YAML),
+    ``aliases_path`` (alias registry), ``raw_archive_path`` (FIFA PDF source;
+    defaults to ``WDP_RAW_ARCHIVE_PATH``).
     """
+    if raw_archive_path is None:
+        env_path = os.environ.get("WDP_RAW_ARCHIVE_PATH")
+        raw_archive_path = Path(env_path) if env_path else None
+
     app = FastAPI(title="wdp review", docs_url=None, redoc_url=None)
     templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
     templates.env.globals["trust_label"] = lambda t: TRUST_LABEL.get(t, "unknown")
@@ -74,6 +113,8 @@ def create_app(
         tier_counts = {"A": 0, "B": 0, "C": 0}
         for rc in clusters:
             tier_counts[rc.tier] = tier_counts.get(rc.tier, 0) + 1
+        resolver = EntityResolver.load(aliases_path)
+        pdf = _find_fifa_pdf(raw_archive_path, match_id)
         return templates.TemplateResponse(
             request,
             "queue.html",
@@ -82,6 +123,8 @@ def create_app(
                 "clusters": clusters,
                 "tier_counts": tier_counts,
                 "decisions": decisions,
+                "entities": _entity_options(resolver),
+                "has_pdf": pdf is not None,
             },
         )
 
@@ -130,6 +173,48 @@ def create_app(
             "_decidezone.html",
             {"c": rc, "decision": stored, "oob": True},
         )
+
+    @app.post("/alias", response_class=HTMLResponse)
+    async def alias(request: Request) -> HTMLResponse:
+        """Inline alias fix (SPEC §7): bind a name to a canonical id, persist, re-resolve.
+
+        Writes ``data/aliases.yaml`` via :meth:`EntityResolver.add_variant` and
+        confirms the binding by re-resolving the name against the just-saved
+        registry — re-resolution reflects immediately.
+        """
+        form = await request.form()
+        name = str(form.get("name", "")).strip()
+        canonical_id = str(form.get("canonical_id", "")).strip()
+        if not name or not canonical_id:
+            return HTMLResponse("name and canonical_id required", status_code=400)
+        resolver = EntityResolver.load(aliases_path)
+        try:
+            resolver.add_variant(canonical_id, name)  # persists (save=True)
+        except (KeyError, ValueError) as exc:
+            return templates.TemplateResponse(
+                request, "_alias_result.html", {"error": str(exc)}, status_code=400
+            )
+        # Re-resolution reflects immediately (reload from the just-written file).
+        reloaded = EntityResolver.load(aliases_path)
+        resolved = reloaded.resolve(name)
+        return templates.TemplateResponse(
+            request,
+            "_alias_result.html",
+            {
+                "name": name,
+                "canonical_id": canonical_id,
+                "resolved_id": None if isinstance(resolved, Unresolved) else resolved,
+                "canonical_name": reloaded.canonical_name(canonical_id),
+            },
+        )
+
+    @app.get("/pdf")
+    def pdf() -> FileResponse:
+        """Serve the match's FIFA PDF from the private archive (SPEC §7 side-by-side)."""
+        path = _find_fifa_pdf(raw_archive_path, match_id)
+        if path is None:
+            return HTMLResponse("no FIFA PDF in private archive", status_code=404)
+        return FileResponse(path, media_type="application/pdf", filename=path.name)
 
     @app.get("/healthz", response_class=HTMLResponse)
     def healthz() -> HTMLResponse:  # trivial liveness for `wdp review`
