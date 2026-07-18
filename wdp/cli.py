@@ -1156,31 +1156,71 @@ def build_cmd(
     data_root: str = typer.Option(
         None, "--data-root", help="data/ root to rebuild from (default repo data/)"
     ),
+    dist: str = typer.Option(
+        None, "--dist", help="dist/ root for the published dataset (default repo dist/)"
+    ),
+    export: bool = typer.Option(
+        True, "--export/--no-export", help="export dist/data parquet + docs (SPEC §8 step 3)"
+    ),
+    graph: bool = typer.Option(
+        True, "--graph/--no-graph", help="project the Kuzu graph to build/graph/ (SPEC §8 step 4)"
+    ),
 ) -> None:
-    """Deterministic DuckDB rebuild + Layer 2 attribution (M5 T5.1-T5.2, SPEC §8).
+    """Deterministic DuckDB rebuild + attribution + published export (M5, SPEC §8).
 
     Rebuilds ``build/wdp.duckdb`` from the committed text artifacts (data/ + rules/)
     — matches/claims/clusters/scores/incidents (Layer 1) plus the derived
     FAVOURS/AGAINST ``attributions`` (Layer 2, from ``rules/attribution.yaml``,
-    ``ruleset_version`` stamped). The database is a build product, never committed
-    (brief E5); an existing file is replaced so the result is a pure function of the
-    inputs. Editing ``rules/attribution.yaml`` moves only the derived table (M5 box 2).
+    ``ruleset_version`` stamped) — then exports the CC BY 4.0 dataset to
+    ``dist/data/`` behind the SPEC §11 allowlist (parquet + README + LICENSE) and
+    projects the Kuzu graph to ``build/graph/``. Build products are never committed
+    except ``dist/`` (brief E5); an existing DuckDB is replaced so the result is a
+    pure function of the inputs. Editing ``rules/attribution.yaml`` moves only the
+    derived table (M5 box 2); a rebuild from unchanged inputs is byte-identical
+    (M5 box 1).
     """
-    from wdp.build import TABLES, load_attribution_rules, rebuild
+    from wdp.build import (
+        TABLES,
+        export_dataset,
+        load_attribution_rules,
+        rebuild,
+    )
 
     db_path = db or str(REPO_ROOT / "build" / "wdp.duckdb")
     root = Path(data_root) if data_root else REPO_ROOT / "data"
+    dist_root = Path(dist) if dist else REPO_ROOT / "dist"
     rules = load_attribution_rules(REPO_ROOT / "rules" / "attribution.yaml")
 
     con = rebuild(db_path, data_root=root, attribution_rules=rules)
     counts = {t: con.execute(f"SELECT count(*) FROM {t}").fetchone()[0] for t in TABLES}
-    con.close()
 
     typer.echo(
         f"build -> {db_path} (attribution ruleset_version={rules.ruleset_version})"
     )
     for t in TABLES:
         typer.echo(f"  {t:22s} {counts[t]:>7d}")
+
+    if export:
+        exported = export_dataset(
+            con, dist_root / "data", ruleset_version=rules.ruleset_version
+        )
+        typer.echo(f"export -> {dist_root / 'data'} (CC BY 4.0, allowlisted)")
+        for t, n in exported.items():
+            typer.echo(f"  {t:22s} {n:>7d}")
+
+    if graph:
+        graph_dir = REPO_ROOT / "build" / "graph"
+        try:
+            from wdp.build.graph import project_graph
+
+            gcounts = project_graph(con, graph_dir)
+            typer.echo(f"graph  -> {graph_dir} (kuzu)")
+            for t, n in gcounts.items():
+                typer.echo(f"  {t:22s} {n:>7d}")
+        except ImportError:
+            typer.echo("graph  -> skipped (kuzu not installed)")
+
+    con.close()
     raise typer.Exit(code=0)
 
 

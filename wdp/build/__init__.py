@@ -23,6 +23,16 @@ from wdp.build.attribution import (
     load_attribution_rules,
 )
 from wdp.build.core import build_db, rebuild
+from wdp.build.export import (
+    ASSESSMENTS_DISCLAIMER,
+    PUBLISH_ALLOWLIST,
+    PUBLISHED_TABLES,
+    AllowlistViolation,
+    export_dataset,
+    export_parquet,
+    forbidden_columns,
+    write_dataset_docs,
+)
 from wdp.build.loader import (
     DERIVED_TABLES,
     TABLES,
@@ -40,6 +50,14 @@ __all__ = [
     "load_attribution_rules",
     "build_db",
     "rebuild",
+    "ASSESSMENTS_DISCLAIMER",
+    "PUBLISH_ALLOWLIST",
+    "PUBLISHED_TABLES",
+    "AllowlistViolation",
+    "export_dataset",
+    "export_parquet",
+    "forbidden_columns",
+    "write_dataset_docs",
     "DERIVED_TABLES",
     "TABLES",
     "all_snapshots",
