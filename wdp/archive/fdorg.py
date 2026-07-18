@@ -128,6 +128,12 @@ class Spine(BaseModel):
     #: True when fdorg returned no lineups (free-tier / pre-match): apifootball
     #: is the E6 fallback for lineups + substitution minutes.
     lineups_available: bool = False
+    #: Per-source press ids that are NOT derivable from the fdorg spine (espn event
+    #: id, guardian dated slug, wikipedia page title, tsdb event id, bbc cps id).
+    #: Populated by ``wdp resolve`` (wdp/archive/resolve.py); read by the archive
+    #: fetchers (SPEC §2/§4). fdorg never mints these itself — a fresh spine fetch
+    #: carries an empty block and ``write_spine`` preserves any resolved ids.
+    source_ids: dict = Field(default_factory=dict)
 
 
 def _utcnow_iso() -> str:
@@ -269,7 +275,18 @@ class FdorgFetcher:
     def write_spine(self, spine: Spine) -> Path:
         self._spine_dir.mkdir(parents=True, exist_ok=True)
         path = self._spine_dir / f"{spine.match_id}.json"
-        path.write_text(json.dumps(spine.model_dump(), indent=2, sort_keys=False) + "\n")
+        data = spine.model_dump()
+        # A fresh fdorg fetch carries no source_ids (fdorg cannot derive press ids).
+        # Preserve any `wdp resolve`-populated ids so a daily spine refresh does not
+        # wipe them (they gate the press fetchers, SPEC §2/§4).
+        if not data.get("source_ids") and path.is_file():
+            try:
+                prev_ids = (json.loads(path.read_text()) or {}).get("source_ids")
+            except (json.JSONDecodeError, OSError):
+                prev_ids = None
+            if prev_ids:
+                data["source_ids"] = prev_ids
+        path.write_text(json.dumps(data, indent=2, sort_keys=False) + "\n")
         return path
 
 

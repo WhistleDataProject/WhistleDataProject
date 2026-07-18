@@ -262,6 +262,8 @@ FOOTBALL_DATA_TOKEN=
 API_FOOTBALL_KEY=
 WDP_RAW_ARCHIVE_PATH=
 WDP_EXTRACTORS=claude-code,codex-cli
+WDP_TSDB_KEY=        # optional (TheSportsDB; defaults to the public dev key "123")
+GUARDIAN_API_KEY=    # optional (enables the guardian source-id resolver, wdp resolve)
 ANTHROPIC_API_KEY=   # optional
 OPENAI_API_KEY=      # optional
 ```

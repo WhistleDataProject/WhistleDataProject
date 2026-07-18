@@ -30,6 +30,7 @@ from wdp.archive.espn import EspnFetcher
 from wdp.archive.fdorg import FdorgFetcher, match_id_for
 from wdp.archive.fifa_web import FifaWebFetcher
 from wdp.archive.guardian import GuardianFetcher
+from wdp.archive.resolve import resolve_spine_source_ids
 from wdp.archive.sources import load_sources
 from wdp.archive.snapshot import SnapshotQueue, SnapshotResult
 from wdp.archive.store import ArchiveStore
@@ -537,6 +538,95 @@ def snapshot(
     raise typer.Exit(code=0)
 
 
+def _write_spine_with_source_ids(match_id: str, spine: dict) -> Path:
+    """Persist ``spine`` (with its merged ``source_ids``) back to data/spine/.
+
+    Same formatting as fdorg.write_spine (indent=2, key order preserved) so a
+    resolved spine round-trips cleanly through the daily refresh.
+    """
+    path = SPINE_DIR / f"{match_id}.json"
+    path.write_text(json.dumps(spine, indent=2, sort_keys=False) + "\n")
+    return path
+
+
+def _resolve_one_match(match_id, fetcher, only=None):
+    """Discover press ids for ``match_id`` and merge them into its spine source_ids.
+
+    Merge semantics: resolved ids are added; a resolver that returns None (a legit
+    gap) never deletes an existing id and never fabricates one. Returns the list of
+    :class:`Resolution` rows (also printed). The spine is rewritten only when at
+    least one new id was resolved.
+    """
+    spine = _load_spine(match_id)
+    if spine is None:
+        typer.echo(f"resolve {match_id}: no committed spine (data/spine/{match_id}.json)")
+        return []
+    results = resolve_spine_source_ids(spine, fetcher=fetcher, only=only)
+    existing = dict(spine.get("source_ids") or {})
+    resolved = 0
+    typer.echo(f"resolve {match_id}:")
+    for r in results:
+        if r.resolved:
+            existing[r.key] = r.value
+            resolved += 1
+            typer.echo(f"  {r.source_id:12} resolved {r.key}={r.value}")
+        else:
+            typer.echo(f"  {r.source_id:12} gap: {r.reason}")
+    if resolved:
+        spine["source_ids"] = existing
+        _write_spine_with_source_ids(match_id, spine)
+        typer.echo(f"  -> {resolved} id(s) written to data/spine/{match_id}.json")
+    else:
+        typer.echo("  -> no ids resolved (spine unchanged)")
+    return results
+
+
+@app.command()
+def resolve(
+    match: str = typer.Option(None, "--match", help="match_id, e.g. fd537409"),
+    since: str = typer.Option(
+        None, "--since", help="ISO date; resolve every committed spine with utc_date >= this"
+    ),
+    source: list[str] = typer.Option(
+        None,
+        "--source",
+        help="restrict to these resolvers (default: espn, tsdb, wikipedia, guardian)",
+    ),
+) -> None:
+    """Discover per-match press ids into data/spine/{match}.source_ids (SPEC §2/§4).
+
+    The press fetchers each need a per-match id (espn event id, tsdb event id,
+    wikipedia page title, guardian slug) that is NOT derivable from the fdorg spine.
+    Each resolver hits a public search/scoreboard endpoint through the shared
+    rate-limited Fetcher and matches the day's fixtures to the spine by (date, team
+    names). Unresolvable sources are recorded as gaps (None), never fabricated. Run
+    this before ``wdp archive`` / ``wdp backfill`` so the press sources fetch.
+    """
+    if bool(match) == bool(since):
+        typer.echo("resolve: pass exactly one of --match or --since", err=True)
+        raise typer.Exit(code=2)
+
+    fetcher = _build_fetcher()
+    only = tuple(source) if source else None
+
+    if match:
+        _resolve_one_match(match, fetcher, only)
+        raise typer.Exit(code=0)
+
+    # --since: resolve every committed spine on/after the date (offline universe —
+    # a match with no spine has nothing to resolve yet).
+    spines = sorted(SPINE_DIR.glob("*.json")) if SPINE_DIR.is_dir() else []
+    universe = [
+        p.stem
+        for p in spines
+        if (json.loads(p.read_text()).get("utc_date") or "") >= since
+    ]
+    typer.echo(f"resolve --since {since}: {len(universe)} committed spine(s)")
+    for match_id in universe:
+        _resolve_one_match(match_id, fetcher, only)
+    raise typer.Exit(code=0)
+
+
 @app.command()
 def archive(
     match: str = typer.Option(None, "--match", help="match_id, e.g. fd537388"),
@@ -893,8 +983,16 @@ def daily(
         typer.echo("daily parse stage:")
         parsed = 0
         for match_id in match_ids:
+            # A fixture match is parsed from its hand-saved fixtures/{match}/raw
+            # (the golden source set), never the private archive — otherwise a
+            # daily run silently downgrades a golden to whatever raw the archive
+            # happens to hold (SPEC §4: fixtures define correctness).
+            fixture_raw = FIXTURES_DIR / match_id / "raw"
+            parse_raw_dir = fixture_raw if fixture_raw.is_dir() else None
             try:
-                per_source, merged = _parse_match_claims(match_id, PARSE_RETRIEVED_AT, None)
+                per_source, merged = _parse_match_claims(
+                    match_id, PARSE_RETRIEVED_AT, parse_raw_dir
+                )
             except Exception as exc:  # defensive: a whole-match crash stays non-fatal
                 typer.echo(f"  {match_id} error: {type(exc).__name__}: {exc}")
                 continue

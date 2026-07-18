@@ -4,6 +4,11 @@
 # E7: a Tier A attestation quorum requires at least one base_trust 1-2 source.
 # url_pattern placeholders resolve from spine data (match date/teams/ids).
 # Patterns marked VERIFY are confirmed against live pages in S2-S4.
+# Per-source ids NOT derivable from the fdorg spine (espn event id, tsdb event id,
+# wikipedia page title, guardian slug, bbc cps id) are discovered into the spine
+# `source_ids` block by `wdp resolve` (wdp/archive/resolve.py) — matching each day's
+# search/scoreboard index to the match by (date, team names); unresolved = a gap,
+# never fabricated. bbc has no public search API (manual for now).
 
 sources:
   - id: fdorg

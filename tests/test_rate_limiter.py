@@ -67,3 +67,57 @@ def test_403_raises_and_is_not_retried():
     with pytest.raises(ForbiddenError):
         fetcher.get("https://example.com/blocked")
     assert len(calls) == 1
+
+
+def test_per_domain_interval_overrides_default():
+    fake = FakeTime()
+    limiter = RateLimiter(
+        min_interval=1.0,
+        domain_intervals={"api.football-data.org": 6.5},
+        clock=fake.clock,
+        sleep=fake.sleep,
+    )
+    limiter.wait("api.football-data.org")
+    fake.now += 0.3
+    limiter.wait("api.football-data.org")
+    # the wider per-domain budget is enforced, not the 1s default
+    assert fake.sleeps == [pytest.approx(6.2)]
+
+
+def test_429_honors_reset_header_then_retries():
+    responses = []
+    sleeps: list[float] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if len(responses) == 0:
+            responses.append("429")
+            return httpx.Response(429, headers={"X-RequestCounter-Reset": "60"})
+        responses.append("200")
+        return httpx.Response(200, json={"ok": True})
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    limiter, _ = make_limiter()
+    fetcher = Fetcher(limiter=limiter, client=client, sleep=sleeps.append)
+
+    resp = fetcher.get("https://api.football-data.org/v4/matches/1")
+    assert resp.status_code == 200
+    assert responses == ["429", "200"]
+    assert sleeps == [60.0]  # waited out the advertised reset window
+
+
+def test_429_gives_up_after_max_retries():
+    calls = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(request.url)
+        return httpx.Response(429, headers={"X-RequestCounter-Reset": "1"})
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    limiter, _ = make_limiter()
+    fetcher = Fetcher(
+        limiter=limiter, client=client, sleep=lambda s: None, max_rate_limit_retries=2
+    )
+
+    with pytest.raises(httpx.HTTPStatusError):
+        fetcher.get("https://api.football-data.org/v4/matches/1")
+    assert len(calls) == 3  # initial + 2 retries, then surfaced
