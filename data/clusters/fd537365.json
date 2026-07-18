@@ -1,0 +1,110 @@
+[
+  {
+    "anchor_minute": 79,
+    "claim_ids": [
+      "clm_9a79ba4d4f18acd8"
+    ],
+    "cluster_key": "1bad1ebfbe813f11595665b343e017ba345aa3a4d86ad69ea3eeeaf770a4bb5c",
+    "match_id": "fd537365",
+    "minute_bucket": "2:79",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 33,
+    "claim_ids": [
+      "clm_3892f369e4769bdf",
+      "clm_be4147257d4b1834"
+    ],
+    "cluster_key": "2e6addef7f66a4b7926c05d9f0d04a24b15cde086d5a50572c5e5a2509f19c8e",
+    "match_id": "fd537365",
+    "minute_bucket": "1:33",
+    "period": 1,
+    "type_group": "card"
+  },
+  {
+    "anchor_minute": 66,
+    "claim_ids": [
+      "clm_8a4b5d7b34678cc4",
+      "clm_e750eb5b77d1e8fb"
+    ],
+    "cluster_key": "4bc2969372b3d23438f9002599fed72059de7ed0d1f12f5911f1d02eb2280474",
+    "match_id": "fd537365",
+    "minute_bucket": "2:66",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 58,
+    "claim_ids": [
+      "clm_83fe07a9f4ce63b7",
+      "clm_bda1f27f9bde92f9",
+      "clm_d7e0989232ffa367",
+      "clm_e9990caa67068296"
+    ],
+    "cluster_key": "5c8ecbac4de003c1602ac70cff8448771cb6814293c7c07e453b785d6d783220",
+    "match_id": "fd537365",
+    "minute_bucket": "2:58",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 66,
+    "claim_ids": [
+      "clm_78ddef3be7ef3fc1",
+      "clm_db7e00321b84f45e"
+    ],
+    "cluster_key": "8769020e1c0be136ac48867e305a8cd153026327d263883de73d38d0f1d29517",
+    "match_id": "fd537365",
+    "minute_bucket": "2:66",
+    "period": 2,
+    "type_group": "card"
+  },
+  {
+    "anchor_minute": 73,
+    "claim_ids": [
+      "clm_148017a760651d97"
+    ],
+    "cluster_key": "90873ffd207a28ce033991546728f924e9138dc37142cd92464660d29278cec0",
+    "match_id": "fd537365",
+    "minute_bucket": "2:73",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 3,
+    "claim_ids": [
+      "clm_c51b7b96655fdc8f",
+      "clm_f2922f42e1a6abbd"
+    ],
+    "cluster_key": "ab1fc8960637a3fd4e459da18a600db44d93fd65584db96fc74b879ae81824f4",
+    "match_id": "fd537365",
+    "minute_bucket": "1:3",
+    "period": 1,
+    "type_group": "card"
+  },
+  {
+    "anchor_minute": 85,
+    "claim_ids": [
+      "clm_4448e68bac9a510f",
+      "clm_9bb2fb31a137aae6"
+    ],
+    "cluster_key": "b7bc52d9c2343947a50ab3b6679ce2858da155e5571e19d155046c646cf5f6ee",
+    "match_id": "fd537365",
+    "minute_bucket": "2:85",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 45,
+    "claim_ids": [
+      "clm_2f54826ef6242ceb",
+      "clm_926e171c451c1281"
+    ],
+    "cluster_key": "f37ae6c47b7482575bcb69a12fca91e5e891e3593eab20687ac3d38287182a90",
+    "match_id": "fd537365",
+    "minute_bucket": "2:45",
+    "period": 2,
+    "type_group": "substitution"
+  }
+]

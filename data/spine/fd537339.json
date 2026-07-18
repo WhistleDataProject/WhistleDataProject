@@ -1,0 +1,61 @@
+{
+  "match_id": "fd537339",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:34:28Z",
+  "fd_match_id": 537339,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-13T22:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 1,
+  "group": "GROUP_C",
+  "venue": null,
+  "home_team": {
+    "fd_id": 764,
+    "name": "Brazil",
+    "short_name": "Brazil",
+    "tla": "BRA",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 815,
+    "name": "Morocco",
+    "short_name": "Morocco",
+    "tla": "MAR",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "DRAW",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 1,
+      "away": 1
+    },
+    "halfTime": {
+      "home": 1,
+      "away": 1
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 9351,
+      "name": "Slavko Vin\u010di\u010d",
+      "role": "main",
+      "nationality": "Slovenia"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760419",
+    "page_title": "2026_FIFA_World_Cup_Group_C",
+    "bbc_live_id": "c20ym4y24ggt"
+  }
+}

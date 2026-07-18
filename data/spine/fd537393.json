@@ -1,0 +1,61 @@
+{
+  "match_id": "fd537393",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:38:22Z",
+  "fd_match_id": 537393,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-22T21:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 2,
+  "group": "GROUP_I",
+  "venue": null,
+  "home_team": {
+    "fd_id": 773,
+    "name": "France",
+    "short_name": "France",
+    "tla": "FRA",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 8062,
+    "name": "Iraq",
+    "short_name": "Iraq",
+    "tla": "IRQ",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 3,
+      "away": 0
+    },
+    "halfTime": {
+      "home": 1,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 77052,
+      "name": "Drew Fischer",
+      "role": "main",
+      "nationality": "Canada"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760457",
+    "page_title": "2026_FIFA_World_Cup_Group_I",
+    "bbc_live_id": "cq810n4exgvt"
+  }
+}

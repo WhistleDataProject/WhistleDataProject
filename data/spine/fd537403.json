@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537403",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:36:06Z",
+  "fd_match_id": 537403,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-17T17:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 1,
+  "group": "GROUP_K",
+  "venue": null,
+  "home_team": {
+    "fd_id": 765,
+    "name": "Portugal",
+    "short_name": "Portugal",
+    "tla": "POR",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 1934,
+    "name": "Congo DR",
+    "short_name": "Congo DR",
+    "tla": "COD",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "DRAW",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 1,
+      "away": 1
+    },
+    "halfTime": {
+      "home": 1,
+      "away": 1
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 236084,
+      "name": "Abdulrahman Al Jassim",
+      "role": "main",
+      "nationality": "Qatar"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760435",
+    "page_title": "2026_FIFA_World_Cup_Group_K",
+    "guardian_path": "2026/jun/17/portugal-v-dr-congo-world-cup-2026-live",
+    "bbc_live_id": "cjrg2r5pyl8t"
+  }
+}

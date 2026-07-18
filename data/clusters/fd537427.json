@@ -1,0 +1,155 @@
+[
+  {
+    "anchor_minute": 111,
+    "claim_ids": [
+      "clm_4a341b90cbecae96",
+      "clm_e2ad90696bbeea7f"
+    ],
+    "cluster_key": "1c1e2a6f60001bf8cdb622710d8d695b98944cacc8e57568d50db2a1441157cd",
+    "match_id": "fd537427",
+    "minute_bucket": "4:111",
+    "period": 4,
+    "type_group": "goal"
+  },
+  {
+    "anchor_minute": 80,
+    "claim_ids": [
+      "clm_b5b2b91c464ec086",
+      "clm_fad0b2a62da3f2bf"
+    ],
+    "cluster_key": "2d1ac8034d2780ec8a23b09794d6ea200a0ca05b995e314c419d2294b5faff27",
+    "match_id": "fd537427",
+    "minute_bucket": "2:80",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 103,
+    "claim_ids": [
+      "clm_28f35b03e7ecb57c",
+      "clm_b8c01f345ef2f212"
+    ],
+    "cluster_key": "37780da8c960e7e3db1a4cafd4911a48d99ffbe397b8930397001729d83b3d6a",
+    "match_id": "fd537427",
+    "minute_bucket": "3:103",
+    "period": 3,
+    "type_group": "goal"
+  },
+  {
+    "anchor_minute": 104,
+    "claim_ids": [
+      "clm_d10fb5164cdfc89d"
+    ],
+    "cluster_key": "3b6f69814ceeb0f5c46bbc399202340c236605c38d95a71857a9523b1509e720",
+    "match_id": "fd537427",
+    "minute_bucket": "3:104",
+    "period": 3,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 67,
+    "claim_ids": [
+      "clm_232dbf6eb9b913e1",
+      "clm_6a6acf8045408ca9"
+    ],
+    "cluster_key": "40ebe084bd6d9e20f2147f8dadea4f9990454f63d3239267a810a44f3c6c8bea",
+    "match_id": "fd537427",
+    "minute_bucket": "2:67",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 29,
+    "claim_ids": [
+      "clm_342083a974dda34a",
+      "clm_ec94e6b8784096c2"
+    ],
+    "cluster_key": "560a858dc8d51d570be0853b7b9b930416d315efbd236b207f4b2f37da56b7b0",
+    "match_id": "fd537427",
+    "minute_bucket": "1:29",
+    "period": 1,
+    "type_group": "goal"
+  },
+  {
+    "anchor_minute": 92,
+    "claim_ids": [
+      "clm_0e7ee99041daae1b",
+      "clm_261047a62baa1088"
+    ],
+    "cluster_key": "8406944ec0a3229e85d03c24d4132d1122f7cfc8e47b046accefc9233e96170c",
+    "match_id": "fd537427",
+    "minute_bucket": "3:92",
+    "period": 3,
+    "type_group": "goal"
+  },
+  {
+    "anchor_minute": 84,
+    "claim_ids": [
+      "clm_b3fda9229dee5883",
+      "clm_c02d227c52a62bd4"
+    ],
+    "cluster_key": "88ae98ba5b3c6e34bf6205b7068d8189b0ef49160b7ee0161ad71b1d843dafe6",
+    "match_id": "fd537427",
+    "minute_bucket": "2:84",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 68,
+    "claim_ids": [
+      "clm_9b1a834263f254c2"
+    ],
+    "cluster_key": "94ea71ab5b59a8aa10c4f5517075997599f423a32f4d72ef2fce48201245d84c",
+    "match_id": "fd537427",
+    "minute_bucket": "2:68",
+    "period": 2,
+    "type_group": "card"
+  },
+  {
+    "anchor_minute": 100,
+    "claim_ids": [
+      "clm_0234dd48fb82adfe",
+      "clm_9d70d827a5dce7a1"
+    ],
+    "cluster_key": "975783f60b769d8131d07b3363469c4e065cb93c37f94bb7e5d5f83d36a0d09e",
+    "match_id": "fd537427",
+    "minute_bucket": "3:100",
+    "period": 3,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 59,
+    "claim_ids": [
+      "clm_0bd7389d22fe53c7",
+      "clm_f75797d5cd8c87d4"
+    ],
+    "cluster_key": "ab24479c3db328bc8be942f3853c84105ddb19b0553afd43ae41fc5da295234d",
+    "match_id": "fd537427",
+    "minute_bucket": "2:59",
+    "period": 2,
+    "type_group": "goal"
+  },
+  {
+    "anchor_minute": 115,
+    "claim_ids": [
+      "clm_2e0a39c84577bf79"
+    ],
+    "cluster_key": "c31eabd9ee303f331366ad5571315698d62572b256cd1aad5aa45d6457e6117e",
+    "match_id": "fd537427",
+    "minute_bucket": "4:115",
+    "period": 4,
+    "type_group": "card"
+  },
+  {
+    "anchor_minute": 63,
+    "claim_ids": [
+      "clm_19c20e0541d48769",
+      "clm_a9e3a3918ac1dca2"
+    ],
+    "cluster_key": "d5efe7ff8374b55f77c8620ea30f108f487fdcd11dc71d9c43c68681fc7d045b",
+    "match_id": "fd537427",
+    "minute_bucket": "2:63",
+    "period": 2,
+    "type_group": "substitution"
+  }
+]

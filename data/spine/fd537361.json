@@ -1,0 +1,61 @@
+{
+  "match_id": "fd537361",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:40:00Z",
+  "fd_match_id": 537361,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-25T23:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 3,
+  "group": "GROUP_F",
+  "venue": null,
+  "home_team": {
+    "fd_id": 802,
+    "name": "Tunisia",
+    "short_name": "Tunisia",
+    "tla": "TUN",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 8601,
+    "name": "Netherlands",
+    "short_name": "Netherlands",
+    "tla": "NED",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 1,
+      "away": 3
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 2
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 212546,
+      "name": "Katia Garc\u00eda",
+      "role": "main",
+      "nationality": "Mexico"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760472",
+    "page_title": "2026_FIFA_World_Cup_Group_F",
+    "bbc_live_id": "c2ly7jz75x0t"
+  }
+}

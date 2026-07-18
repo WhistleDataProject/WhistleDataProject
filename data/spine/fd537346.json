@@ -1,0 +1,61 @@
+{
+  "match_id": "fd537346",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:34:41Z",
+  "fd_match_id": 537346,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-14T04:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 1,
+  "group": "GROUP_D",
+  "venue": null,
+  "home_team": {
+    "fd_id": 779,
+    "name": "Australia",
+    "short_name": "Australia",
+    "tla": "AUS",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 803,
+    "name": "Turkey",
+    "short_name": "Turkey",
+    "tla": "TUR",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 2,
+      "away": 0
+    },
+    "halfTime": {
+      "home": 1,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 28805,
+      "name": "Jes\u00fas Valenzuela",
+      "role": "main",
+      "nationality": "Venezuela"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "page_title": "2026_FIFA_World_Cup_Group_D",
+    "guardian_path": "2026/jun/14/world-cup-2026-news-scotland-react-to-first-world-cup-victory-in-36-years-as-australia-beat-turkey",
+    "bbc_live_id": "cn8kgrx2pl7t"
+  }
+}

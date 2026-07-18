@@ -1,0 +1,70 @@
+{
+  "match_id": "fd537427",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:43:15Z",
+  "fd_match_id": 537427,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-07-03T22:00:00Z",
+  "status": "FINISHED",
+  "stage": "LAST_32",
+  "matchday": null,
+  "group": null,
+  "venue": null,
+  "home_team": {
+    "fd_id": 762,
+    "name": "Argentina",
+    "short_name": "Argentina",
+    "tla": "ARG",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 1930,
+    "name": "Cape Verde Islands",
+    "short_name": "Cape Verde",
+    "tla": "CPV",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "EXTRA_TIME",
+    "fullTime": {
+      "home": 3,
+      "away": 2
+    },
+    "halfTime": {
+      "home": 1,
+      "away": 0
+    },
+    "regularTime": {
+      "home": 1,
+      "away": 1
+    },
+    "extraTime": {
+      "home": 2,
+      "away": 1
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 77052,
+      "name": "Drew Fischer",
+      "role": "main",
+      "nationality": "Canada"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760500",
+    "page_title": "2026_FIFA_World_Cup_knockout_stage",
+    "guardian_path": "2026/jul/03/world-cup-2026-portugal-spain-switzerland-australia-egypt-argentina-cape-verde-colombia-ghana-live",
+    "bbc_live_id": "cz75y0v8qrjt"
+  }
+}

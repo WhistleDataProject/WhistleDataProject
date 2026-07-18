@@ -1,0 +1,91 @@
+[
+  {
+    "anchor_minute": 84,
+    "claim_ids": [
+      "clm_1ea1d36738473f3b",
+      "clm_6d0181fffc786749",
+      "clm_86f013ea57165cb1"
+    ],
+    "cluster_key": "068f2bc8e4f9c09a6e6bf5553e20d0bdb230605278d608c3b15f28e7afec7d6b",
+    "match_id": "fd537328",
+    "minute_bucket": "2:84",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 69,
+    "claim_ids": [
+      "clm_01e21488d31a1629",
+      "clm_93ca75ea22047047"
+    ],
+    "cluster_key": "1382fb097b69ce4a58d50d49b4995e979895633849775cbe360f4f4ba7f4d5dd",
+    "match_id": "fd537328",
+    "minute_bucket": "2:69",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 96,
+    "claim_ids": [
+      "clm_6d2643649457fe39"
+    ],
+    "cluster_key": "1b4d59e8b7d8469106ee15ab11ae027878c65162919148a4ea619274e0af4bcd",
+    "match_id": "fd537328",
+    "minute_bucket": "2:96",
+    "period": 2,
+    "type_group": "card"
+  },
+  {
+    "anchor_minute": 62,
+    "claim_ids": [
+      "clm_0e41e8683c03fa3d",
+      "clm_3801f231b4ac8de0",
+      "clm_f198e290fe68ba8f",
+      "clm_f355b6ad59f4fd7e"
+    ],
+    "cluster_key": "4de850e973535b52f03026407de0249972ce74912e6a8b77ae2292b53adfafda",
+    "match_id": "fd537328",
+    "minute_bucket": "2:62",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 80,
+    "claim_ids": [
+      "clm_2563da5e30f24132",
+      "clm_4305e4cd48776f53",
+      "clm_b8ec983195360fe9"
+    ],
+    "cluster_key": "bdb99d6fd0e0fb10d532df75ae9425196cb1e66e52b1f983a595cd4e3094da68",
+    "match_id": "fd537328",
+    "minute_bucket": "2:80",
+    "period": 2,
+    "type_group": "goal"
+  },
+  {
+    "anchor_minute": 67,
+    "claim_ids": [
+      "clm_56123599066a2744",
+      "clm_ab8d95bfaaa51e07",
+      "clm_edd3f3c2e5990405"
+    ],
+    "cluster_key": "eab6ca5afafdc39a778d38a069da4c1342c3016f8128192844f1caaf8c75c02c",
+    "match_id": "fd537328",
+    "minute_bucket": "2:67",
+    "period": 2,
+    "type_group": "goal"
+  },
+  {
+    "anchor_minute": 59,
+    "claim_ids": [
+      "clm_bd9faf39ec0276d7",
+      "clm_de89cf8be6f0e45d",
+      "clm_e3baa18628a0184a"
+    ],
+    "cluster_key": "ff190a2e45b7fbef3fe97a6f5d610d08f73b91132eee872aa7d1360bda16f01c",
+    "match_id": "fd537328",
+    "minute_bucket": "2:59",
+    "period": 2,
+    "type_group": "goal"
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537376",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:43:28Z",
+  "fd_match_id": 537376,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-07-04T17:00:00Z",
+  "status": "FINISHED",
+  "stage": "LAST_16",
+  "matchday": null,
+  "group": null,
+  "venue": null,
+  "home_team": {
+    "fd_id": 828,
+    "name": "Canada",
+    "short_name": "Canada",
+    "tla": "CAN",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 815,
+    "name": "Morocco",
+    "short_name": "Morocco",
+    "tla": "MAR",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 0,
+      "away": 3
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 11605,
+      "name": "Michael Oliver",
+      "role": "main",
+      "nationality": "England"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760502",
+    "page_title": "2026_FIFA_World_Cup_knockout_stage",
+    "guardian_path": "2026/jul/04/canada-v-morocco-world-cup-2026-last-16-live",
+    "bbc_live_id": "cx2jw3e9gq0t"
+  }
+}

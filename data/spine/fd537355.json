@@ -1,0 +1,63 @@
+{
+  "match_id": "fd537355",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:39:47Z",
+  "fd_match_id": 537355,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-25T20:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 3,
+  "group": "GROUP_E",
+  "venue": null,
+  "home_team": {
+    "fd_id": 791,
+    "name": "Ecuador",
+    "short_name": "Ecuador",
+    "tla": "ECU",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 759,
+    "name": "Germany",
+    "short_name": "Germany",
+    "tla": "GER",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 2,
+      "away": 1
+    },
+    "halfTime": {
+      "home": 1,
+      "away": 1
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 212450,
+      "name": "Tori Penso",
+      "role": "main",
+      "nationality": "USA"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760468",
+    "tsdb_event_id": "2391769",
+    "page_title": "2026_FIFA_World_Cup_Group_E",
+    "guardian_path": "2026/jun/25/germany-v-ecuador-world-cup-2026-live",
+    "bbc_live_id": "c5yzkv5wwe9t"
+  }
+}

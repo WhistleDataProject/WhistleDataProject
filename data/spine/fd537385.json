@@ -1,7 +1,7 @@
 {
   "match_id": "fd537385",
   "source_id": "fdorg",
-  "fetched_at": "2026-07-17T19:20:32Z",
+  "fetched_at": "2026-07-18T03:44:33Z",
   "fd_match_id": 537385,
   "competition_code": "WC",
   "competition_name": "FIFA World Cup",
@@ -60,5 +60,11 @@
       "nationality": "France"
     }
   ],
-  "lineups_available": false
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760512",
+    "page_title": "2026_FIFA_World_Cup_knockout_stage",
+    "guardian_path": "2026/jul/11/world-cup-2026-spain-v-belgium-reaction-norway-v-england-quarter-final-buildup-and-more-live",
+    "bbc_live_id": "cgl33l55100t"
+  }
 }

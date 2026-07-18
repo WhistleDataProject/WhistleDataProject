@@ -1,7 +1,7 @@
 {
   "match_id": "fd537388",
   "source_id": "fdorg",
-  "fetched_at": "2026-07-17T18:22:21Z",
+  "fetched_at": "2026-07-18T03:44:53Z",
   "fd_match_id": 537388,
   "competition_code": "WC",
   "competition_name": "FIFA World Cup",
@@ -52,5 +52,11 @@
       "nationality": "United States"
     }
   ],
-  "lineups_available": false
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760515",
+    "page_title": "2026_FIFA_World_Cup_knockout_stage",
+    "guardian_path": "2026/jul/15/england-v-argentina-world-cup-2026-semi-final-live",
+    "bbc_live_id": "c77yp11e4r6t"
+  }
 }

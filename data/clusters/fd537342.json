@@ -1,0 +1,91 @@
+[
+  {
+    "anchor_minute": 84,
+    "claim_ids": [
+      "clm_47da658f708cebb2",
+      "clm_733b429ee773559f",
+      "clm_9ffebf1b33aa8cfb"
+    ],
+    "cluster_key": "2cb8dd671c2219e457c9cbb7359f3c7ebe8ca2c832deb7faf28a889ad51a2dd0",
+    "match_id": "fd537342",
+    "minute_bucket": "2:84",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 23,
+    "claim_ids": [
+      "clm_ec9c589b1e9e32c9",
+      "clm_f7bebdd5b079d2d2"
+    ],
+    "cluster_key": "4e5dfd983eed9a09c06aff0010231d4032f8046b46dc4165cd01cb6f18dfb888",
+    "match_id": "fd537342",
+    "minute_bucket": "1:23",
+    "period": 1,
+    "type_group": "card"
+  },
+  {
+    "anchor_minute": 71,
+    "claim_ids": [
+      "clm_44b3fc4931d8fc0c",
+      "clm_dcabb588f12122c1",
+      "clm_f38a3f0d5f0c6806"
+    ],
+    "cluster_key": "58ee2221433527978b33744962c312e6f56bc8c5a3af8bb3bbb418d025b96135",
+    "match_id": "fd537342",
+    "minute_bucket": "2:71",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 2,
+    "claim_ids": [
+      "clm_0f99faeb0db1f43f",
+      "clm_296af3aa290c4e54",
+      "clm_5df624366837672e",
+      "clm_e8818600a813c29e"
+    ],
+    "cluster_key": "6ce131d6964abb80db42dddc96efe52035e6e05de47227a49b0f33b9a2609c7c",
+    "match_id": "fd537342",
+    "minute_bucket": "1:2",
+    "period": 1,
+    "type_group": "goal"
+  },
+  {
+    "anchor_minute": 89,
+    "claim_ids": [
+      "clm_98b46905da1b964a",
+      "clm_c79b4704f7515802",
+      "clm_f40cd92acb0ffca6"
+    ],
+    "cluster_key": "6fa61dc0668e51cedf61369034fd95eaaf039557f22f8ee22610cdb99e5bfd2b",
+    "match_id": "fd537342",
+    "minute_bucket": "2:89",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 60,
+    "claim_ids": [
+      "clm_407286b8bc358a8e",
+      "clm_6b3b0292e6273150"
+    ],
+    "cluster_key": "c6d99fa510ad60536d4f84a7e5b3067ae6d7eecc3c3f6a572399ace0de8997ad",
+    "match_id": "fd537342",
+    "minute_bucket": "2:60",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 65,
+    "claim_ids": [
+      "clm_215c7260eb362056",
+      "clm_4d34ae0766fd204c"
+    ],
+    "cluster_key": "fea110247b33e7fcc267419618ffd88fdaac6e1d43d8b5d0244027aac1ac2415",
+    "match_id": "fd537342",
+    "minute_bucket": "2:65",
+    "period": 2,
+    "type_group": "card"
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "match_id": "fd537348",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:36:58Z",
+  "fd_match_id": 537348,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-19T19:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 2,
+  "group": "GROUP_D",
+  "venue": null,
+  "home_team": {
+    "fd_id": 771,
+    "name": "United States",
+    "short_name": "USA",
+    "tla": "USA",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 779,
+    "name": "Australia",
+    "short_name": "Australia",
+    "tla": "AUS",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 2,
+      "away": 0
+    },
+    "halfTime": {
+      "home": 2,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 43878,
+      "name": "Felix Zwayer",
+      "role": "main",
+      "nationality": "Germany"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760442",
+    "tsdb_event_id": "2391750",
+    "page_title": "2026_FIFA_World_Cup_Group_D",
+    "guardian_path": "2026/jun/19/usa-v-australia-world-cup-2026-live",
+    "bbc_live_id": "cvged6v90zlt"
+  }
+}

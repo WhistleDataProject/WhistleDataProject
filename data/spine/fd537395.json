@@ -1,0 +1,63 @@
+{
+  "match_id": "fd537395",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:40:26Z",
+  "fd_match_id": 537395,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-26T19:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 3,
+  "group": "GROUP_I",
+  "venue": null,
+  "home_team": {
+    "fd_id": 8872,
+    "name": "Norway",
+    "short_name": "Norway",
+    "tla": "NOR",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 773,
+    "name": "France",
+    "short_name": "France",
+    "tla": "FRA",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 1,
+      "away": 4
+    },
+    "halfTime": {
+      "home": 1,
+      "away": 3
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 11605,
+      "name": "Michael Oliver",
+      "role": "main",
+      "nationality": "England"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760475",
+    "tsdb_event_id": "2391775",
+    "page_title": "2026_FIFA_World_Cup_Group_I",
+    "guardian_path": "2026/jun/26/norway-v-france-world-cup-2026-live-updates",
+    "bbc_live_id": "cn0vrj5rn7kt"
+  }
+}

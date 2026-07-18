@@ -1,0 +1,63 @@
+{
+  "match_id": "fd537354",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:37:37Z",
+  "fd_match_id": 537354,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-21T00:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 2,
+  "group": "GROUP_E",
+  "venue": null,
+  "home_team": {
+    "fd_id": 791,
+    "name": "Ecuador",
+    "short_name": "Ecuador",
+    "tla": "ECU",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 9460,
+    "name": "Cura\u00e7ao",
+    "short_name": "Cura\u00e7ao",
+    "tla": "CUW",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "DRAW",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 0,
+      "away": 0
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 176659,
+      "name": "Ning Ma",
+      "role": "main",
+      "nationality": "China PR"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760446",
+    "tsdb_event_id": "2391751",
+    "page_title": "2026_FIFA_World_Cup_Group_E",
+    "guardian_path": "2026/jun/20/ecuador-v-curacao-world-cup-2026-live",
+    "bbc_live_id": "c20yz1n8y28t"
+  }
+}

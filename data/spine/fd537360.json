@@ -1,0 +1,63 @@
+{
+  "match_id": "fd537360",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:37:43Z",
+  "fd_match_id": 537360,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-21T04:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 2,
+  "group": "GROUP_F",
+  "venue": null,
+  "home_team": {
+    "fd_id": 802,
+    "name": "Tunisia",
+    "short_name": "Tunisia",
+    "tla": "TUN",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 766,
+    "name": "Japan",
+    "short_name": "Japan",
+    "tla": "JPN",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 0,
+      "away": 4
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 2
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 37278,
+      "name": "Istv\u00e1n Kov\u00e1cs",
+      "role": "main",
+      "nationality": "Romania"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760449",
+    "tsdb_event_id": "2391753",
+    "page_title": "2026_FIFA_World_Cup_Group_F",
+    "guardian_path": "2026/jun/21/fifa-world-cup-2026-live-tunisia-v-japan-updates-tun-vs-jpn-group-f-match-score-latest",
+    "bbc_live_id": "cy498e713k7t"
+  }
+}

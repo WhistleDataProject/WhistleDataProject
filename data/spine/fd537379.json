@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537379",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:43:54Z",
+  "fd_match_id": 537379,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-07-06T19:00:00Z",
+  "status": "FINISHED",
+  "stage": "LAST_16",
+  "matchday": null,
+  "group": null,
+  "venue": null,
+  "home_team": {
+    "fd_id": 765,
+    "name": "Portugal",
+    "short_name": "Portugal",
+    "tla": "POR",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 760,
+    "name": "Spain",
+    "short_name": "Spain",
+    "tla": "ESP",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 0,
+      "away": 1
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 11580,
+      "name": "Anthony Taylor",
+      "role": "main",
+      "nationality": "England"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760506",
+    "page_title": "2026_FIFA_World_Cup_knockout_stage",
+    "guardian_path": "2026/jul/06/portugal-v-spain-world-cup-2026-last-16-live",
+    "bbc_live_id": "cze9xg6480gt"
+  }
+}

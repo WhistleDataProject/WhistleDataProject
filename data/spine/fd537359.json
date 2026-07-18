@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537359",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:37:24Z",
+  "fd_match_id": 537359,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-20T17:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 2,
+  "group": "GROUP_F",
+  "venue": null,
+  "home_team": {
+    "fd_id": 8601,
+    "name": "Netherlands",
+    "short_name": "Netherlands",
+    "tla": "NED",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 792,
+    "name": "Sweden",
+    "short_name": "Sweden",
+    "tla": "SWE",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 5,
+      "away": 1
+    },
+    "halfTime": {
+      "home": 2,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 11605,
+      "name": "Michael Oliver",
+      "role": "main",
+      "nationality": "England"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760447",
+    "page_title": "2026_FIFA_World_Cup_Group_F",
+    "guardian_path": "2026/jun/20/netherlands-v-sweden-world-cup-2026-live",
+    "bbc_live_id": "c4gyp88nyl7t"
+  }
+}

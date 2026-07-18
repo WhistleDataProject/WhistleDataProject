@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537407",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:41:18Z",
+  "fd_match_id": 537407,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-27T23:30:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 3,
+  "group": "GROUP_K",
+  "venue": null,
+  "home_team": {
+    "fd_id": 818,
+    "name": "Colombia",
+    "short_name": "Colombia",
+    "tla": "COL",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 765,
+    "name": "Portugal",
+    "short_name": "Portugal",
+    "tla": "POR",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "DRAW",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 0,
+      "away": 0
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 55970,
+      "name": "Alireza Faghani",
+      "role": "main",
+      "nationality": "Iran"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760481",
+    "page_title": "2026_FIFA_World_Cup_Group_K",
+    "guardian_path": "2026/jun/27/world-cup-2026-news-live-england-panama-croatia-ghana-colombia-portugal-dr-congo-uzbekistan-live",
+    "bbc_live_id": "cnv9r7j4dlqt"
+  }
+}

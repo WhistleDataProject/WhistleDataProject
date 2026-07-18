@@ -1,0 +1,287 @@
+{
+  "clusters": [
+    {
+      "anchor_minute": 57,
+      "cluster_key": "042939344c1139813824e08a50d86e9ad63e09916d6f77365152541633bd17a1",
+      "evidence": {
+        "attestations": 1,
+        "field_agreement": 1.0,
+        "independent_chains": 1,
+        "quorum_met": true,
+        "spine_consistent": true,
+        "tier": "C"
+      },
+      "period": 2,
+      "sources": [
+        "espn"
+      ],
+      "type_group": "substitution"
+    },
+    {
+      "anchor_minute": 45,
+      "cluster_key": "3e9b69eb98403fccb58424a5b0b128c0673990fd25a5f9b9b7d16b3b91dbd52f",
+      "evidence": {
+        "attestations": 1,
+        "field_agreement": 1.0,
+        "independent_chains": 1,
+        "quorum_met": true,
+        "spine_consistent": true,
+        "tier": "C"
+      },
+      "period": 2,
+      "sources": [
+        "espn"
+      ],
+      "type_group": "substitution"
+    },
+    {
+      "anchor_minute": 90,
+      "cluster_key": "468f32d1b4373a0346e3d48abe20546deccc997ce15d1a579767ab79ee7fbbbe",
+      "evidence": {
+        "attestations": 1,
+        "field_agreement": 1.0,
+        "independent_chains": 1,
+        "quorum_met": true,
+        "spine_consistent": true,
+        "tier": "C"
+      },
+      "period": 2,
+      "sources": [
+        "espn"
+      ],
+      "type_group": "substitution"
+    },
+    {
+      "anchor_minute": 42,
+      "cluster_key": "5183ad1d35ca983dee16e69c7cda8a3d717af91d344c2933d65d91358d8c4ca6",
+      "evidence": {
+        "attestations": 3,
+        "field_agreement": 1.0,
+        "independent_chains": 3,
+        "quorum_met": true,
+        "spine_consistent": true,
+        "tier": "A"
+      },
+      "period": 1,
+      "sources": [
+        "bbc",
+        "espn",
+        "wikipedia"
+      ],
+      "type_group": "goal"
+    },
+    {
+      "anchor_minute": 98,
+      "cluster_key": "5d8214aa2d5a0d1b10ba9c7546aaa25f7ff9d7245c359d92a9e84d547219aa55",
+      "evidence": {
+        "attestations": 1,
+        "field_agreement": 1.0,
+        "independent_chains": 1,
+        "quorum_met": true,
+        "spine_consistent": true,
+        "tier": "C"
+      },
+      "period": 2,
+      "sources": [
+        "espn"
+      ],
+      "type_group": "card"
+    },
+    {
+      "anchor_minute": 54,
+      "cluster_key": "616ae783a9554d4251aecdf0ae8faca26a2546de2427487e4a8cd28128823290",
+      "evidence": {
+        "attestations": 2,
+        "field_agreement": 1.0,
+        "independent_chains": 2,
+        "quorum_met": true,
+        "spine_consistent": true,
+        "tier": "B"
+      },
+      "period": 2,
+      "sources": [
+        "bbc",
+        "espn"
+      ],
+      "type_group": "card"
+    },
+    {
+      "anchor_minute": 69,
+      "cluster_key": "6a61930aa7e6bbba0b64002c0732791348546f4fdb317b1582cae95bfabebf18",
+      "evidence": {
+        "attestations": 3,
+        "field_agreement": 1.0,
+        "independent_chains": 3,
+        "quorum_met": true,
+        "spine_consistent": true,
+        "tier": "A"
+      },
+      "period": 2,
+      "sources": [
+        "bbc",
+        "espn",
+        "wikipedia"
+      ],
+      "type_group": "penalty"
+    },
+    {
+      "anchor_minute": 68,
+      "cluster_key": "6e4a9a8ddb70845394b19cdc584bde00006eaf99fd35f435a3a354f2d1ef8b9c",
+      "evidence": {
+        "attestations": 1,
+        "field_agreement": 1.0,
+        "independent_chains": 1,
+        "quorum_met": true,
+        "spine_consistent": true,
+        "tier": "C"
+      },
+      "period": 2,
+      "sources": [
+        "espn"
+      ],
+      "type_group": "card"
+    },
+    {
+      "anchor_minute": 36,
+      "cluster_key": "7837b108b64de7b730bf5114877fda836e75015ef310eae8cae80a6254d19771",
+      "evidence": {
+        "attestations": 3,
+        "field_agreement": 0.75,
+        "independent_chains": 3,
+        "quorum_met": true,
+        "spine_consistent": true,
+        "tier": "B"
+      },
+      "period": 1,
+      "sources": [
+        "bbc",
+        "espn",
+        "wikipedia"
+      ],
+      "type_group": "goal"
+    },
+    {
+      "anchor_minute": 71,
+      "cluster_key": "8b5b974f165213a153df4600436f39a64b6de810784019502febd254cb1bdb09",
+      "evidence": {
+        "attestations": 1,
+        "field_agreement": 0.75,
+        "independent_chains": 1,
+        "quorum_met": true,
+        "spine_consistent": true,
+        "tier": "C"
+      },
+      "period": 2,
+      "sources": [
+        "espn"
+      ],
+      "type_group": "card"
+    },
+    {
+      "anchor_minute": 1,
+      "cluster_key": "a420c766926991c4c100066eda982ebfe57ac75bd363fdff553b572f46dbad7f",
+      "evidence": {
+        "attestations": 1,
+        "field_agreement": 1.0,
+        "independent_chains": 1,
+        "quorum_met": true,
+        "spine_consistent": true,
+        "tier": "C"
+      },
+      "period": 1,
+      "sources": [
+        "espn"
+      ],
+      "type_group": "card"
+    },
+    {
+      "anchor_minute": 79,
+      "cluster_key": "b859c08532ef22e53ef3f85aba31fb9614e8c470b843b9ef3a57fdfc09a267fa",
+      "evidence": {
+        "attestations": 1,
+        "field_agreement": 0.75,
+        "independent_chains": 1,
+        "quorum_met": true,
+        "spine_consistent": true,
+        "tier": "C"
+      },
+      "period": 2,
+      "sources": [
+        "espn"
+      ],
+      "type_group": "substitution"
+    },
+    {
+      "anchor_minute": 74,
+      "cluster_key": "bbba79823241f899a9c7a299a39aa4c0dc1a2234fe8b554253057033e6f4734c",
+      "evidence": {
+        "attestations": 1,
+        "field_agreement": 0.75,
+        "independent_chains": 1,
+        "quorum_met": true,
+        "spine_consistent": true,
+        "tier": "C"
+      },
+      "period": 2,
+      "sources": [
+        "espn"
+      ],
+      "type_group": "substitution"
+    },
+    {
+      "anchor_minute": 61,
+      "cluster_key": "f2b5dcea14bb0e46097877696baaf1a6517403f5144ab3b41697a921787adb7a",
+      "evidence": {
+        "attestations": 1,
+        "field_agreement": 1.0,
+        "independent_chains": 1,
+        "quorum_met": true,
+        "spine_consistent": true,
+        "tier": "C"
+      },
+      "period": 2,
+      "sources": [
+        "espn"
+      ],
+      "type_group": "substitution"
+    },
+    {
+      "anchor_minute": 60,
+      "cluster_key": "fb5a86e7da9b67d1cbdababfb33849f9b096f8ee2652a2c5ec348022ab68478f",
+      "evidence": {
+        "attestations": 3,
+        "field_agreement": 1.0,
+        "independent_chains": 3,
+        "quorum_met": true,
+        "spine_consistent": true,
+        "tier": "A"
+      },
+      "period": 2,
+      "sources": [
+        "bbc",
+        "espn",
+        "wikipedia"
+      ],
+      "type_group": "penalty"
+    }
+  ],
+  "coverage_density": {
+    "match_id": "fd537378",
+    "mean_attestations_per_cluster": 1.6,
+    "n_claims": 32,
+    "n_clusters": 15,
+    "n_sources": 3,
+    "quorum_share": 1.0,
+    "sources": [
+      "bbc",
+      "espn",
+      "wikipedia"
+    ],
+    "tier_counts": {
+      "A": 3,
+      "B": 2,
+      "C": 10
+    }
+  },
+  "match_id": "fd537378"
+}

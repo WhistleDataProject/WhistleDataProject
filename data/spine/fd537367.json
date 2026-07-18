@@ -1,0 +1,63 @@
+{
+  "match_id": "fd537367",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:40:52Z",
+  "fd_match_id": 537367,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-27T03:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 3,
+  "group": "GROUP_G",
+  "venue": null,
+  "home_team": {
+    "fd_id": 783,
+    "name": "New Zealand",
+    "short_name": "New Zealand",
+    "tla": "NZL",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 805,
+    "name": "Belgium",
+    "short_name": "Belgium",
+    "tla": "BEL",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 1,
+      "away": 5
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 1
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 129250,
+      "name": "Adham Makhadmeh",
+      "role": "main",
+      "nationality": "Jordan"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760477",
+    "tsdb_event_id": "2391774",
+    "page_title": "2026_FIFA_World_Cup_Group_G",
+    "guardian_path": "2026/jun/27/fifa-world-cup-2026-live-new-zealand-v-belgium-updates-nzl-vs-bel-group-g-match-score-latest",
+    "bbc_live_id": "c70yxg7804zt"
+  }
+}

@@ -1,0 +1,87 @@
+[
+  {
+    "anchor_minute": 77,
+    "claim_ids": [
+      "clm_bfe6caa4469d030e",
+      "clm_f7a02de0c2c90f88"
+    ],
+    "cluster_key": "021c7685ed97315f7d1f80701ab6df77ce55128a6c26cd2a7ceeb1549949bd2b",
+    "match_id": "fd537350",
+    "minute_bucket": "2:77",
+    "period": 2,
+    "type_group": "card"
+  },
+  {
+    "anchor_minute": 67,
+    "claim_ids": [
+      "clm_892021887e86a007",
+      "clm_bbd07e4497c00fbf"
+    ],
+    "cluster_key": "072c3accf44d0b12a1cb1c0b865fbda68be4f10ae2a26738bb6d1d4dbbb290c6",
+    "match_id": "fd537350",
+    "minute_bucket": "2:67",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 58,
+    "claim_ids": [
+      "clm_92a0578ac1ba9853",
+      "clm_bc47a83b84b524cb"
+    ],
+    "cluster_key": "2eced3ed06b4aa398ad10a53c46c046df2e00304d69bbed7821b3211458fd084",
+    "match_id": "fd537350",
+    "minute_bucket": "2:58",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 46,
+    "claim_ids": [
+      "clm_07265b0e5eb8214c",
+      "clm_651327a6f9a4bb6a"
+    ],
+    "cluster_key": "558ed7b42288acc0837e082b6549d331bfba8aff2b7f26c5e8c88a14c4d9a7a5",
+    "match_id": "fd537350",
+    "minute_bucket": "2:46",
+    "period": 2,
+    "type_group": "card"
+  },
+  {
+    "anchor_minute": 45,
+    "claim_ids": [
+      "clm_0f9e1604f6058542",
+      "clm_21fd066e71729966"
+    ],
+    "cluster_key": "61d653a329f1af6caf9aa9d16c940e6611dfa1bc02135aef40bbc7bc806c3102",
+    "match_id": "fd537350",
+    "minute_bucket": "2:45",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 84,
+    "claim_ids": [
+      "clm_2a575bf523e2ccb5",
+      "clm_50d02407480831e6",
+      "clm_de922c7be28d8613"
+    ],
+    "cluster_key": "7f2410d84099bd64921effbcc91dff6e8369ba9ebdbace23db0f465921dc425f",
+    "match_id": "fd537350",
+    "minute_bucket": "2:84",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 92,
+    "claim_ids": [
+      "clm_684c119bfe506ee4",
+      "clm_720b8192486ea296"
+    ],
+    "cluster_key": "8ea8afd95fc1956e4b0c32163f1b263789ff1608576708e75cf2345cdcf0b71f",
+    "match_id": "fd537350",
+    "minute_bucket": "2:92",
+    "period": 2,
+    "type_group": "substitution"
+  }
+]

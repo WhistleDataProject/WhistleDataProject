@@ -1,0 +1,63 @@
+{
+  "match_id": "fd537398",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:35:59Z",
+  "fd_match_id": 537398,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-17T04:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 1,
+  "group": "GROUP_J",
+  "venue": null,
+  "home_team": {
+    "fd_id": 816,
+    "name": "Austria",
+    "short_name": "Austria",
+    "tla": "AUT",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 8049,
+    "name": "Jordan",
+    "short_name": "Jordan",
+    "tla": "JOR",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 3,
+      "away": 1
+    },
+    "halfTime": {
+      "home": 1,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 262323,
+      "name": "Dahane Beida",
+      "role": "main",
+      "nationality": "Mauritania"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760431",
+    "tsdb_event_id": "2391741",
+    "page_title": "2026_FIFA_World_Cup_Group_J",
+    "guardian_path": "2026/jun/17/fifa-world-cup-2026-live-austria-v-jordan-updates-aut-vs-jor-group-j-match-score-latest",
+    "bbc_live_id": "czde4dj23qmt"
+  }
+}

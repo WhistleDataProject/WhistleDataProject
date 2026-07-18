@@ -1,7 +1,7 @@
 {
   "match_id": "fd537409",
   "source_id": "fdorg",
-  "fetched_at": "2026-07-17T19:20:29Z",
+  "fetched_at": "2026-07-18T03:36:12Z",
   "fd_match_id": 537409,
   "competition_code": "WC",
   "competition_name": "FIFA World Cup",
@@ -52,5 +52,12 @@
       "nationality": "France"
     }
   ],
-  "lineups_available": false
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760437",
+    "tsdb_event_id": "2391743",
+    "page_title": "2026_FIFA_World_Cup_Group_L",
+    "guardian_path": "2026/jun/17/england-v-croatia-world-cup-2026-live-updates",
+    "bbc_live_id": "cp36z3qpzrxt"
+  }
 }

@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537413",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:41:05Z",
+  "fd_match_id": 537413,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-27T21:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 3,
+  "group": "GROUP_L",
+  "venue": null,
+  "home_team": {
+    "fd_id": 1836,
+    "name": "Panama",
+    "short_name": "Panama",
+    "tla": "PAN",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 770,
+    "name": "England",
+    "short_name": "England",
+    "tla": "ENG",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 0,
+      "away": 2
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 236084,
+      "name": "Abdulrahman Al Jassim",
+      "role": "main",
+      "nationality": "Qatar"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760485",
+    "page_title": "2026_FIFA_World_Cup_Group_L",
+    "guardian_path": "2026/jun/27/panama-v-england-world-cup-2026-live-updates",
+    "bbc_live_id": "cq5186pg2qqt"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537383",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:44:20Z",
+  "fd_match_id": 537383,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-07-09T20:00:00Z",
+  "status": "FINISHED",
+  "stage": "QUARTER_FINALS",
+  "matchday": null,
+  "group": null,
+  "venue": null,
+  "home_team": {
+    "fd_id": 773,
+    "name": "France",
+    "short_name": "France",
+    "tla": "FRA",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 815,
+    "name": "Morocco",
+    "short_name": "Morocco",
+    "tla": "MAR",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 2,
+      "away": 0
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 57301,
+      "name": "Facundo Tello",
+      "role": "main",
+      "nationality": "Argentina"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760510",
+    "page_title": "2026_FIFA_World_Cup_knockout_stage",
+    "guardian_path": "2026/jul/09/france-v-morocco-world-cup-2026-quarter-final-live",
+    "bbc_live_id": "c30y244nl8mt"
+  }
+}

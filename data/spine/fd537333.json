@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537333",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:34:09Z",
+  "fd_match_id": 537333,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-12T19:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 1,
+  "group": "GROUP_B",
+  "venue": null,
+  "home_team": {
+    "fd_id": 828,
+    "name": "Canada",
+    "short_name": "Canada",
+    "tla": "CAN",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 1060,
+    "name": "Bosnia-Herzegovina",
+    "short_name": "Bosnia-H.",
+    "tla": "BIH",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "DRAW",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 1,
+      "away": 1
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 1
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 57301,
+      "name": "Facundo Tello",
+      "role": "main",
+      "nationality": "Argentina"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760416",
+    "page_title": "2026_FIFA_World_Cup_Group_B",
+    "guardian_path": "2026/jun/12/canada-v-bosnia-and-herzegovina-world-cup-2026-live",
+    "bbc_live_id": "c1dy55edn2yt"
+  }
+}

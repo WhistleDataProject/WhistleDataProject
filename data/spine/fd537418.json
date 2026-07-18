@@ -1,0 +1,74 @@
+{
+  "match_id": "fd537418",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:42:03Z",
+  "fd_match_id": 537418,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-30T01:00:00Z",
+  "status": "FINISHED",
+  "stage": "LAST_32",
+  "matchday": null,
+  "group": null,
+  "venue": null,
+  "home_team": {
+    "fd_id": 8601,
+    "name": "Netherlands",
+    "short_name": "Netherlands",
+    "tla": "NED",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 815,
+    "name": "Morocco",
+    "short_name": "Morocco",
+    "tla": "MAR",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "PENALTY_SHOOTOUT",
+    "fullTime": {
+      "home": 3,
+      "away": 4
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 0
+    },
+    "regularTime": {
+      "home": 1,
+      "away": 1
+    },
+    "extraTime": {
+      "home": 0,
+      "away": 0
+    },
+    "penalties": {
+      "home": 2,
+      "away": 3
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 11412,
+      "name": "Wilton Sampaio",
+      "role": "main",
+      "nationality": "Brazil"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760488",
+    "page_title": "2026_FIFA_World_Cup_knockout_stage",
+    "guardian_path": "2026/jun/29/netherlands-v-morocco-world-cup-2026-live",
+    "bbc_live_id": "c8023x0d3g9t"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "match_id": "fd537364",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:35:33Z",
+  "fd_match_id": 537364,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-16T01:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 1,
+  "group": "GROUP_G",
+  "venue": null,
+  "home_team": {
+    "fd_id": 840,
+    "name": "Iran",
+    "short_name": "Iran",
+    "tla": "IRN",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 783,
+    "name": "New Zealand",
+    "short_name": "New Zealand",
+    "tla": "NZL",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "DRAW",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 2,
+      "away": 2
+    },
+    "halfTime": {
+      "home": 1,
+      "away": 1
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 56007,
+      "name": "C\u00e9sar Ramos",
+      "role": "main",
+      "nationality": "Mexico"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760427",
+    "tsdb_event_id": "2391737",
+    "page_title": "2026_FIFA_World_Cup_Group_G",
+    "guardian_path": "2026/jun/16/fifa-world-cup-2026-live-iran-v-new-zealand-updates-irn-vs-nzl-group-f-match-score-latest",
+    "bbc_live_id": "c23yvpljjl9t"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "match_id": "fd537349",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:40:13Z",
+  "fd_match_id": 537349,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-26T02:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 3,
+  "group": "GROUP_D",
+  "venue": null,
+  "home_team": {
+    "fd_id": 803,
+    "name": "Turkey",
+    "short_name": "Turkey",
+    "tla": "TUR",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 771,
+    "name": "United States",
+    "short_name": "USA",
+    "tla": "USA",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 3,
+      "away": 2
+    },
+    "halfTime": {
+      "home": 2,
+      "away": 1
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 190017,
+      "name": "Mustapha Ghorbal",
+      "role": "main",
+      "nationality": null
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "page_title": "2026_FIFA_World_Cup_Group_D",
+    "guardian_path": "2026/jun/26/turkey-v-usa-world-cup-2026-live",
+    "bbc_live_id": "cly0j8wjlwjt"
+  }
+}

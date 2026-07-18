@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537357",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:34:54Z",
+  "fd_match_id": 537357,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-14T20:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 1,
+  "group": "GROUP_F",
+  "venue": null,
+  "home_team": {
+    "fd_id": 8601,
+    "name": "Netherlands",
+    "short_name": "Netherlands",
+    "tla": "NED",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 766,
+    "name": "Japan",
+    "short_name": "Japan",
+    "tla": "JPN",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "DRAW",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 2,
+      "away": 2
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 76608,
+      "name": "Ismail Elfath",
+      "role": "main",
+      "nationality": "United States"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760425",
+    "page_title": "2026_FIFA_World_Cup_Group_F",
+    "guardian_path": "2026/jun/14/netherlands-v-japan-world-cup-2026-live",
+    "bbc_live_id": "c30ypmd6g35t"
+  }
+}

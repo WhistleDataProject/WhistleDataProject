@@ -1,0 +1,63 @@
+{
+  "match_id": "fd537340",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:34:35Z",
+  "fd_match_id": 537340,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-14T01:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 1,
+  "group": "GROUP_C",
+  "venue": null,
+  "home_team": {
+    "fd_id": 836,
+    "name": "Haiti",
+    "short_name": "Haiti",
+    "tla": "HAI",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 8873,
+    "name": "Scotland",
+    "short_name": "Scotland",
+    "tla": "SCO",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 0,
+      "away": 1
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 1
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 190017,
+      "name": "Mustapha Ghorbal",
+      "role": "main",
+      "nationality": null
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "tsdb_event_id": "2391731",
+    "page_title": "2026_FIFA_World_Cup_Group_C",
+    "espn_event_id": "760418",
+    "guardian_path": "2026/jun/14/haiti-v-scotland-world-cup-2026-live",
+    "bbc_live_id": "c4gy7dxk0xwt"
+  }
+}

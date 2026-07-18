@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537373",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:40:39Z",
+  "fd_match_id": 537373,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-27T00:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 3,
+  "group": "GROUP_H",
+  "venue": null,
+  "home_team": {
+    "fd_id": 758,
+    "name": "Uruguay",
+    "short_name": "Uruguay",
+    "tla": "URU",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 760,
+    "name": "Spain",
+    "short_name": "Spain",
+    "tla": "ESP",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 0,
+      "away": 1
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 1
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 76608,
+      "name": "Ismail Elfath",
+      "role": "main",
+      "nationality": "United States"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760479",
+    "page_title": "2026_FIFA_World_Cup_Group_H",
+    "guardian_path": "2026/jun/26/uruguay-v-spain-world-cup-2026-live",
+    "bbc_live_id": "cx2kqd1ywzdt"
+  }
+}

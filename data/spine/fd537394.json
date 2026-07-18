@@ -1,0 +1,63 @@
+{
+  "match_id": "fd537394",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:38:29Z",
+  "fd_match_id": 537394,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-23T00:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 2,
+  "group": "GROUP_I",
+  "venue": null,
+  "home_team": {
+    "fd_id": 8872,
+    "name": "Norway",
+    "short_name": "Norway",
+    "tla": "NOR",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 804,
+    "name": "Senegal",
+    "short_name": "Senegal",
+    "tla": "SEN",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 3,
+      "away": 2
+    },
+    "halfTime": {
+      "home": 1,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 11412,
+      "name": "Wilton Sampaio",
+      "role": "main",
+      "nationality": "Brazil"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760454",
+    "tsdb_event_id": "2391760",
+    "page_title": "2026_FIFA_World_Cup_Group_I",
+    "guardian_path": "2026/jun/22/norway-v-senegal-world-cup-2026-live",
+    "bbc_live_id": "c3ey5pj14yxt"
+  }
+}

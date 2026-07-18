@@ -1,7 +1,7 @@
 {
   "match_id": "fd537369",
   "source_id": "fdorg",
-  "fetched_at": "2026-07-17T19:20:31Z",
+  "fetched_at": "2026-07-18T03:35:14Z",
   "fd_match_id": 537369,
   "competition_code": "WC",
   "competition_name": "FIFA World Cup",
@@ -52,5 +52,12 @@
       "nationality": "Jordan"
     }
   ],
-  "lineups_available": false
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760428",
+    "tsdb_event_id": "2391739",
+    "page_title": "2026_FIFA_World_Cup_Group_H",
+    "guardian_path": "2026/jun/15/spain-v-cape-verde-world-cup-2026-live",
+    "bbc_live_id": "cr7xnk3eygxt"
+  }
 }

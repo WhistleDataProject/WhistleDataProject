@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537338",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:39:14Z",
+  "fd_match_id": 537338,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-24T19:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 3,
+  "group": "GROUP_B",
+  "venue": null,
+  "home_team": {
+    "fd_id": 1060,
+    "name": "Bosnia-Herzegovina",
+    "short_name": "Bosnia-H.",
+    "tla": "BIH",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 8030,
+    "name": "Qatar",
+    "short_name": "Qatar",
+    "tla": "QAT",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 3,
+      "away": 1
+    },
+    "halfTime": {
+      "home": 2,
+      "away": 1
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 28805,
+      "name": "Jes\u00fas Valenzuela",
+      "role": "main",
+      "nationality": "Venezuela"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760462",
+    "page_title": "2026_FIFA_World_Cup_Group_B",
+    "guardian_path": "2026/jun/24/bosnia-and-herzegovina-v-qatar-world-cup-2026-live",
+    "bbc_live_id": "c8j217p4exgt"
+  }
+}

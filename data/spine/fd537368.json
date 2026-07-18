@@ -1,0 +1,63 @@
+{
+  "match_id": "fd537368",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:40:58Z",
+  "fd_match_id": 537368,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-27T03:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 3,
+  "group": "GROUP_G",
+  "venue": null,
+  "home_team": {
+    "fd_id": 825,
+    "name": "Egypt",
+    "short_name": "Egypt",
+    "tla": "EGY",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 840,
+    "name": "Iran",
+    "short_name": "Iran",
+    "tla": "IRN",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "DRAW",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 1,
+      "away": 1
+    },
+    "halfTime": {
+      "home": 1,
+      "away": 1
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 43888,
+      "name": "Szymon Marciniak",
+      "role": "main",
+      "nationality": "Poland"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760476",
+    "tsdb_event_id": "2391773",
+    "page_title": "2026_FIFA_World_Cup_Group_G",
+    "guardian_path": "2026/jun/27/fifa-world-cup-2026-live-egypt-v-iran-updates-egy-vs-irn-group-g-match-score-latest",
+    "bbc_live_id": "cgmd2kpyvggt"
+  }
+}

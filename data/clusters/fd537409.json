@@ -1,0 +1,153 @@
+[
+  {
+    "anchor_minute": 9,
+    "claim_ids": [
+      "clm_1a6b1da890a98b77",
+      "clm_407b753c56ad18dc",
+      "clm_512e43e94b4616da",
+      "clm_827812a9e4e3f3af",
+      "clm_bd986f467bfd7d46",
+      "clm_d24e8991a5dfe410",
+      "clm_d938f83b9605ce6c"
+    ],
+    "cluster_key": "2c7221ad12b389a32db2c59a852af20744e366d0bc1c75571722bd6db0f3a42f",
+    "match_id": "fd537409",
+    "minute_bucket": "1:9",
+    "period": 1,
+    "type_group": "penalty"
+  },
+  {
+    "anchor_minute": 72,
+    "claim_ids": [
+      "clm_41ff4c6668842ede",
+      "clm_d297cd3b85da357f",
+      "clm_f01646bb33991fd7"
+    ],
+    "cluster_key": "2c79859b8306c23d0419d9a0c87fbbddd26e77b8de694f0684807ccff6f8af11",
+    "match_id": "fd537409",
+    "minute_bucket": "2:72",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 85,
+    "claim_ids": [
+      "clm_05efe3e0c264705b",
+      "clm_76350b53461deed5",
+      "clm_97eccdf603866515",
+      "clm_e608ed511bc111e2"
+    ],
+    "cluster_key": "2c91b24b68949caa5c87e933c673e06a29c9e1163b3b7c0ea3d3f6742f751dd3",
+    "match_id": "fd537409",
+    "minute_bucket": "2:85",
+    "period": 2,
+    "type_group": "goal"
+  },
+  {
+    "anchor_minute": 36,
+    "claim_ids": [
+      "clm_06bcc0b66e58c962",
+      "clm_568582603bcb22c0",
+      "clm_697ab1b49a6d142a",
+      "clm_bcdfd43e16ac8f33",
+      "clm_d6868e40780a3e4d"
+    ],
+    "cluster_key": "30f4ec05fc0d56eb26bd10f593f36c85da2ca567a96e663022c4c9c4269d740a",
+    "match_id": "fd537409",
+    "minute_bucket": "1:36",
+    "period": 1,
+    "type_group": "goal"
+  },
+  {
+    "anchor_minute": 66,
+    "claim_ids": [
+      "clm_1ae8b5c2ef2e0eff",
+      "clm_cd0b5d9a5f493cc3"
+    ],
+    "cluster_key": "5c8bb99d5aed2a4c08c83ac35157e50c9b20f1364709dcace2aa84d02338f80e",
+    "match_id": "fd537409",
+    "minute_bucket": "2:66",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 47,
+    "claim_ids": [
+      "clm_13d0ea87caab62f7",
+      "clm_58140cecd56457ad",
+      "clm_b2f6deb89209ff57",
+      "clm_cff6e6379bdfc531",
+      "clm_fe83b257f4f43fe9"
+    ],
+    "cluster_key": "6370656c7004af8bb7c74dae385e8971f9f24e1a78e862d4bb55ea5274559eda",
+    "match_id": "fd537409",
+    "minute_bucket": "2:47",
+    "period": 2,
+    "type_group": "goal"
+  },
+  {
+    "anchor_minute": 87,
+    "claim_ids": [
+      "clm_0caf8c15f1f950cb"
+    ],
+    "cluster_key": "66ce13bc2a788a69ecb6253b09bf1505675601e1674d04714d99b93abb170dcd",
+    "match_id": "fd537409",
+    "minute_bucket": "2:87",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 45,
+    "claim_ids": [
+      "clm_032370543217e2a4",
+      "clm_109f4a2b23c398f8",
+      "clm_66cb90ec6bfa8163",
+      "clm_74fd3667e9afc04d",
+      "clm_7dcc5d58ead0286c"
+    ],
+    "cluster_key": "93df98765a4b9b7c6628fb099045037db76fcfbcd5090ee2a45f08c7b666b85b",
+    "match_id": "fd537409",
+    "minute_bucket": "1:45",
+    "period": 1,
+    "type_group": "goal"
+  },
+  {
+    "anchor_minute": 58,
+    "claim_ids": [
+      "clm_7adb748b297bb2d1"
+    ],
+    "cluster_key": "ac9d5b14e164e2b7e336d479aa3f5c2531f545a6de367d3323f040e9573afb34",
+    "match_id": "fd537409",
+    "minute_bucket": "2:58",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 42,
+    "claim_ids": [
+      "clm_1086e5a8d7befe7c",
+      "clm_4b4636598566eb85",
+      "clm_737b97c5943b63f7",
+      "clm_91e2a648364c94d5",
+      "clm_e5e009e94594329c"
+    ],
+    "cluster_key": "b1ae91c8dbc185f650ad52f14d788224be2a2dcb5caeca1f066a1de8846dd1c3",
+    "match_id": "fd537409",
+    "minute_bucket": "1:42",
+    "period": 1,
+    "type_group": "goal"
+  },
+  {
+    "anchor_minute": 78,
+    "claim_ids": [
+      "clm_c5124a25dcfb661f",
+      "clm_e47f7a3ff2c8bdb0",
+      "clm_f9ed4097f12853fb"
+    ],
+    "cluster_key": "da70f81971aefe19c0e38461427ff2660d388a9714f1dc72ecec23db3f976a23",
+    "match_id": "fd537409",
+    "minute_bucket": "2:78",
+    "period": 2,
+    "type_group": "substitution"
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "anchor_minute": 76,
+    "claim_ids": [
+      "clm_4442feb3686443ce",
+      "clm_5975b4bcbdaa5f1a"
+    ],
+    "cluster_key": "4ec6e8c04cf6d724f49966dcb3faa4ed4b9368987dd2ea2a82a491a631d9537c",
+    "match_id": "fd537407",
+    "minute_bucket": "2:76",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 60,
+    "claim_ids": [
+      "clm_2fb9393ce98aa6f5",
+      "clm_84a2d119fe1631dd"
+    ],
+    "cluster_key": "5e514ee0af9cc3215232f420d0c71802d73bb0ce5e8ef0b1796ba92c83ffe513",
+    "match_id": "fd537407",
+    "minute_bucket": "2:60",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 87,
+    "claim_ids": [
+      "clm_395c226e91325917"
+    ],
+    "cluster_key": "939043585e2b523a7cafe9711bb5f6de9c425220c302b3c2d3109cf060e06f74",
+    "match_id": "fd537407",
+    "minute_bucket": "2:87",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 92,
+    "claim_ids": [
+      "clm_5635a921c2ec0670"
+    ],
+    "cluster_key": "ab96df55772b3f1c2c60dde082bf6b739421d46bf9d6c2f400a50ab172a05563",
+    "match_id": "fd537407",
+    "minute_bucket": "2:92",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 70,
+    "claim_ids": [
+      "clm_5e5bc1cb3e6f44e9",
+      "clm_964cd381c1994d95"
+    ],
+    "cluster_key": "acded5634afe1fa2dfebc02e8ceb270e56b3f26c7c2c8d52c496c60a0ce1aaf4",
+    "match_id": "fd537407",
+    "minute_bucket": "2:70",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 86,
+    "claim_ids": [
+      "clm_e54b863b1373bd00"
+    ],
+    "cluster_key": "ace50d2bb359ab5c23605d8869e834a0375b5ee55cf8296a17530f464ab4ae30",
+    "match_id": "fd537407",
+    "minute_bucket": "2:86",
+    "period": 2,
+    "type_group": "card"
+  },
+  {
+    "anchor_minute": 45,
+    "claim_ids": [
+      "clm_4f7e106dc41a9f9e",
+      "clm_a7c71f8f751a3c7b"
+    ],
+    "cluster_key": "fdaeefefe005976fea7f0fada62ce78115b127dd7f6e976b7b5955e448b4ca34",
+    "match_id": "fd537407",
+    "minute_bucket": "2:45",
+    "period": 2,
+    "type_group": "substitution"
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537370",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:35:27Z",
+  "fd_match_id": 537370,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-15T22:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 1,
+  "group": "GROUP_H",
+  "venue": null,
+  "home_team": {
+    "fd_id": 801,
+    "name": "Saudi Arabia",
+    "short_name": "Saudi Arabia",
+    "tla": "KSA",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 758,
+    "name": "Uruguay",
+    "short_name": "Uruguay",
+    "tla": "URU",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "DRAW",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 1,
+      "away": 1
+    },
+    "halfTime": {
+      "home": 1,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 11043,
+      "name": "Maurizio Mariani",
+      "role": "main",
+      "nationality": "Italy"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760429",
+    "tsdb_event_id": "2391738",
+    "page_title": "2026_FIFA_World_Cup_Group_H",
+    "bbc_live_id": "cz75wdgv3jwt"
+  }
+}

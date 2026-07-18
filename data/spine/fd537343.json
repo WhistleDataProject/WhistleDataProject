@@ -1,0 +1,63 @@
+{
+  "match_id": "fd537343",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:39:27Z",
+  "fd_match_id": 537343,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-24T22:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 3,
+  "group": "GROUP_C",
+  "venue": null,
+  "home_team": {
+    "fd_id": 8873,
+    "name": "Scotland",
+    "short_name": "Scotland",
+    "tla": "SCO",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 764,
+    "name": "Brazil",
+    "short_name": "Brazil",
+    "tla": "BRA",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 0,
+      "away": 3
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 2
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 56007,
+      "name": "C\u00e9sar Ramos",
+      "role": "main",
+      "nationality": "Mexico"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760465",
+    "tsdb_event_id": "2391765",
+    "page_title": "2026_FIFA_World_Cup_Group_C",
+    "guardian_path": "2026/jun/24/world-cup-2026-final-group-games-bosnia-and-herzegovina-qatar-switzerland-canada-scotland-brazil-morocco-haiti-czechia-mexico-south-africa-south-korea-live",
+    "bbc_live_id": "cdx75ry1q9kt"
+  }
+}

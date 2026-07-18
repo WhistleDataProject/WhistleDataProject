@@ -1,0 +1,74 @@
+{
+  "match_id": "fd537382",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:44:14Z",
+  "fd_match_id": 537382,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-07-07T20:00:00Z",
+  "status": "FINISHED",
+  "stage": "LAST_16",
+  "matchday": null,
+  "group": null,
+  "venue": null,
+  "home_team": {
+    "fd_id": 788,
+    "name": "Switzerland",
+    "short_name": "Switzerland",
+    "tla": "SUI",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 818,
+    "name": "Colombia",
+    "short_name": "Colombia",
+    "tla": "COL",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "PENALTY_SHOOTOUT",
+    "fullTime": {
+      "home": 4,
+      "away": 3
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 0
+    },
+    "regularTime": {
+      "home": 0,
+      "away": 0
+    },
+    "extraTime": {
+      "home": 0,
+      "away": 0
+    },
+    "penalties": {
+      "home": 4,
+      "away": 3
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 190010,
+      "name": "Ivan Barton",
+      "role": "main",
+      "nationality": null
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760508",
+    "page_title": "2026_FIFA_World_Cup_knockout_stage",
+    "guardian_path": "2026/jul/07/switzerland-v-colombia-world-cup-2026-last-16-live",
+    "bbc_live_id": "cx2vrg8gzr1t"
+  }
+}

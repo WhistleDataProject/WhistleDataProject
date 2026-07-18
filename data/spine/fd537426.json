@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537426",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:42:30Z",
+  "fd_match_id": 537426,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-07-01T16:00:00Z",
+  "status": "FINISHED",
+  "stage": "LAST_32",
+  "matchday": null,
+  "group": null,
+  "venue": null,
+  "home_team": {
+    "fd_id": 770,
+    "name": "England",
+    "short_name": "England",
+    "tla": "ENG",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 1934,
+    "name": "Congo DR",
+    "short_name": "Congo DR",
+    "tla": "COD",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 2,
+      "away": 1
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 1
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 129250,
+      "name": "Adham Makhadmeh",
+      "role": "main",
+      "nationality": "Jordan"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760495",
+    "page_title": "2026_FIFA_World_Cup_knockout_stage",
+    "guardian_path": "2026/jul/01/england-v-dr-congo-world-cup-2026-last-32-live",
+    "bbc_live_id": "c4gyvx6xvevt"
+  }
+}

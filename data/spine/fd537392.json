@@ -1,0 +1,61 @@
+{
+  "match_id": "fd537392",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:35:46Z",
+  "fd_match_id": 537392,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-16T22:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 1,
+  "group": "GROUP_I",
+  "venue": null,
+  "home_team": {
+    "fd_id": 8062,
+    "name": "Iraq",
+    "short_name": "Iraq",
+    "tla": "IRQ",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 8872,
+    "name": "Norway",
+    "short_name": "Norway",
+    "tla": "NOR",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 1,
+      "away": 4
+    },
+    "halfTime": {
+      "home": 1,
+      "away": 2
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 276648,
+      "name": "Pierre Atcho",
+      "role": "main",
+      "nationality": "Gabon"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760430",
+    "page_title": "2026_FIFA_World_Cup_Group_I",
+    "bbc_live_id": "cr5j6rn5ng2t"
+  }
+}

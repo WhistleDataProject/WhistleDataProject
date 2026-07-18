@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537387",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:44:46Z",
+  "fd_match_id": 537387,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-07-14T19:00:00Z",
+  "status": "FINISHED",
+  "stage": "SEMI_FINALS",
+  "matchday": null,
+  "group": null,
+  "venue": null,
+  "home_team": {
+    "fd_id": 773,
+    "name": "France",
+    "short_name": "France",
+    "tla": "FRA",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 760,
+    "name": "Spain",
+    "short_name": "Spain",
+    "tla": "ESP",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 0,
+      "away": 2
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 1
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 190010,
+      "name": "Ivan Barton",
+      "role": "main",
+      "nationality": null
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760514",
+    "page_title": "2026_FIFA_World_Cup_knockout_stage",
+    "guardian_path": "2026/jul/14/france-v-spain-world-cup-2026-semi-final-live",
+    "bbc_live_id": "cj3gdp4d3nnt"
+  }
+}

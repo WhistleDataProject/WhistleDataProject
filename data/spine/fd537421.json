@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537421",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:42:42Z",
+  "fd_match_id": 537421,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-07-02T00:00:00Z",
+  "status": "FINISHED",
+  "stage": "LAST_32",
+  "matchday": null,
+  "group": null,
+  "venue": null,
+  "home_team": {
+    "fd_id": 771,
+    "name": "United States",
+    "short_name": "USA",
+    "tla": "USA",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 1060,
+    "name": "Bosnia-Herzegovina",
+    "short_name": "Bosnia-H.",
+    "tla": "BIH",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 2,
+      "away": 0
+    },
+    "halfTime": {
+      "home": 1,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 11260,
+      "name": "Raphael Claus",
+      "role": "main",
+      "nationality": "Brazil"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760494",
+    "page_title": "2026_FIFA_World_Cup_knockout_stage",
+    "guardian_path": "2026/jul/01/usa-v-bosnia-and-herzegovina-world-cup-2026-last-32-live",
+    "bbc_live_id": "cx2j51v3veet"
+  }
+}

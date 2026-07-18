@@ -1,0 +1,63 @@
+{
+  "match_id": "fd537336",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:36:45Z",
+  "fd_match_id": 537336,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-18T22:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 2,
+  "group": "GROUP_B",
+  "venue": null,
+  "home_team": {
+    "fd_id": 828,
+    "name": "Canada",
+    "short_name": "Canada",
+    "tla": "CAN",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 8030,
+    "name": "Qatar",
+    "short_name": "Qatar",
+    "tla": "QAT",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 6,
+      "away": 0
+    },
+    "halfTime": {
+      "home": 3,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 58065,
+      "name": "Cristi\u00e1n Garay",
+      "role": "main",
+      "nationality": "Chile"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760440",
+    "tsdb_event_id": "2391746",
+    "page_title": "2026_FIFA_World_Cup_Group_B",
+    "guardian_path": "2026/jun/18/world-cup-2026-england-croatia-fans-czechia-south-africa-switzerland-bosnia-and-herzegovina-canada-qatar-mexico-south-korea-live",
+    "bbc_live_id": "cgqj0zw4nn9t"
+  }
+}

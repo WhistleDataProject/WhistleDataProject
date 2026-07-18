@@ -1,0 +1,88 @@
+[
+  {
+    "anchor_minute": 87,
+    "claim_ids": [
+      "clm_e1ccafe72e084245"
+    ],
+    "cluster_key": "3bfc5589722e744f802f34bb9db19d2bd022c1e42dfc43a56985165063f8bdda",
+    "match_id": "fd537411",
+    "minute_bucket": "2:87",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 60,
+    "claim_ids": [
+      "clm_4d03cbe91560d224",
+      "clm_8a7db346d9f65cf9"
+    ],
+    "cluster_key": "5f0668a55c5090b07cefe0b2f556e3f0bae39d0d9f206c42714a9aa2d00c8a67",
+    "match_id": "fd537411",
+    "minute_bucket": "2:60",
+    "period": 2,
+    "type_group": "card"
+  },
+  {
+    "anchor_minute": 73,
+    "claim_ids": [
+      "clm_6c59ac9826983480",
+      "clm_9a9a5ca2ff75667d"
+    ],
+    "cluster_key": "7100ff9f83dee34dc0eca5ac13024d5196dd69babda9f57060d98796122c459e",
+    "match_id": "fd537411",
+    "minute_bucket": "2:73",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 95,
+    "claim_ids": [
+      "clm_f23267bab874c565"
+    ],
+    "cluster_key": "8e8283424d19b4dbb7ba20341de7c51addae22e7d44b178db5d0427cd5d362f7",
+    "match_id": "fd537411",
+    "minute_bucket": "2:95",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 41,
+    "claim_ids": [
+      "clm_9f5546a64fb08eb5",
+      "clm_a017b79c1501d691"
+    ],
+    "cluster_key": "a1a13348ad21cb4a9b32ebcd0774558dcbeb84bfa8be34b0bf7878b84a71a6be",
+    "match_id": "fd537411",
+    "minute_bucket": "1:41",
+    "period": 1,
+    "type_group": "card"
+  },
+  {
+    "anchor_minute": 65,
+    "claim_ids": [
+      "clm_35073352c1fd068b",
+      "clm_3af0f484162ac009",
+      "clm_7967fc994b4a826b",
+      "clm_8d2ae51e74e20835",
+      "clm_b5ebcb9f8cd53146",
+      "clm_f3c3b0c935f843de",
+      "clm_f9f52d533553a773"
+    ],
+    "cluster_key": "a39c50c9dd53b6096399ecc0b62da1f07d5df71480a7ddfad28dc7f4c9286ec1",
+    "match_id": "fd537411",
+    "minute_bucket": "2:65",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 83,
+    "claim_ids": [
+      "clm_aa60f9a35792b38c"
+    ],
+    "cluster_key": "f02c481ef62a903ed0ddc3223b1c9bb41ae1fdc3284452221583ae46b2d42dba",
+    "match_id": "fd537411",
+    "minute_bucket": "2:83",
+    "period": 2,
+    "type_group": "substitution"
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537352",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:35:01Z",
+  "fd_match_id": 537352,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-14T23:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 1,
+  "group": "GROUP_E",
+  "venue": null,
+  "home_team": {
+    "fd_id": 1935,
+    "name": "Ivory Coast",
+    "short_name": "Ivory Coast",
+    "tla": "CIV",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 791,
+    "name": "Ecuador",
+    "short_name": "Ecuador",
+    "tla": "ECU",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 1,
+      "away": 0
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 43918,
+      "name": "Fran\u00e7ois Letexier",
+      "role": "main",
+      "nationality": "France"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760423",
+    "tsdb_event_id": "2391734",
+    "page_title": "2026_FIFA_World_Cup_Group_E",
+    "bbc_live_id": "c78ydgjxyvnt"
+  }
+}

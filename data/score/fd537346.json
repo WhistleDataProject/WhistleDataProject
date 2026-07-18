@@ -1,0 +1,58 @@
+{
+  "clusters": [
+    {
+      "anchor_minute": 75,
+      "cluster_key": "d2914549eb9bde59d472fb7bbb7a8448d9fa92be7a3b177c2bd5bbd8f5ceed2d",
+      "evidence": {
+        "attestations": 2,
+        "field_agreement": 1.0,
+        "independent_chains": 2,
+        "quorum_met": true,
+        "spine_consistent": true,
+        "tier": "B"
+      },
+      "period": 2,
+      "sources": [
+        "bbc",
+        "wikipedia"
+      ],
+      "type_group": "goal"
+    },
+    {
+      "anchor_minute": 27,
+      "cluster_key": "d51115ca3f9dda66f8a32c26a18f34475da08a6baac88cca2c48c981c84da6ea",
+      "evidence": {
+        "attestations": 2,
+        "field_agreement": 1.0,
+        "independent_chains": 2,
+        "quorum_met": true,
+        "spine_consistent": true,
+        "tier": "B"
+      },
+      "period": 1,
+      "sources": [
+        "bbc",
+        "wikipedia"
+      ],
+      "type_group": "goal"
+    }
+  ],
+  "coverage_density": {
+    "match_id": "fd537346",
+    "mean_attestations_per_cluster": 2.0,
+    "n_claims": 4,
+    "n_clusters": 2,
+    "n_sources": 2,
+    "quorum_share": 1.0,
+    "sources": [
+      "bbc",
+      "wikipedia"
+    ],
+    "tier_counts": {
+      "A": 0,
+      "B": 2,
+      "C": 0
+    }
+  },
+  "match_id": "fd537346"
+}

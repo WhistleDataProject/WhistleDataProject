@@ -1,0 +1,70 @@
+{
+  "match_id": "fd537422",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:42:36Z",
+  "fd_match_id": 537422,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-07-01T20:00:00Z",
+  "status": "FINISHED",
+  "stage": "LAST_32",
+  "matchday": null,
+  "group": null,
+  "venue": null,
+  "home_team": {
+    "fd_id": 805,
+    "name": "Belgium",
+    "short_name": "Belgium",
+    "tla": "BEL",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 804,
+    "name": "Senegal",
+    "short_name": "Senegal",
+    "tla": "SEN",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "EXTRA_TIME",
+    "fullTime": {
+      "home": 3,
+      "away": 2
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 1
+    },
+    "regularTime": {
+      "home": 2,
+      "away": 2
+    },
+    "extraTime": {
+      "home": 1,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 190002,
+      "name": "Said Martinez",
+      "role": "main",
+      "nationality": "Honduras"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760493",
+    "page_title": "2026_FIFA_World_Cup_knockout_stage",
+    "guardian_path": "2026/jul/01/belgium-v-senegal-world-cup-last-32-live",
+    "bbc_live_id": "cx2j5p9pwg4t"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "match_id": "fd537341",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:37:11Z",
+  "fd_match_id": 537341,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-20T00:30:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 2,
+  "group": "GROUP_C",
+  "venue": null,
+  "home_team": {
+    "fd_id": 764,
+    "name": "Brazil",
+    "short_name": "Brazil",
+    "tla": "BRA",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 836,
+    "name": "Haiti",
+    "short_name": "Haiti",
+    "tla": "HAI",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 3,
+      "away": 0
+    },
+    "halfTime": {
+      "home": 3,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 206208,
+      "name": "Alejandro Hern\u00e1ndez Hern\u00e1ndez",
+      "role": "main",
+      "nationality": "Spain"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760444",
+    "tsdb_event_id": "2391748",
+    "page_title": "2026_FIFA_World_Cup_Group_C",
+    "guardian_path": "2026/jun/20/fifa-world-cup-2026-live-brazil-v-haiti-updates-bra-vs-hai-group-c-match-score-latest",
+    "bbc_live_id": "cwy0e228196t"
+  }
+}

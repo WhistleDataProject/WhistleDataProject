@@ -1,0 +1,61 @@
+{
+  "match_id": "fd537419",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:42:56Z",
+  "fd_match_id": 537419,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-07-02T23:00:00Z",
+  "status": "FINISHED",
+  "stage": "LAST_32",
+  "matchday": null,
+  "group": null,
+  "venue": null,
+  "home_team": {
+    "fd_id": 765,
+    "name": "Portugal",
+    "short_name": "Portugal",
+    "tla": "POR",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 799,
+    "name": "Croatia",
+    "short_name": "Croatia",
+    "tla": "CRO",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 2,
+      "away": 1
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 215543,
+      "name": "Espen Esk\u00e5s",
+      "role": "main",
+      "nationality": "Norway"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760496",
+    "page_title": "2026_FIFA_World_Cup_knockout_stage",
+    "bbc_live_id": "cvgl19we7v9t"
+  }
+}

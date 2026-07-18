@@ -1,0 +1,63 @@
+{
+  "match_id": "fd537391",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:35:40Z",
+  "fd_match_id": 537391,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-16T19:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 1,
+  "group": "GROUP_I",
+  "venue": null,
+  "home_team": {
+    "fd_id": 773,
+    "name": "France",
+    "short_name": "France",
+    "tla": "FRA",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 804,
+    "name": "Senegal",
+    "short_name": "Senegal",
+    "tla": "SEN",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 3,
+      "away": 1
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 55970,
+      "name": "Alireza Faghani",
+      "role": "main",
+      "nationality": "Iran"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760432",
+    "tsdb_event_id": "2391742",
+    "page_title": "2026_FIFA_World_Cup_Group_I",
+    "guardian_path": "2026/jun/16/france-v-senegal-world-cup-2026-live",
+    "bbc_live_id": "cze9nr5eg2xt"
+  }
+}

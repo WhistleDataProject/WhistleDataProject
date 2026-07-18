@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537384",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:44:27Z",
+  "fd_match_id": 537384,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-07-10T19:00:00Z",
+  "status": "FINISHED",
+  "stage": "QUARTER_FINALS",
+  "matchday": null,
+  "group": null,
+  "venue": null,
+  "home_team": {
+    "fd_id": 760,
+    "name": "Spain",
+    "short_name": "Spain",
+    "tla": "ESP",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 805,
+    "name": "Belgium",
+    "short_name": "Belgium",
+    "tla": "BEL",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 2,
+      "away": 1
+    },
+    "halfTime": {
+      "home": 1,
+      "away": 1
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 11605,
+      "name": "Michael Oliver",
+      "role": "main",
+      "nationality": "England"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760511",
+    "page_title": "2026_FIFA_World_Cup_knockout_stage",
+    "guardian_path": "2026/jul/10/spain-v-belgium-world-cup-2026-quarter-final-live",
+    "bbc_live_id": "cjwgg64ennqt"
+  }
+}

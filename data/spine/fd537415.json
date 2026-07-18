@@ -1,0 +1,74 @@
+{
+  "match_id": "fd537415",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:41:57Z",
+  "fd_match_id": 537415,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-29T20:30:00Z",
+  "status": "FINISHED",
+  "stage": "LAST_32",
+  "matchday": null,
+  "group": null,
+  "venue": null,
+  "home_team": {
+    "fd_id": 759,
+    "name": "Germany",
+    "short_name": "Germany",
+    "tla": "GER",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 761,
+    "name": "Paraguay",
+    "short_name": "Paraguay",
+    "tla": "PAR",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "PENALTY_SHOOTOUT",
+    "fullTime": {
+      "home": 4,
+      "away": 5
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 1
+    },
+    "regularTime": {
+      "home": 1,
+      "away": 1
+    },
+    "extraTime": {
+      "home": 0,
+      "away": 0
+    },
+    "penalties": {
+      "home": 3,
+      "away": 4
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 289426,
+      "name": "Jalal Jayed",
+      "role": "main",
+      "nationality": "Morocco"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760489",
+    "page_title": "2026_FIFA_World_Cup_knockout_stage",
+    "guardian_path": "2026/jun/29/germany-v-paraguay-world-cup-2026-last-32-live",
+    "bbc_live_id": "c621z2nlj2yt"
+  }
+}

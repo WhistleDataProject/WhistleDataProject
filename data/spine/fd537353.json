@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537353",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:37:30Z",
+  "fd_match_id": 537353,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-20T20:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 2,
+  "group": "GROUP_E",
+  "venue": null,
+  "home_team": {
+    "fd_id": 759,
+    "name": "Germany",
+    "short_name": "Germany",
+    "tla": "GER",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 1935,
+    "name": "Ivory Coast",
+    "short_name": "Ivory Coast",
+    "tla": "CIV",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 2,
+      "away": 1
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 1
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 116383,
+      "name": "Juan Ben\u00edtez",
+      "role": "main",
+      "nationality": "Paraguay"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760448",
+    "tsdb_event_id": "2391752",
+    "page_title": "2026_FIFA_World_Cup_Group_E",
+    "bbc_live_id": "cn8q9pp0p94t"
+  }
+}

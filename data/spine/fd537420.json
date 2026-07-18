@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537420",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:42:49Z",
+  "fd_match_id": 537420,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-07-02T19:00:00Z",
+  "status": "FINISHED",
+  "stage": "LAST_32",
+  "matchday": null,
+  "group": null,
+  "venue": null,
+  "home_team": {
+    "fd_id": 760,
+    "name": "Spain",
+    "short_name": "Spain",
+    "tla": "ESP",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 816,
+    "name": "Austria",
+    "short_name": "Austria",
+    "tla": "AUT",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 3,
+      "away": 0
+    },
+    "halfTime": {
+      "home": 1,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 30960,
+      "name": "Glenn Nyberg",
+      "role": "main",
+      "nationality": "Sweden"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760497",
+    "page_title": "2026_FIFA_World_Cup_knockout_stage",
+    "guardian_path": "2026/jul/02/spain-v-austria-world-cup-2026-last-32-live",
+    "bbc_live_id": "c8j2wvnzkvzt"
+  }
+}

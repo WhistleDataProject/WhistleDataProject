@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537405",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:38:42Z",
+  "fd_match_id": 537405,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-23T17:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 2,
+  "group": "GROUP_K",
+  "venue": null,
+  "home_team": {
+    "fd_id": 765,
+    "name": "Portugal",
+    "short_name": "Portugal",
+    "tla": "POR",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 8070,
+    "name": "Uzbekistan",
+    "short_name": "Uzbekistan",
+    "tla": "UZB",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 5,
+      "away": 0
+    },
+    "halfTime": {
+      "home": 3,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 289426,
+      "name": "Jalal Jayed",
+      "role": "main",
+      "nationality": "Morocco"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760461",
+    "page_title": "2026_FIFA_World_Cup_Group_K",
+    "guardian_path": "2026/jun/23/portugal-v-uzbekistan-world-cup-2026-live",
+    "bbc_live_id": "c5yzkp5727rt"
+  }
+}

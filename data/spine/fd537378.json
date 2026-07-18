@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537378",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:43:48Z",
+  "fd_match_id": 537378,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-07-06T01:00:00Z",
+  "status": "FINISHED",
+  "stage": "LAST_16",
+  "matchday": null,
+  "group": null,
+  "venue": null,
+  "home_team": {
+    "fd_id": 769,
+    "name": "Mexico",
+    "short_name": "Mexico",
+    "tla": "MEX",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 770,
+    "name": "England",
+    "short_name": "England",
+    "tla": "ENG",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 2,
+      "away": 3
+    },
+    "halfTime": {
+      "home": 1,
+      "away": 2
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 55970,
+      "name": "Alireza Faghani",
+      "role": "main",
+      "nationality": "Iran"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760505",
+    "page_title": "2026_FIFA_World_Cup_knockout_stage",
+    "guardian_path": "2026/jul/06/world-cup-2026-england-set-up-norway-quarter-final-after-mexico-thriller-trump-lobbied-for-balogun-red-card-reversal-live",
+    "bbc_live_id": "cr5j14eyzm8t"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "match_id": "fd537366",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:38:09Z",
+  "fd_match_id": 537366,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-22T01:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 2,
+  "group": "GROUP_G",
+  "venue": null,
+  "home_team": {
+    "fd_id": 783,
+    "name": "New Zealand",
+    "short_name": "New Zealand",
+    "tla": "NZL",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 825,
+    "name": "Egypt",
+    "short_name": "Egypt",
+    "tla": "EGY",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 1,
+      "away": 3
+    },
+    "halfTime": {
+      "home": 1,
+      "away": 0
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 129569,
+      "name": "Omar Mohamed Al Ali",
+      "role": "main",
+      "nationality": "United Arab Emirates"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760452",
+    "tsdb_event_id": "2391755",
+    "page_title": "2026_FIFA_World_Cup_Group_G",
+    "guardian_path": "2026/jun/22/fifa-world-cup-2026-live-new-zealand-v-egypt-updates-nzl-vs-egy-group-g-match-score-latest",
+    "bbc_live_id": "cjrg7wz1er7t"
+  }
+}

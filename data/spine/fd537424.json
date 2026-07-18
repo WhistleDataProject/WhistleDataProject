@@ -1,0 +1,61 @@
+{
+  "match_id": "fd537424",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:42:10Z",
+  "fd_match_id": 537424,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-30T17:00:00Z",
+  "status": "FINISHED",
+  "stage": "LAST_32",
+  "matchday": null,
+  "group": null,
+  "venue": null,
+  "home_team": {
+    "fd_id": 1935,
+    "name": "Ivory Coast",
+    "short_name": "Ivory Coast",
+    "tla": "CIV",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 8872,
+    "name": "Norway",
+    "short_name": "Norway",
+    "tla": "NOR",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 1,
+      "away": 2
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 1
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 28805,
+      "name": "Jes\u00fas Valenzuela",
+      "role": "main",
+      "nationality": "Venezuela"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760490",
+    "page_title": "2026_FIFA_World_Cup_knockout_stage",
+    "bbc_live_id": "c3ryj7r4972t"
+  }
+}

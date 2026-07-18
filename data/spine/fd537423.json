@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537423",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:41:51Z",
+  "fd_match_id": 537423,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-29T17:00:00Z",
+  "status": "FINISHED",
+  "stage": "LAST_32",
+  "matchday": null,
+  "group": null,
+  "venue": null,
+  "home_team": {
+    "fd_id": 764,
+    "name": "Brazil",
+    "short_name": "Brazil",
+    "tla": "BRA",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 766,
+    "name": "Japan",
+    "short_name": "Japan",
+    "tla": "JPN",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "HOME_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 2,
+      "away": 1
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 1
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 11043,
+      "name": "Maurizio Mariani",
+      "role": "main",
+      "nationality": "Italy"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760487",
+    "page_title": "2026_FIFA_World_Cup_knockout_stage",
+    "guardian_path": "2026/jun/29/brazil-v-japan-world-cup-2026-last-32-live",
+    "bbc_live_id": "c5yzjyq9685t"
+  }
+}

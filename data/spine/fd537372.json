@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537372",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:38:03Z",
+  "fd_match_id": 537372,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-21T22:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 2,
+  "group": "GROUP_H",
+  "venue": null,
+  "home_team": {
+    "fd_id": 758,
+    "name": "Uruguay",
+    "short_name": "Uruguay",
+    "tla": "URU",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 1930,
+    "name": "Cape Verde Islands",
+    "short_name": "Cape Verde",
+    "tla": "CPV",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "DRAW",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 2,
+      "away": 2
+    },
+    "halfTime": {
+      "home": 2,
+      "away": 1
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 215543,
+      "name": "Espen Esk\u00e5s",
+      "role": "main",
+      "nationality": "Norway"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760450",
+    "page_title": "2026_FIFA_World_Cup_Group_H",
+    "guardian_path": "2026/jun/21/world-cup-news-live-curacao-iran-spain-saudi-arabia-belgium-cape-verde-uruguay-new-zealand-egypt",
+    "bbc_live_id": "cz9l5yg0885t"
+  }
+}

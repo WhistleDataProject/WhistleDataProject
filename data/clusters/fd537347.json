@@ -1,0 +1,27 @@
+[
+  {
+    "anchor_minute": 1,
+    "claim_ids": [
+      "clm_17663b6f118f2020",
+      "clm_4c48871993913a2b",
+      "clm_c94e7ab9529dbe1b"
+    ],
+    "cluster_key": "0c79014bd42b8a680268b1d805de0538b0158bda4063fab80343be898df0347b",
+    "match_id": "fd537347",
+    "minute_bucket": "1:1",
+    "period": 1,
+    "type_group": "goal"
+  },
+  {
+    "anchor_minute": 48,
+    "claim_ids": [
+      "clm_2b93d707eac7a5a6",
+      "clm_8f9bc5924d9a8e47"
+    ],
+    "cluster_key": "d552082607a17af4215d938c40d7287cef8eb532c7aff6eadb036c4cd3d39d5e",
+    "match_id": "fd537347",
+    "minute_bucket": "1:48",
+    "period": 1,
+    "type_group": "card"
+  }
+]

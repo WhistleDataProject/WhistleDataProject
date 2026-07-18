@@ -1,0 +1,191 @@
+[
+  {
+    "anchor_minute": 89,
+    "claim_ids": [
+      "clm_6ea3cd6bb0dc0250",
+      "clm_8e6208a0cf6483fc",
+      "clm_d88a92eeb5bca22c"
+    ],
+    "cluster_key": "377d7e143169e4b816aa2ae499860a761b61ec1929fdedc9432b6d010209140e",
+    "match_id": "fd537422",
+    "minute_bucket": "2:89",
+    "period": 2,
+    "type_group": "goal"
+  },
+  {
+    "anchor_minute": 24,
+    "claim_ids": [
+      "clm_3a345ed419c3efef",
+      "clm_5ec24088c45d7fd6",
+      "clm_fde6d48ab96b2b00"
+    ],
+    "cluster_key": "54481721503136a6b71aa6c594c9c385d9f2f3dffed3bc0bbb905a4a47675dac",
+    "match_id": "fd537422",
+    "minute_bucket": "1:24",
+    "period": 1,
+    "type_group": "goal"
+  },
+  {
+    "anchor_minute": 125,
+    "claim_ids": [
+      "clm_3703316ca4442826"
+    ],
+    "cluster_key": "5dad9fea24a0f5ba0a406ccedbc1cca977ce220dcf682fc1f06e7f8b646e8a79",
+    "match_id": "fd537422",
+    "minute_bucket": "4:125",
+    "period": 4,
+    "type_group": "goal"
+  },
+  {
+    "anchor_minute": 109,
+    "claim_ids": [
+      "clm_3552e7dbb3b14a50"
+    ],
+    "cluster_key": "60fa3a3143379e1958dc7a8f941c5bbb60b98c2aff971bd92984e427785c1b45",
+    "match_id": "fd537422",
+    "minute_bucket": "4:109",
+    "period": 4,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 73,
+    "claim_ids": [
+      "clm_a00a2ce8f5eff697",
+      "clm_efced10954d63b10"
+    ],
+    "cluster_key": "6ba8416abe2bff09c15d18ab8320c6982d396f871e18eb1d4d308f880425a659",
+    "match_id": "fd537422",
+    "minute_bucket": "2:73",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 64,
+    "claim_ids": [
+      "clm_cd3c84d7d23b6bd2"
+    ],
+    "cluster_key": "6ce44628d5fb7f884fca31b7da703df46f3c831ee3420de9bcccec8094b5ead1",
+    "match_id": "fd537422",
+    "minute_bucket": "2:64",
+    "period": 2,
+    "type_group": "card"
+  },
+  {
+    "anchor_minute": 86,
+    "claim_ids": [
+      "clm_cec2d19f3124b734",
+      "clm_db4eacb9e539407e",
+      "clm_fb45b4ef307b76a0"
+    ],
+    "cluster_key": "7116ffb81403fa072ecedb5ca31d92e4651de457ef33b7d97342e7c12fa73751",
+    "match_id": "fd537422",
+    "minute_bucket": "2:86",
+    "period": 2,
+    "type_group": "goal"
+  },
+  {
+    "anchor_minute": 78,
+    "claim_ids": [
+      "clm_ee5a4c755ebdfc56"
+    ],
+    "cluster_key": "7a4daece25a7a3a29de6574c2ae901e28c44a97dbb65d03fc5a9bd4c5ed68de5",
+    "match_id": "fd537422",
+    "minute_bucket": "2:78",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 94,
+    "claim_ids": [
+      "clm_03109783d157c124",
+      "clm_27981642e4e499b1",
+      "clm_44e57ba960ca290d"
+    ],
+    "cluster_key": "97c731471653d415e3732dceeea8df210f89eae1c6293fa2e498eec5a674ae25",
+    "match_id": "fd537422",
+    "minute_bucket": "3:94",
+    "period": 3,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 56,
+    "claim_ids": [
+      "clm_47dde7aa73e4c20c",
+      "clm_db620fe77f013071"
+    ],
+    "cluster_key": "ae09780b8f508e0548e78d158e8f414b3b853a99c1bd6325699f1fcf487a3a5f",
+    "match_id": "fd537422",
+    "minute_bucket": "2:56",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 45,
+    "claim_ids": [
+      "clm_b2e717e5930025ff"
+    ],
+    "cluster_key": "af112fd4bb50a7538635093460bb8b3c47715421c5cc728fec0941e9eae9501c",
+    "match_id": "fd537422",
+    "minute_bucket": "2:45",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 125,
+    "claim_ids": [
+      "clm_90d33e6279cf817b",
+      "clm_ff023c2691e017df"
+    ],
+    "cluster_key": "bcd23fec95a3f810014c145825c24e084af2fa289501ee8a5aa9138f810fbf53",
+    "match_id": "fd537422",
+    "minute_bucket": "4:125",
+    "period": 4,
+    "type_group": "penalty"
+  },
+  {
+    "anchor_minute": 63,
+    "claim_ids": [
+      "clm_bfb9b0394d20f0c3"
+    ],
+    "cluster_key": "db0650f6ad381b1bbc8a36533e991293793a01dec2bb72ff33b2baf9688bb045",
+    "match_id": "fd537422",
+    "minute_bucket": "2:63",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 66,
+    "claim_ids": [
+      "clm_08cd72dae72c8d6d"
+    ],
+    "cluster_key": "ec10c097b6e56ec96201167a1918fd2545a71fa1876ae9d06152c0d068a66f3f",
+    "match_id": "fd537422",
+    "minute_bucket": "2:66",
+    "period": 2,
+    "type_group": "substitution"
+  },
+  {
+    "anchor_minute": 67,
+    "claim_ids": [
+      "clm_10df9e22bc6d51dc"
+    ],
+    "cluster_key": "f4b50b131ea22a1b18b93fb95a463782a7cda0f615f7ab8392ed7bba900832e9",
+    "match_id": "fd537422",
+    "minute_bucket": "2:67",
+    "period": 2,
+    "type_group": "card"
+  },
+  {
+    "anchor_minute": 51,
+    "claim_ids": [
+      "clm_23f96fe9825c6729",
+      "clm_37002d6156724d84",
+      "clm_80556eafc989f5e6"
+    ],
+    "cluster_key": "fc10a7019b65db59deca483bf000b787bdfa53afb5360e35eb562b52bdd9de88",
+    "match_id": "fd537422",
+    "minute_bucket": "2:51",
+    "period": 2,
+    "type_group": "goal"
+  }
+]

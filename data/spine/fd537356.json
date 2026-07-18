@@ -1,0 +1,62 @@
+{
+  "match_id": "fd537356",
+  "source_id": "fdorg",
+  "fetched_at": "2026-07-18T03:39:53Z",
+  "fd_match_id": 537356,
+  "competition_code": "WC",
+  "competition_name": "FIFA World Cup",
+  "season": 2398,
+  "utc_date": "2026-06-25T20:00:00Z",
+  "status": "FINISHED",
+  "stage": "GROUP_STAGE",
+  "matchday": 3,
+  "group": "GROUP_E",
+  "venue": null,
+  "home_team": {
+    "fd_id": 9460,
+    "name": "Cura\u00e7ao",
+    "short_name": "Cura\u00e7ao",
+    "tla": "CUW",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "away_team": {
+    "fd_id": 1935,
+    "name": "Ivory Coast",
+    "short_name": "Ivory Coast",
+    "tla": "CIV",
+    "coach": null,
+    "formation": null,
+    "lineup": [],
+    "bench": []
+  },
+  "score": {
+    "winner": "AWAY_TEAM",
+    "duration": "REGULAR",
+    "fullTime": {
+      "home": 0,
+      "away": 2
+    },
+    "halfTime": {
+      "home": 0,
+      "away": 1
+    }
+  },
+  "referees": [
+    {
+      "fd_id": 30960,
+      "name": "Glenn Nyberg",
+      "role": "main",
+      "nationality": "Sweden"
+    }
+  ],
+  "lineups_available": false,
+  "source_ids": {
+    "espn_event_id": "760473",
+    "tsdb_event_id": "2391768",
+    "page_title": "2026_FIFA_World_Cup_Group_E",
+    "bbc_live_id": "cy5vw7z101kt"
+  }
+}
