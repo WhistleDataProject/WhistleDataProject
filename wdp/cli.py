@@ -1050,5 +1050,41 @@ def capture_draw() -> None:
     raise typer.Exit(code=0)
 
 
+@app.command(name="build")
+def build_cmd(
+    db: str = typer.Option(
+        None, "--db", help="output DuckDB path (default build/wdp.duckdb; ':memory:' for a dry run)"
+    ),
+    data_root: str = typer.Option(
+        None, "--data-root", help="data/ root to rebuild from (default repo data/)"
+    ),
+) -> None:
+    """Deterministic DuckDB rebuild + Layer 2 attribution (M5 T5.1-T5.2, SPEC §8).
+
+    Rebuilds ``build/wdp.duckdb`` from the committed text artifacts (data/ + rules/)
+    — matches/claims/clusters/scores/incidents (Layer 1) plus the derived
+    FAVOURS/AGAINST ``attributions`` (Layer 2, from ``rules/attribution.yaml``,
+    ``ruleset_version`` stamped). The database is a build product, never committed
+    (brief E5); an existing file is replaced so the result is a pure function of the
+    inputs. Editing ``rules/attribution.yaml`` moves only the derived table (M5 box 2).
+    """
+    from wdp.build import TABLES, load_attribution_rules, rebuild
+
+    db_path = db or str(REPO_ROOT / "build" / "wdp.duckdb")
+    root = Path(data_root) if data_root else REPO_ROOT / "data"
+    rules = load_attribution_rules(REPO_ROOT / "rules" / "attribution.yaml")
+
+    con = rebuild(db_path, data_root=root, attribution_rules=rules)
+    counts = {t: con.execute(f"SELECT count(*) FROM {t}").fetchone()[0] for t in TABLES}
+    con.close()
+
+    typer.echo(
+        f"build -> {db_path} (attribution ruleset_version={rules.ruleset_version})"
+    )
+    for t in TABLES:
+        typer.echo(f"  {t:22s} {counts[t]:>7d}")
+    raise typer.Exit(code=0)
+
+
 if __name__ == "__main__":
     app()

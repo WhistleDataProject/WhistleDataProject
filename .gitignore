@@ -14,5 +14,7 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
-# Build products — always reproducible from data/ + rules/ (SPEC §1)
-build/
+# Build products — always reproducible from data/ + rules/ (SPEC §1).
+# Anchored to the repo root so it ignores the top-level build/ product only,
+# NOT the wdp/build/ source package (M5 deterministic-build code).
+/build/

@@ -1,0 +1,97 @@
+# Layer 2 attribution rules — FAVOURS / AGAINST, derived, never hand-entered.
+#
+# SPEC §8 step 2 / brief §6.2 E3: for/against attribution is COMPUTED from the
+# canonical Layer 1 incidents by these versioned rules, materialized into the
+# ``attributions`` table (and later the published Parquet), with
+# ``ruleset_version`` stamped on every derived row. Disputes about attribution are
+# resolved by editing THIS file in a PR — not by hand-editing per-incident data.
+#
+# DETERMINISM CONTRACT (M5 box 2, tests/test_attribution.py): this file feeds the
+# derived ``attributions`` table ONLY. Changing a number/rule here and rebuilding
+# must leave every Layer 1 table (matches, incidents, participants, citations,
+# claims, clusters, scores, ...) byte-for-byte identical and change only the
+# derived table — that is what makes the published data fully reproduce a finding
+# from a stated ruleset_version.
+#
+# ---------------------------------------------------------------------------
+# ruleset_version: bump on ANY change to the rules below (semantic: MAJOR when the
+# meaning of an existing attribution flips, MINOR when coverage is added, PATCH for
+# clarifications). Stamped verbatim onto every ``attributions`` row.
+ruleset_version: "2026.1.0"
+
+# ---------------------------------------------------------------------------
+# rules: incident_type -> ordered list of directives. Each directive is:
+#   direction : FAVOURS | AGAINST   (the beneficiary / the disadvantaged team)
+#   subject   : team_of:<role> | opponent_of:<role>
+#               team_of:<role>      -> the team carried by the participant with
+#                                      that role (SPEC §3.3 role vocabulary:
+#                                      conceded_by | won_by | taker | decision_subject)
+#               opponent_of:<role>  -> the OTHER of the match's two teams relative
+#                                      to that role's team (resolved from the
+#                                      matches table; skipped, never fabricated,
+#                                      when the opponent cannot be resolved)
+#
+# A directive whose role is absent on an incident emits nothing. Rows are deduped
+# per (incident_id, team, direction) and emitted in deterministic order. Incident
+# types NOT listed here are intentionally NEUTRAL in v1 (no attribution): pure VAR
+# checks with no outcome change, offside flags, substitutions, missed/saved
+# penalties, mistaken-identity checks, and ``other`` — attributing these would
+# overclaim. Add them here (with a version bump) if that judgement changes.
+rules:
+  # --- goals: favour the scoring side, against its opponent --------------------
+  goal:
+    - {direction: FAVOURS, subject: "team_of:decision_subject"}
+    - {direction: FAVOURS, subject: "team_of:won_by"}
+    - {direction: AGAINST, subject: "opponent_of:decision_subject"}
+    - {direction: AGAINST, subject: "opponent_of:won_by"}
+
+  # --- penalties (converted): favour the taking side, against its opponent -----
+  penalty_awarded:
+    - {direction: FAVOURS, subject: "team_of:won_by"}
+    - {direction: AGAINST, subject: "team_of:conceded_by"}
+    - {direction: AGAINST, subject: "opponent_of:won_by"}
+  penalty_scored:
+    - {direction: FAVOURS, subject: "team_of:taker"}
+    - {direction: FAVOURS, subject: "team_of:won_by"}
+    - {direction: AGAINST, subject: "opponent_of:taker"}
+    - {direction: AGAINST, subject: "opponent_of:won_by"}
+
+  # --- cards: against the carded player's team, favouring its opponent ---------
+  card_yellow:
+    - {direction: AGAINST, subject: "team_of:decision_subject"}
+    - {direction: FAVOURS, subject: "opponent_of:decision_subject"}
+  card_second_yellow:
+    - {direction: AGAINST, subject: "team_of:decision_subject"}
+    - {direction: FAVOURS, subject: "opponent_of:decision_subject"}
+  card_red:
+    - {direction: AGAINST, subject: "team_of:decision_subject"}
+    - {direction: FAVOURS, subject: "opponent_of:decision_subject"}
+
+  # --- VAR overturns: attribution follows the changed outcome ------------------
+  # A penalty granted on review favours the awarded side; one rescinded is against
+  # the side that had it. A goal allowed favours the scorer; one disallowed is
+  # against them. A red issued is against the carded side; a card rescinded
+  # favours it. Direction is keyed on the same role that carries the affected team.
+  var_overturn_penalty_awarded:
+    - {direction: FAVOURS, subject: "team_of:won_by"}
+    - {direction: FAVOURS, subject: "team_of:decision_subject"}
+    - {direction: AGAINST, subject: "team_of:conceded_by"}
+    - {direction: AGAINST, subject: "opponent_of:won_by"}
+    - {direction: AGAINST, subject: "opponent_of:decision_subject"}
+  var_overturn_penalty_rescinded:
+    - {direction: AGAINST, subject: "team_of:won_by"}
+    - {direction: AGAINST, subject: "team_of:decision_subject"}
+    - {direction: FAVOURS, subject: "opponent_of:won_by"}
+    - {direction: FAVOURS, subject: "opponent_of:decision_subject"}
+  var_overturn_goal_allowed:
+    - {direction: FAVOURS, subject: "team_of:decision_subject"}
+    - {direction: AGAINST, subject: "opponent_of:decision_subject"}
+  var_overturn_goal_disallowed:
+    - {direction: AGAINST, subject: "team_of:decision_subject"}
+    - {direction: FAVOURS, subject: "opponent_of:decision_subject"}
+  var_overturn_red_issued:
+    - {direction: AGAINST, subject: "team_of:decision_subject"}
+    - {direction: FAVOURS, subject: "opponent_of:decision_subject"}
+  var_overturn_card_rescinded:
+    - {direction: FAVOURS, subject: "team_of:decision_subject"}
+    - {direction: AGAINST, subject: "opponent_of:decision_subject"}
